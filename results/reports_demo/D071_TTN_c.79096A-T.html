@@ -2,8 +2,8 @@
 <title>TTN c.79096A&gt;T report</title><style>
 :root { --ink:#16213A; --muted:#5B6577; --rule:#D9DEE5; --panel:#F4F6F9; --disease:#B3261E; --benign:#1A5FB4; --amber:#8A5A12; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #E9EDF2; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in; box-shadow: 0 1px 3px rgba(22,33,58,.18); }
+body { margin: 0; background: #fff; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in }
 h1, h2 { font-family: Cambria, "Times New Roman", serif; font-weight: 600; letter-spacing: 0; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0; }
 h1 .gene { font-style: italic; }
@@ -13,7 +13,7 @@ h2 { font-size: 16px; margin: 22px 0 6px; padding-top: 10px; border-top: 1px sol
 .notice { color: var(--amber); font-weight: 600; }
 .ids { color: var(--muted); margin: 4px 0 0; }
 .call { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-top: 16px; align-items: start; }
-.big { font-family: Cambria, "Times New Roman", serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums;}
+.big { font-family: Cambria, "Times New Roman", serif; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums;}
 .verdict { font-size: 15px; margin: 6px 0 4px; }
 .classes { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; }
 .legend { font-size: 12px; color: var(--muted); }
@@ -38,7 +38,7 @@ a { color: var(--ink); }
 </style></head><body><main class="page">
 
 <!--Top part showing the report, ID, and that its for research use only-->
-<div class="top"><span><strong>Cardiac variant explanation report</strong><br>Report D071, November 11, 2026</span>
+<div class="top"><span><strong>Cardiac variant explanation report</strong><br>Report D071, November 12, 2026</span>
 <span class="notice">Research use only.</span></div>
 
 <!-- Gene and genomic information -->
@@ -50,52 +50,50 @@ a { color: var(--ink); }
    <!-- Main pathogenicity score and verdict -->
   <div>
     <div class="big">69%</div>
-    <p class="verdict"><strong>Leans toward disease-causing (DCM), with uncertainty</strong></p>
-    <p class="legend">Chance of being disease-causing (HCM or DCM), averaged over 3 models (72%, 64%, 71%).</p>
-
+    <p class="verdict"><strong>Moderate (DCM), with uncertainty</strong></p>
+      <p class="legend">Model score, average of 3 models (72%, 64%, 71%).</p>
     <div class="classes" aria-hidden="true"><div style="width:0.0%;background:#B3261E"></div><div style="width:69.0%;background:#6E2433"></div><div style="width:31.0%;background:#1A5FB4"></div></div>
     <p class="legend">HCM <1%, DCM 69%, benign 31%</p>
   </div>    
   
   <!-- How reliable the model is for similar variants, and its cross-validation AUC-ROC score-->
   <div class="panel">
-    <p><strong>How reliable is the model for TTN/nonsense variants?</strong></p>
-    <p>Cross-validated AUC 0.74 (0.50 = coin flip, 1.00 = perfect), from 1,043 training variants of this kind.</p>
-    <p>Among held-out cross-validation predictions for this kind of variant that scored 60% to 80%, 61% were pathogenic (1,479 predictions of 683 variants, with the benchmark being half pathogenic by design).</p>
-    <p><strong>Label in my data (hidden from the model):</strong> DCM</p>
+    <p><strong> Model reliability for TTN/nonsense variants</strong></p>
+    <p>Cross-validated AUC 0.74, from 1,043 training variants of this kind.</p>
+    <p>Among held-out cross-validation predictions for this kind of variant that scored 60% to 80%, 61% were pathogenic (1,479 predictions of 683 variants,</p>
+    <p><strong>Label in the data (hidden from the model):</strong> DCM</p>
   </div>
 </section>
 
   <svg viewBox="0 0 640 74" width="100%" role="img" aria-label="Score 69% on a 0 to 100% scale">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1A5FB4"/><stop offset="1" stop-color="#B3261E"/></linearGradient></defs>
-      <rect x="20" y="30" width="600" height="10" rx="5" fill="url(#g)" opacity="0.28"/>
+      <rect x="20" y="30" width="600" height="10" rx="5" fill="#D9DEE5"/>
       <line x1="338.0" x2="338.0" y1="24" y2="46" stroke="#5B6577" stroke-width="2" stroke-dasharray="3 3"/>
-      <text x="338.0" y="62" text-anchor="middle" class="svg-small">typical control 53%</text>
+      <text x="338.0" y="62" text-anchor="middle" class="svg-small">baseline 53%</text>
       <circle cx="433.8" cy="35" r="9" fill="#16213A"/>
       <text x="433.8" y="17" text-anchor="middle" class="svg-strong">this variant 69%</text>
       <text x="20" y="62" class="svg-small">0%</text><text x="620" y="62" text-anchor="end" class="svg-small">100%</text>
       </svg>
 
    <!--Completeness axiom in words, to show how the score went from an average benign variant to its actual score-->
-   <h2>Why the model says this</h2>
-   <p class="legend">Typical control = the average benign training variant of this gene and type, in this variant's own DNA window. Integrated Gradients splits the difference between it (53%) and this variant (69%) into one piece per reason. The difference between the baseline and variant is how IG can calculate attribtion scores. (gap 0.02 points). Red columns push toward disease, blue columns toward benign.</p>
-   <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How much each reason moves the score"><line x1="0" x2="640" y1="148.5" y2="148.5" stroke="#16213A" stroke-width="1"/><text x="0" y="142.5" class="svg-small">↑ toward disease</text><text x="0" y="162.5" class="svg-small">↓ toward benign</text><rect x="144.5" y="24.0" width="46.0" height="124.5" fill="#B3261E"/><text x="167.5" y="18.0" text-anchor="middle" class="svg-strong">+22</text><text x="167.5" y="204" text-anchor="middle" class="svg-small">Which TTN exon</text><text x="167.5" y="218" text-anchor="middle" class="svg-small">this is</text><rect x="279.5" y="148.5" width="46.0" height="25.5" fill="#1A5FB4"/><text x="302.5" y="188.0" text-anchor="middle" class="svg-strong">−5</text><text x="302.5" y="204" text-anchor="middle" class="svg-small">DNA</text><text x="302.5" y="218" text-anchor="middle" class="svg-small">letters</text><rect x="414.5" y="148.5" width="46.0" height="22.1" fill="#1A5FB4"/><text x="437.5" y="184.6" text-anchor="middle" class="svg-strong">−4</text><text x="437.5" y="204" text-anchor="middle" class="svg-small">Mutation-rate</text><text x="437.5" y="218" text-anchor="middle" class="svg-small">signals</text><rect x="549.5" y="134.0" width="46.0" height="14.4" fill="#B3261E"/><text x="572.5" y="128.0" text-anchor="middle" class="svg-strong">+3</text><text x="572.5" y="204" text-anchor="middle" class="svg-small">Position along</text><text x="572.5" y="218" text-anchor="middle" class="svg-small">the gene</text><text x="370.0" y="252" text-anchor="middle" class="svg-strong">Typical control 53.0% + all reasons +16.4 points   ≈   this variant 69.0%</text></svg>
-   <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr><tr><td>Which TTN exon this is<br><span class='legend'>Created by: heart use of the exon, isoforms, titin region, exon number and splice distance</span></td><td>Heart TTN messages include this exon &gt;99% of the time in DCM hearts and 95% in healthy hearts (typical control: 59%). Codes for the A-band part of titin. Exon is part of: N2BA, N2B, N2A. Exon 326 of 363<br><span class='legend'>Split by input (points): distance to the exon edge +7.3, A-band +4.7, in N2B isoform +3.3, exon number (how far along) +2.6, distance into the intron +2.1, in novex-3 isoform -1.9, heart use of exon (DCM hearts) +1.5, heart use of exon (healthy hearts) +1.0, M-band +0.9, in N2A isoform -0.7, in the protein-coding part +0.6, I-band +0.6, Z-disk +0.2, in N2BA isoform +0.1</span></td><td class='num up'>+22.4 pts</td></tr><tr><td>DNA letters<br><span class='legend'>Created by: the original letter and the new letter</span></td><td>T&gt;A on the genome, A&gt;T on the gene&#x27;s own strand (complemented). Next to a splice site the exact letters matter, while elsewhere they mostly reflect which changes are common<br><span class='legend'>Split by input (points): original letter T -2.3, original letter G -2.0, original letter C +1.5, new letter T -0.8, new letter A -0.8, new letter C -0.2</span></td><td class='num down'>-4.6 pts</td></tr><tr><td>Mutation-rate signals<br><span class='legend'>Created by: transition or not, CpG site or not</span></td><td>A transversion, not at a CpG site. These describe how often a change like this happens, not necessarily how harmful it is<br><span class='legend'>Split by input (points): transition -3.5, CpG site -0.5</span></td><td class='num down'>-4.0 pts</td></tr><tr><td>Position along the gene<br><span class='legend'>Created by: how far along the gene the variant is</span></td><td>86% of the way along the stretch of the gene that the training variants cover (typical control: 48%)<br><span class='legend'>Split by input (points): position along the gene +2.4, position along the gene (TTN) +0.2</span></td><td class='num up'>+2.6 pts</td></tr></table>
+   <h2> Model score breakdown</h2>
+    <p class="legend"> Typical benign TTN/nonsense variant score: 53%. This variant's score is 69%. Red pushes toward pathogenic, blue toward benign. Completeness gap 0.02 points.</p>
+   <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How much each reason moves the score"><line x1="0" x2="640" y1="148.5" y2="148.5" stroke="#16213A" stroke-width="1"/><text x="0" y="142.5" class="svg-small">↑ toward disease</text><text x="0" y="162.5" class="svg-small">↓ toward benign</text><rect x="144.5" y="24.0" width="46.0" height="124.5" fill="#B3261E"/><text x="167.5" y="18.0" text-anchor="middle" class="svg-strong">+22</text><text x="167.5" y="204" text-anchor="middle" class="svg-small">Which TTN exon</text><text x="167.5" y="218" text-anchor="middle" class="svg-small">this is</text><rect x="279.5" y="148.5" width="46.0" height="25.5" fill="#1A5FB4"/><text x="302.5" y="188.0" text-anchor="middle" class="svg-strong">−5</text><text x="302.5" y="204" text-anchor="middle" class="svg-small">DNA</text><text x="302.5" y="218" text-anchor="middle" class="svg-small">letters</text><rect x="414.5" y="148.5" width="46.0" height="22.1" fill="#1A5FB4"/><text x="437.5" y="184.6" text-anchor="middle" class="svg-strong">−4</text><text x="437.5" y="204" text-anchor="middle" class="svg-small">Mutation-rate</text><text x="437.5" y="218" text-anchor="middle" class="svg-small">signals</text><rect x="549.5" y="134.0" width="46.0" height="14.4" fill="#B3261E"/><text x="572.5" y="128.0" text-anchor="middle" class="svg-strong">+3</text><text x="572.5" y="204" text-anchor="middle" class="svg-small">Position along</text><text x="572.5" y="218" text-anchor="middle" class="svg-small">the gene</text><text x="370.0" y="252" text-anchor="middle" class="svg-strong">Baseline 53.0% + all reasons +16.4 points   ≈   this variant 69.0%</text></svg>
+   <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr><tr><td>Which TTN exon this is<br><span class='legend'> Inputs: heart use of the exon, isoforms, titin region, exon number and splice distance</span></td><td>Heart TTN messages include this exon &gt;99% of the time in DCM hearts and 95% in healthy hearts (baseline: 59%). Codes for the A-band part of titin. Exon is part of: N2BA, N2B, N2A. Exon 326 of 363<br><span class='legend'>Split by input (points): distance to the exon edge +7.3, A-band +4.7, in N2B isoform +3.3, exon number (how far along) +2.6, distance into the intron +2.1, in novex-3 isoform -1.9, heart use of exon (DCM hearts) +1.5, heart use of exon (healthy hearts) +1.0, M-band +0.9, in N2A isoform -0.7, in the protein-coding part +0.6, I-band +0.6, Z-disk +0.2, in N2BA isoform +0.1</span></td><td class='num up'>+22.4 points</td></tr><tr><td>DNA letters<br><span class='legend'> Inputs: the original letter and the new letter</span></td><td>T&gt;A on the genome, A&gt;T on the gene&#x27;s own strand (complemented).<br><span class='legend'>Split by input (points): original letter T -2.3, original letter G -2.0, original letter C +1.5, new letter T -0.8, new letter A -0.8, new letter C -0.2</span></td><td class='num down'>-4.6 points</td></tr><tr><td>Mutation-rate signals<br><span class='legend'> Inputs: transition or not, CpG site or not</span></td><td>DNA Sequence group not found<br><span class='legend'>Split by input (points): transition -3.5, CpG site -0.5</span></td><td class='num down'>-4.0 points</td></tr><tr><td>Position along the gene<br><span class='legend'> Inputs: how far along the gene the variant is</span></td><td>86% of the way along the stretch of the gene that the training variants cover (baseline: 48%)<br><span class='legend'>Split by input (points): position along the gene +2.4, position along the gene (TTN) +0.2</span></td><td class='num up'>+2.6 points</td></tr></table>
 
    <!-- Where the model sits in the protein, how much to trust it, using flag(), and what other tools say.-->
-   <h2>Where it sits in the protein</h2>
+   <h2> Protein location </h2>
 <svg viewBox="0 0 640 86" width="100%" role="img" aria-label="Where the variant sits in the TTN protein"><rect x="20" y="40" width="600" height="8" fill="#D9DEE5" rx="4"/><rect x="20.0" y="34" width="26.7" height="20" fill="#C9D3E0" rx="3"/><rect x="56.2" y="34" width="21.1" height="20" fill="#E2E8EF" rx="3"/><rect x="82.6" y="34" width="128.0" height="20" fill="#E2E8EF" rx="3"/><text x="146.6" y="70" text-anchor="middle" class="svg-small">I-band</text><rect x="211.1" y="34" width="1.0" height="20" fill="#E2E8EF" rx="3"/><rect x="211.9" y="34" width="4.7" height="20" fill="#E2E8EF" rx="3"/><rect x="224.0" y="34" width="1.0" height="20" fill="#E2E8EF" rx="3"/><rect x="227.2" y="34" width="1.0" height="20" fill="#E2E8EF" rx="3"/><rect x="237.0" y="34" width="4.7" height="20" fill="#E2E8EF" rx="3"/><rect x="243.9" y="34" width="37.0" height="20" fill="#E2E8EF" rx="3"/><rect x="281.0" y="34" width="298.9" height="20" fill="#B7C4D4" rx="3"/><text x="430.5" y="70" text-anchor="middle" class="svg-small">A-band</text><rect x="580.0" y="34" width="40.0" height="20" fill="#9FB0C5" rx="3"/><text x="600.0" y="70" text-anchor="middle" class="svg-small">M-band</text><line x1="459.5" x2="459.5" y1="14" y2="58" stroke="#16213A" stroke-width="2"/><circle cx="459.5" cy="12" r="5" fill="#16213A"/><text x="459.5" y="8" text-anchor="middle" class="svg-small svg-bold">codon 26366</text><text x="20" y="84" class="svg-small">1</text><text x="620" y="84" text-anchor="end" class="svg-small">35991</text></svg>
-<h2>How much to trust this</h2>
-<div class='flag'><strong>Known limit: TTN high-use exon</strong>359 of 687 benign controls in my data also carry a stop codon in a TTN exon the heart uses at least 90% of the time. Inside that group the model separates patients from controls only slightly better than chance (AUC 0.62).</div>
-<h2>What other tools say</h2>
+<h2>Flags</h2>
+<div class='flag'><strong>Known limit: TTN high-use exon</strong>359 of 687 benign controls in the data also carry a stop codon in a TTN exon the heart uses at least 90% of the time. Inside that group the model separates patients from controls only slightly better than chance (AUC 0.62).</div>
+<h2> Other tool predictors </h2>
 <table><tr><th>Tool</th><th class="num">Score</th><th>Published category</th></tr><tr><td>REVEL</td><td class='num'>none</td><td>no score (only scores missense)</td></tr><tr><td>AlphaMissense</td><td class='num'>none</td><td>no score (only scores missense)</td></tr><tr><td>CADD (PHRED)</td><td class='num'>65.0</td><td>PP3 moderate</td></tr></table>
-<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7]. In cross-validation on missense variants my model tied all three; on TTN stop codons it beat CADD.</p>
+<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7].</p>
 
 <!-- Footer: model, explanation method, limits, and every reference used on this page -->
 <div class="foot">
-<p><strong>Model:</strong> CardiacCNN, 3 models trained on ClinVar [9] and gnomAD [10] variants.</p>
-<p><strong>Explanation:</strong> Integrated Gradients [1] computed with Captum [2].</p>
-<p><strong>Limits:</strong> Not validated for clinical use.</p>
+<p><strong>Model:</strong> CardiacCNN, a 1D CNN trained on genomic windows (average of 3 models), combined with 49 annotation features.</p>
+<p><strong>Explanation.</strong> Integrated Gradients [1] computed with Captum [2]. The contributions add up to the difference between the baseline score and this variant's score.</p>
+<p><strong>Score bands.</strong> High: 80% or more. Moderate: 60 to 79%. Uncertain: 41 to 59%. Low: 40% or less.</p>
 <p><strong>References</strong></p>
 <ol>
 <li>Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks. ICML 2017.</li>

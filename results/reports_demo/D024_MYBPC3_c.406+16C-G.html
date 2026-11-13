@@ -2,8 +2,8 @@
 <title>MYBPC3 c.406+16C&gt;G report</title><style>
 :root { --ink:#16213A; --muted:#5B6577; --rule:#D9DEE5; --panel:#F4F6F9; --disease:#B3261E; --benign:#1A5FB4; --amber:#8A5A12; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #E9EDF2; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in; box-shadow: 0 1px 3px rgba(22,33,58,.18); }
+body { margin: 0; background: #fff; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in }
 h1, h2 { font-family: Cambria, "Times New Roman", serif; font-weight: 600; letter-spacing: 0; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0; }
 h1 .gene { font-style: italic; }
@@ -13,7 +13,7 @@ h2 { font-size: 16px; margin: 22px 0 6px; padding-top: 10px; border-top: 1px sol
 .notice { color: var(--amber); font-weight: 600; }
 .ids { color: var(--muted); margin: 4px 0 0; }
 .call { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-top: 16px; align-items: start; }
-.big { font-family: Cambria, "Times New Roman", serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums;}
+.big { font-family: Cambria, "Times New Roman", serif; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums;}
 .verdict { font-size: 15px; margin: 6px 0 4px; }
 .classes { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; }
 .legend { font-size: 12px; color: var(--muted); }
@@ -38,7 +38,7 @@ a { color: var(--ink); }
 </style></head><body><main class="page">
 
 <!--Top part showing the report, ID, and that its for research use only-->
-<div class="top"><span><strong>Cardiac variant explanation report</strong><br>Report D024, November 11, 2026</span>
+<div class="top"><span><strong>Cardiac variant explanation report</strong><br>Report D024, November 12, 2026</span>
 <span class="notice">Research use only.</span></div>
 
 <!-- Gene and genomic information -->
@@ -50,52 +50,50 @@ a { color: var(--ink); }
    <!-- Main pathogenicity score and verdict -->
   <div>
     <div class="big">40%</div>
-    <p class="verdict"><strong>Uncertain: the model cannot call this one</strong></p>
-    <p class="legend">Chance of being disease-causing (HCM or DCM), averaged over 3 models (19%, 45%, 57%).</p>
-
+    <p class="verdict"><strong>The model cannot call this one</strong></p>
+      <p class="legend">Model score, average of 3 models (19%, 45%, 57%).</p>
     <div class="classes" aria-hidden="true"><div style="width:40.1%;background:#B3261E"></div><div style="width:0.0%;background:#6E2433"></div><div style="width:59.9%;background:#1A5FB4"></div></div>
     <p class="legend">HCM 40%, DCM <1%, benign 60%</p>
   </div>    
   
   <!-- How reliable the model is for similar variants, and its cross-validation AUC-ROC score-->
   <div class="panel">
-    <p><strong>How reliable is the model for MYBPC3/noncoding variants?</strong></p>
-    <p>Cross-validated AUC 0.91 (0.50 = coin flip, 1.00 = perfect), from 137 training variants of this kind.</p>
-    <p>Among held-out cross-validation predictions for this kind of variant that scored 40% to 60%, 11% were pathogenic (53 predictions of 38 variants, with the benchmark being half pathogenic by design).</p>
-    <p><strong>Label in my data (hidden from the model):</strong> Benign</p>
+    <p><strong> Model reliability for MYBPC3/noncoding variants</strong></p>
+    <p>Cross-validated AUC 0.91, from 137 training variants of this kind.</p>
+    <p>Among held-out cross-validation predictions for this kind of variant that scored 40% to 60%, 11% were pathogenic (53 predictions of 38 variants,</p>
+    <p><strong>Label in the data (hidden from the model):</strong> Benign</p>
   </div>
 </section>
 
   <svg viewBox="0 0 640 74" width="100%" role="img" aria-label="Score 40% on a 0 to 100% scale">
-      <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1A5FB4"/><stop offset="1" stop-color="#B3261E"/></linearGradient></defs>
-      <rect x="20" y="30" width="600" height="10" rx="5" fill="url(#g)" opacity="0.28"/>
+      <rect x="20" y="30" width="600" height="10" rx="5" fill="#D9DEE5"/>
       <line x1="241.7" x2="241.7" y1="24" y2="46" stroke="#5B6577" stroke-width="2" stroke-dasharray="3 3"/>
-      <text x="241.7" y="62" text-anchor="middle" class="svg-small">typical control 37%</text>
+      <text x="241.7" y="62" text-anchor="middle" class="svg-small">baseline 37%</text>
       <circle cx="260.5" cy="35" r="9" fill="#16213A"/>
       <text x="260.5" y="17" text-anchor="middle" class="svg-strong">this variant 40%</text>
       <text x="20" y="62" class="svg-small">0%</text><text x="620" y="62" text-anchor="end" class="svg-small">100%</text>
       </svg>
 
    <!--Completeness axiom in words, to show how the score went from an average benign variant to its actual score-->
-   <h2>Why the model says this</h2>
-   <p class="legend">Typical control = the average benign training variant of this gene and type, in this variant's own DNA window. Integrated Gradients splits the difference between it (37%) and this variant (40%) into one piece per reason. The difference between the baseline and variant is how IG can calculate attribtion scores. (gap 0.04 points). Red columns push toward disease, blue columns toward benign.</p>
-   <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How much each reason moves the score"><line x1="0" x2="640" y1="122.9" y2="122.9" stroke="#16213A" stroke-width="1"/><text x="0" y="116.9" class="svg-small">↑ toward disease</text><text x="0" y="136.9" class="svg-small">↓ toward benign</text><rect x="122.0" y="24.0" width="46.0" height="98.9" fill="#B3261E"/><text x="145.0" y="18.0" text-anchor="middle" class="svg-strong">+11</text><text x="145.0" y="204" text-anchor="middle" class="svg-small">DNA</text><text x="145.0" y="218" text-anchor="middle" class="svg-small">letters</text><rect x="212.0" y="122.9" width="46.0" height="51.1" fill="#1A5FB4"/><text x="235.0" y="188.0" text-anchor="middle" class="svg-strong">−6</text><text x="235.0" y="204" text-anchor="middle" class="svg-small">Exon number</text><text x="235.0" y="218" text-anchor="middle" class="svg-small">and NMD</text><rect x="302.0" y="122.9" width="46.0" height="40.7" fill="#1A5FB4"/><text x="325.0" y="177.7" text-anchor="middle" class="svg-strong">−5</text><text x="325.0" y="204" text-anchor="middle" class="svg-small">Mutation-rate</text><text x="325.0" y="218" text-anchor="middle" class="svg-small">signals</text><rect x="392.0" y="101.2" width="46.0" height="21.8" fill="#B3261E"/><text x="415.0" y="95.2" text-anchor="middle" class="svg-strong">+2</text><text x="415.0" y="204" text-anchor="middle" class="svg-small">Position along</text><text x="415.0" y="218" text-anchor="middle" class="svg-small">the gene</text><rect x="482.0" y="122.9" width="46.0" height="15.8" fill="#1A5FB4"/><text x="505.0" y="152.8" text-anchor="middle" class="svg-strong">−2</text><text x="505.0" y="204" text-anchor="middle" class="svg-small">Splice-site</text><text x="505.0" y="218" text-anchor="middle" class="svg-small">distance</text><rect x="572.0" y="107.2" width="46.0" height="15.8" fill="#B3261E"/><text x="595.0" y="101.2" text-anchor="middle" class="svg-strong">+2</text><text x="595.0" y="204" text-anchor="middle" class="svg-small">Position in</text><text x="595.0" y="218" text-anchor="middle" class="svg-small">the protein</text><text x="370.0" y="252" text-anchor="middle" class="svg-strong">Typical control 36.9% + all reasons +3.2 points   ≈   this variant 40.1%</text></svg>
-   <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr><tr><td>DNA letters<br><span class='legend'>Created by: the original letter and the new letter</span></td><td>G&gt;C on the genome, C&gt;G on the gene&#x27;s own strand (complemented). Next to a splice site the exact letters matter, while elsewhere they mostly reflect which changes are common<br><span class='legend'>Split by input (points): new letter C +24.3, original letter G -13.9, original letter C -7.1, new letter T +3.4, new letter A +2.8, new letter G +2.3, original letter T -0.8, original letter A +0.1</span></td><td class='num up'>+11.0 pts</td></tr><tr><td>Exon number and NMD<br><span class='legend'>Created by: how far along the exons, and whether it escapes nonsense-mediated decay</span></td><td>Exon 3 of 35<br><span class='legend'>Split by input (points): exon number (how far along) -7.8, last exon +2.1</span></td><td class='num down'>-5.7 pts</td></tr><tr><td>Mutation-rate signals<br><span class='legend'>Created by: transition or not, CpG site or not</span></td><td>A transversion, not at a CpG site. These describe how often a change like this happens, not necessarily how harmful it is<br><span class='legend'>Split by input (points): CpG site -8.3, transition +3.7</span></td><td class='num down'>-4.5 pts</td></tr><tr><td>Position along the gene<br><span class='legend'>Created by: how far along the gene the variant is</span></td><td>10% of the way along the stretch of the gene that the training variants cover (typical control: 62%)<br><span class='legend'>Split by input (points): position along the gene +6.3, position along the gene (MYBPC3) -3.9</span></td><td class='num up'>+2.4 pts</td></tr><tr><td>Splice-site distance<br><span class='legend'>Created by: how far the variant is from the nearest exon edge, and whether it is in an intron</span></td><td>In an intron, 16 letters from the edge of exon 3 (splice donor side)<br><span class='legend'>Split by input (points): distance into the intron -1.4, in an intron -0.2, distance to the exon edge -0.2</span></td><td class='num down'>-1.8 pts</td></tr><tr><td>Position in the protein<br><span class='legend'>Created by: how far along the protein the change is</span></td><td>11% of the way along the protein (typical control: 57%)<br><span class='legend'>Split by input (points): position along the protein +4.4, position along the protein (MYBPC3) -2.6</span></td><td class='num up'>+1.8 pts</td></tr></table>
+   <h2> Model score breakdown</h2>
+    <p class="legend"> Typical benign MYBPC3/noncoding variant score: 37%. This variant's score is 40%. Red pushes toward pathogenic, blue toward benign. Completeness gap 0.04 points.</p>
+   <svg viewBox="0 0 640 260" width="100%" role="img" aria-label="How much each reason moves the score"><line x1="0" x2="640" y1="122.9" y2="122.9" stroke="#16213A" stroke-width="1"/><text x="0" y="116.9" class="svg-small">↑ toward disease</text><text x="0" y="136.9" class="svg-small">↓ toward benign</text><rect x="122.0" y="24.0" width="46.0" height="98.9" fill="#B3261E"/><text x="145.0" y="18.0" text-anchor="middle" class="svg-strong">+11</text><text x="145.0" y="204" text-anchor="middle" class="svg-small">DNA</text><text x="145.0" y="218" text-anchor="middle" class="svg-small">letters</text><rect x="212.0" y="122.9" width="46.0" height="51.1" fill="#1A5FB4"/><text x="235.0" y="188.0" text-anchor="middle" class="svg-strong">−6</text><text x="235.0" y="204" text-anchor="middle" class="svg-small">Exon number</text><text x="235.0" y="218" text-anchor="middle" class="svg-small">and NMD</text><rect x="302.0" y="122.9" width="46.0" height="40.7" fill="#1A5FB4"/><text x="325.0" y="177.7" text-anchor="middle" class="svg-strong">−5</text><text x="325.0" y="204" text-anchor="middle" class="svg-small">Mutation-rate</text><text x="325.0" y="218" text-anchor="middle" class="svg-small">signals</text><rect x="392.0" y="101.2" width="46.0" height="21.8" fill="#B3261E"/><text x="415.0" y="95.2" text-anchor="middle" class="svg-strong">+2</text><text x="415.0" y="204" text-anchor="middle" class="svg-small">Position along</text><text x="415.0" y="218" text-anchor="middle" class="svg-small">the gene</text><rect x="482.0" y="122.9" width="46.0" height="15.8" fill="#1A5FB4"/><text x="505.0" y="152.8" text-anchor="middle" class="svg-strong">−2</text><text x="505.0" y="204" text-anchor="middle" class="svg-small">Splice-site</text><text x="505.0" y="218" text-anchor="middle" class="svg-small">distance</text><rect x="572.0" y="107.2" width="46.0" height="15.8" fill="#B3261E"/><text x="595.0" y="101.2" text-anchor="middle" class="svg-strong">+2</text><text x="595.0" y="204" text-anchor="middle" class="svg-small">Position in</text><text x="595.0" y="218" text-anchor="middle" class="svg-small">the protein</text><text x="370.0" y="252" text-anchor="middle" class="svg-strong">Baseline 36.9% + all reasons +3.2 points   ≈   this variant 40.1%</text></svg>
+   <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr><tr><td>DNA letters<br><span class='legend'> Inputs: the original letter and the new letter</span></td><td>G&gt;C on the genome, C&gt;G on the gene&#x27;s own strand (complemented).<br><span class='legend'>Split by input (points): new letter C +24.3, original letter G -13.9, original letter C -7.1, new letter T +3.4, new letter A +2.8, new letter G +2.3, original letter T -0.8, original letter A +0.1</span></td><td class='num up'>+11.0 points</td></tr><tr><td>Exon number and NMD<br><span class='legend'> Inputs: how far along the exons, and whether it escapes nonsense-mediated decay</span></td><td>Exon 3 of 35<br><span class='legend'>Split by input (points): exon number (how far along) -7.8, last exon +2.1</span></td><td class='num down'>-5.7 points</td></tr><tr><td>Mutation-rate signals<br><span class='legend'> Inputs: transition or not, CpG site or not</span></td><td>DNA Sequence group not found<br><span class='legend'>Split by input (points): CpG site -8.3, transition +3.7</span></td><td class='num down'>-4.5 points</td></tr><tr><td>Position along the gene<br><span class='legend'> Inputs: how far along the gene the variant is</span></td><td>10% of the way along the stretch of the gene that the training variants cover (baseline: 62%)<br><span class='legend'>Split by input (points): position along the gene +6.3, position along the gene (MYBPC3) -3.9</span></td><td class='num up'>+2.4 points</td></tr><tr><td>Splice-site distance<br><span class='legend'> Inputs: how far the variant is from the nearest exon edge, and whether it is in an intron</span></td><td>In an intron, 16 letters from the edge of exon 3 (splice donor side)<br><span class='legend'>Split by input (points): distance into the intron -1.4, in an intron -0.2, distance to the exon edge -0.2</span></td><td class='num down'>-1.8 points</td></tr><tr><td>Position in the protein<br><span class='legend'> Inputs: how far along the protein the change is</span></td><td>11% of the way along the protein (baseline: 57%)<br><span class='legend'>Split by input (points): position along the protein +4.4, position along the protein (MYBPC3) -2.6</span></td><td class='num up'>+1.8 points</td></tr></table>
 
    <!-- Where the model sits in the protein, how much to trust it, using flag(), and what other tools say.-->
-   <h2>Where it sits in the protein</h2>
+   <h2> Protein location </h2>
 <svg viewBox="0 0 640 86" width="100%" role="img" aria-label="Where the variant sits in the MYBPC3 protein"><rect x="20" y="40" width="600" height="8" fill="#D9DEE5" rx="4"/><rect x="91.6" y="34" width="48.5" height="20" fill="#C3CEDC" rx="3"/><text x="115.9" y="70" text-anchor="middle" class="svg-small">C1</text><rect x="140.7" y="34" width="49.0" height="20" fill="#C3CEDC" rx="3"/><text x="165.2" y="70" text-anchor="middle" class="svg-small">M-motif</text><rect x="190.1" y="34" width="42.4" height="20" fill="#C3CEDC" rx="3"/><text x="211.4" y="70" text-anchor="middle" class="svg-small">C2</text><rect x="233.0" y="34" width="42.4" height="20" fill="#C3CEDC" rx="3"/><text x="254.2" y="70" text-anchor="middle" class="svg-small">C3</text><rect x="275.9" y="34" width="41.9" height="20" fill="#C3CEDC" rx="3"/><text x="296.9" y="70" text-anchor="middle" class="svg-small">C4</text><rect x="323.5" y="34" width="59.4" height="20" fill="#C3CEDC" rx="3"/><text x="353.2" y="70" text-anchor="middle" class="svg-small">C5</text><rect x="384.3" y="34" width="45.2" height="20" fill="#C3CEDC" rx="3"/><text x="407.0" y="70" text-anchor="middle" class="svg-small">C6</text><rect x="430.5" y="34" width="44.8" height="20" fill="#C3CEDC" rx="3"/><text x="452.9" y="70" text-anchor="middle" class="svg-small">C7</text><rect x="477.2" y="34" width="44.3" height="20" fill="#C3CEDC" rx="3"/><text x="499.3" y="70" text-anchor="middle" class="svg-small">C8</text><rect x="522.9" y="34" width="44.8" height="20" fill="#C3CEDC" rx="3"/><text x="545.3" y="70" text-anchor="middle" class="svg-small">C9</text><rect x="576.2" y="34" width="43.8" height="20" fill="#C3CEDC" rx="3"/><text x="598.1" y="70" text-anchor="middle" class="svg-small">C10</text><line x1="83.6" x2="83.6" y1="14" y2="58" stroke="#16213A" stroke-width="2"/><circle cx="83.6" cy="12" r="5" fill="#16213A"/><text x="83.6" y="8" text-anchor="middle" class="svg-small svg-bold">codon 136</text><text x="20" y="84" class="svg-small">1</text><text x="620" y="84" text-anchor="end" class="svg-small">1274</text></svg>
-<h2>How much to trust this</h2>
+<h2>Flags</h2>
 <div class='flag'><strong>Caution: Models disagree</strong>The three models disagree by 0.38.</div>
-<h2>What other tools say</h2>
+<h2> Other tool predictors </h2>
 <table><tr><th>Tool</th><th class="num">Score</th><th>Published category</th></tr><tr><td>REVEL</td><td class='num'>none</td><td>no score (only scores missense)</td></tr><tr><td>AlphaMissense</td><td class='num'>none</td><td>no score (only scores missense)</td></tr><tr><td>CADD (PHRED)</td><td class='num'>none</td><td>no score</td></tr></table>
-<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7]. In cross-validation on missense variants my model tied all three; on TTN stop codons it beat CADD.</p>
+<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7].</p>
 
 <!-- Footer: model, explanation method, limits, and every reference used on this page -->
 <div class="foot">
-<p><strong>Model:</strong> CardiacCNN, 3 models trained on ClinVar [9] and gnomAD [10] variants.</p>
-<p><strong>Explanation:</strong> Integrated Gradients [1] computed with Captum [2].</p>
-<p><strong>Limits:</strong> Not validated for clinical use.</p>
+<p><strong>Model:</strong> CardiacCNN, a 1D CNN trained on genomic windows (average of 3 models), combined with 49 annotation features.</p>
+<p><strong>Explanation.</strong> Integrated Gradients [1] computed with Captum [2]. The contributions add up to the difference between the baseline score and this variant's score.</p>
+<p><strong>Score bands.</strong> High: 80% or more. Moderate: 60 to 79%. Uncertain: 41 to 59%. Low: 40% or less.</p>
 <p><strong>References</strong></p>
 <ol>
 <li>Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks. ICML 2017.</li>

@@ -397,18 +397,18 @@ def describe(group, raw, typ, row, names):
 
     # Returns the position in the protein, and compares it to the typical benign control
     if group == "Position in the protein":
-        return f"{pct(raw['tx_protein_frac'])} of the way along the protein (typical control: {pct(typ['tx_protein_frac'])})" 
+        return f"{pct(raw['tx_protein_frac'])} of the way along the protein (baseline: {pct(typ['tx_protein_frac'])})" 
 
     if group == "Position along the gene":
         # If the relative position is outside of the scale, that means the variant has a stretch of the gene that
         # is outside what the training variants cover 
         if raw["rel_pos"] < 0 or raw["rel_pos"] > 1:
             return (f"Outside the stretch of the gene that the training variants cover, so the model has never seen a "
-                    f"variant here (typical control: {pct(typ['rel_pos'])} of the way along)")
+                    f"variant here (baseline: {pct(typ['rel_pos'])} of the way along)")
 
         # Returns the relative position along that the variants cover, and compares it to the typical benign variant
         return (f"{pct(raw['rel_pos'])} of the way along the stretch of the gene that the training variants cover"
-                f" (typical control: {pct(typ['rel_pos'])})")
+                f" (baseline: {pct(typ['rel_pos'])})")
 
     if group == "Exon number and NMD":
         # Finds the # exon out of total exons (like Exon 242 out of 324)
@@ -426,7 +426,7 @@ def describe(group, raw, typ, row, names):
     # Includes how used the TTN exon is for the variant (using PSI scores)
     if group == "Heart use of this TTN exon":
         return (f"Heart TTN messages include this exon {pct(raw['ttn_psi_dcm'])} of the time in DCM hearts and "
-                f"{pct(raw['ttn_psi_gtex'])} in healthy hearts (typical control: {pct(typ['ttn_psi_dcm'])})")
+                f"{pct(raw['ttn_psi_gtex'])} in healthy hearts (baseline: {pct(typ['ttn_psi_dcm'])})")
 
     # Returns the specific TTN isoform if the variant is in group "TTN_isoforms"
     if group == "TTN isoforms":
@@ -479,8 +479,7 @@ def describe(group, raw, typ, row, names):
             return (f"{row['ref']}>{row['alt']} on the genome, {ref_c}>{alt_c} on the gene's own strand (complemented). It replaces the {letter} of "
                     f"the {signal} signal that marks the exon edge")
 
-        return (f"{row['ref']}>{row['alt']} on the genome, {ref_c}>{alt_c} on the gene's own strand (complemented). Next to a splice site the "
-                f"exact letters matter, while elsewhere they mostly reflect which changes are common")
+        return (f"{row['ref']}>{row['alt']} on the genome, {ref_c}>{alt_c} on the gene's own strand (complemented).")
 
     if group == "Mutation-rate signals":
 
@@ -490,9 +489,7 @@ def describe(group, raw, typ, row, names):
 
         # A CpG site is 10x more likely to cause a mutation, so it is marked if present
         kind += " at a CpG site" if raw["cpg"] > 0 else ", not at a CpG site"
-
-        # Cautionary message
-        return (f"{kind}. These describe how often a change like this happens, not necessarily how harmful it is")
+        return f"{kind}."
 
     if group == "DNA sequence (CNN branch)":
         return "Pattern the convolutional branch read in the 201-letter DNA window around the mutation"
@@ -509,7 +506,7 @@ def flags(row, raw, ig, ctx):
         # Finds the number of benign TTN nonsense variants that also have PSI score > 0.9 to serve as a comparison group
         # for TTN nonsense variants that have PSI score > 0.9.
         out.append(("limit", "TTN high-use exon",
-                    f"{ctx['ttn_high_controls']} of {ctx['ttn_controls']} benign controls in my data "
+                    f"{ctx['ttn_high_controls']} of {ctx['ttn_controls']} benign controls in the data "
                     f"also carry a stop codon in a TTN exon the heart uses at least 90% of the time. Inside that "
                     f"group the model separates patients from controls only slightly better than chance "
                     f"(AUC {ctx['ttn_high_auc']:.2f})."))
@@ -533,7 +530,7 @@ def flags(row, raw, ig, ctx):
     # Flags if the variant is outside of the range of training variants, or > 3000 bases away from the nearest training variant
     # of the same gene and consequence
     if raw["rel_pos"] < 0 or raw["rel_pos"] > 1 or nearest > 3000:
-        where = ("Beyond the range of training variants" if (raw["rel_pos"] < 0 or raw["rel_pos"] > 1)
+        where = ("beyond the range of training variants" if (raw["rel_pos"] < 0 or raw["rel_pos"] > 1)
                  else f"{nearest:,.0f} letters from the nearest training variant of this kind")
 
         # Returns the unfamiliar region and how well the cross-validation ranked variants that were this far, compared to variants
@@ -570,9 +567,8 @@ def flags(row, raw, ig, ctx):
     if top == "Mutation-rate signals" and abs(groups[top]) > 0.05:
         without = float(ig["score"]) - groups[top]
         out.append(("caution", "Mutation-rate shortcut",
-                 f"The biggest reason is a mutation-rate signal ({100 * groups[top]:+.0f} points). It reflects how often "
-                 f"a change like this happens and how variants were collected, not harm. If this reason was removed, the score"
-                 f" would be about {pct(min(max(without, 0), 1))}."))
+                 f"The biggest reason is a mutation-rate signal ({100 * groups[top]:+.0f} points). If mutation-rate signals were removed, the score"
+                 f" would be {pct(min(max(without, 0), 1))}."))
 
     #  Looks up other tools' scores
     key = f"{row['chrom']}:{int(row['pos'])}{row['ref']}>{row['alt']}"
@@ -591,9 +587,9 @@ def flags(row, raw, ig, ctx):
             # If a tool does indeed find a variant as benign and my model finds it to be pathogenic, write a cautionary message
             if against:
 
-                # "Leans" fixes the grammar if one tool disagrees, otherwise it lists all the tools that disagree
+                # "Leans" fixes the grammar if exactlyone tool disagrees; >= 1, it lists all the tools that disagree
                 out.append(("caution", "Other tools disagree",
-                            f"Other tools disagree: {' and '.join(against)} {'lean' if len(against) > 1 else 'leans'} "
+                            f"{' and '.join(against)} {'lean' if len(against) > 1 else 'leans'} "
                             f"benign, while this model scores {pct(score)}."))
 
         # If my model confidently flags a variant as benign, try to find a tool that says it is pathogenic
@@ -606,7 +602,7 @@ def flags(row, raw, ig, ctx):
 
                 # "Leans" fixes the grammar if one tool disagrees, otherwise it lists all the tools that disagree
                 out.append(("caution", "Other tools disagree",
-                            f"Other tools disagree: {' and '.join(against)} {'lean' if len(against) > 1 else 'leans'} "
+                            f"{' and '.join(against)} {'lean' if len(against) > 1 else 'leans'} "
                             f"pathogenic, while this model scores {pct(score)}."))
 
     # If the variant is in a group of similar variants that have a within_stratum AUC-ROC score of less than 0.7 (like ‘MYBPC3 missense”), 
@@ -620,7 +616,7 @@ def flags(row, raw, ig, ctx):
     return out
 
 # A color pallete for different parts of the picture being made using SVG, with red to indicate disease, blue
-# to indicate benignity, the normal variant being colored in black, the typical control being in dark gray, and background
+# to indicate benignity, the normal variant being colored in black, the baseline being in dark gray, and background
 # marks in light gray.
 DISEASE, BENIGN, INK, MUTED, RULE = "#B3261E", "#1A5FB4", "#16213A", "#5B6577", "#D9DEE5"
 
@@ -638,7 +634,7 @@ def scale_svg(score, baseline, width = 640):
       <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{BENIGN}"/><stop offset="1" stop-color="{DISEASE}"/></linearGradient></defs>
       <rect x="20" y="30" width="{width - 40}" height="10" rx="5" fill="url(#g)" opacity="0.28"/>
       <line x1="{x(baseline):.1f}" x2="{x(baseline):.1f}" y1="24" y2="46" stroke="{MUTED}" stroke-width="2" stroke-dasharray="3 3"/>
-      <text x="{min(max(x(baseline), 70), width - 70):.1f}" y="62" text-anchor="middle" class="svg-small">typical control {pct(baseline)}</text>
+      <text x="{min(max(x(baseline), 70), width - 70):.1f}" y="62" text-anchor="middle" class="svg-small">baseline {pct(baseline)}</text>
       <circle cx="{x(score):.1f}" cy="35" r="9" fill="{INK}"/>
       <text x="{min(max(x(score), 70), width - 70):.1f}" y="17" text-anchor="middle" class="svg-strong">this variant {pct(score)}</text>
       <text x="20" y="62" class="svg-small">0%</text><text x="{width - 20}" y="62" text-anchor="end" class="svg-small">100%</text>
@@ -758,8 +754,8 @@ def protein_svg(gene, codon, n_codons, ctx, width = 640):
 CSS = """
 :root { --ink:#16213A; --muted:#5B6577; --rule:#D9DEE5; --panel:#F4F6F9; --disease:#B3261E; --benign:#1A5FB4; --amber:#8A5A12; }
 * { box-sizing: border-box; }
-body { margin: 0; background: #E9EDF2; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
-.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in; box-shadow: 0 1px 3px rgba(22,33,58,.18); }
+body { margin: 0; background: #fff; color: var(--ink); font: 14px/1.5 "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.page { width: 8.5in; min-height: 11in; margin: 24px auto; background: #fff; padding: 0.55in 0.6in; }
 h1, h2 { font-family: Cambria, "Times New Roman", serif; font-weight: 600; letter-spacing: 0; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0; }
 h1 .gene { font-style: italic; }
@@ -769,7 +765,7 @@ h2 { font-size: 16px; margin: 22px 0 6px; padding-top: 10px; border-top: 1px sol
 .notice { color: var(--amber); font-weight: 600; }
 .ids { color: var(--muted); margin: 4px 0 0; }
 .call { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; margin-top: 16px; align-items: start; }
-.big { font-family: Cambria, "Times New Roman", serif; font-size: 44px; line-height: 1; font-variant-numeric: tabular-nums;}
+.big { font-family: Cambria, "Times New Roman", serif; font-size: 32px; line-height: 1; font-variant-numeric: tabular-nums;}
 .verdict { font-size: 15px; margin: 6px 0 4px; }
 .classes { display: flex; height: 10px; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; }
 .legend { font-size: 12px; color: var(--muted); }
@@ -796,7 +792,7 @@ a { color: var(--ink); }
 # Uses HTML to work out the values from the data and then place it into one finished HTML page
 def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", today = ""):
 
-    # Finds the type of variant and its typical control, and the associated scores
+    # Finds the type of variant and its baseline, and the associated scores
     gene, cons = row["gene"], row["consequence"]
     cell = f"{gene}/{cons}"
     typ = ctx["typical_raw"][cell]
@@ -822,13 +818,13 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
     # Translates the pathogenicity scores into words
     if score >= 0.8:
-        verdict = f"Leans disease-causing ({disease})"
+        verdict = f"High ({disease})"
     elif score >= 0.6:
-        verdict = f"Leans toward disease-causing ({disease}), with uncertainty"
+        verdict = f"Moderate ({disease})"
     elif score > 0.4:
-        verdict = "Uncertain: the model cannot call this one"
+        verdict = "Uncertain"
     else:
-        verdict = "Leans benign"
+        verdict = "Low"
 
     # Looks up the cross-validated AUC-ROC score and calls the calibration function to place the score in a range
     auc = ctx["cell_auc"].get(cell, np.nan)
@@ -836,8 +832,7 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
     # Calibration text saying among these scores, this many were pathogenic
     cal_text = (f"Among held-out cross-validation predictions for this kind of variant that scored {100 * cal[0]:.0f}% to "
-                f"{100 * cal[1]:.0f}%, {pct(cal[2])} were pathogenic ({cal[3]:,} predictions of {cal[4]:,} variants, with "
-                f"the benchmark being half pathogenic by design).") if cal else ""
+                f"{100 * cal[1]:.0f}%, {pct(cal[2])} were pathogenic ({cal[3]:,} predictions of {cal[4]:,} variants).") if cal else ""
 
     # Defines the key and then finds the tool scores using that key
     key = f"{row['chrom']}:{int(row['pos'])}{row['ref']}>{row['alt']}"
@@ -870,10 +865,10 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
         # Adds an explanation for each row to show where it was made from, describes the variant, converts the decimal value to 
         # + __ points, like 0.234 becoming +23.4 pts
-        detail_rows += (f"<tr><td>{html.escape(g)}<br><span class='legend'>Created by: {html.escape(INPUTS.get(g, ''))}</span></td>"
+        detail_rows += (f"<tr><td>{html.escape(g)}<br><span class='legend'>Inputs: {html.escape(INPUTS.get(g, ''))}</span></td>"
                         f"<td>{html.escape(describe(g, raw, typ, row, names))}"
                         f"<br><span class='legend'>Split by input (points): {html.escape(split or 'every input under 0.05')}</span></td>"
-                        f"<td class='num {cls}'>{'+' if v > 0 else '-'}{abs(100 * v):.1f} pts</td></tr>")
+                        f"<td class='num {cls}'>{'+' if v > 0 else '-'}{abs(100 * v):.1f} points</td></tr>")
         
     # Flags any concerns, via the previously defined flag() function, making sure to bold the reason, like “Canonical splice site"
     kind_name = {"limit": "Known limit", "rule": "Existing rule", "caution": "Caution"}
@@ -884,7 +879,7 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
     # If the label (like "HCM") is already known (like for demo variants), return it just in the report
     # to see how the model did
-    truth_html = f"<p><strong>Label in my data (hidden from the model):</strong> {html.escape(truth)}</p>" if truth else "" 
+    truth_html = f"<p><strong>Label in the data (hidden from the model):</strong> {html.escape(truth)}</p>" if truth else "" 
 
     # Gets the codon and how far along the protein the variant is, using protein_svg()
     codon = names.get("codon")
@@ -922,7 +917,8 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
   <div>
     <div class="big">{pct(score)}</div>
     <p class="verdict"><strong>{html.escape(verdict)}</strong></p>
-    <p class="legend">Chance of being disease-causing (HCM or DCM), averaged over 3 models ({models_text}).</p>
+    <p class="legend">Model score, averaged over 3 models ({models_text}).</p>
+    <p class="legend">Baseline (typical benign {html.escape(cell)} variant): {pct(base)}. This variant: {pct(score)}. Red pushes toward pathogenic, blue toward benign. Completeness gap {100 * gap:.2f} points.</p>
 
     <div class="classes" aria-hidden="true"><div style="width:{100 * p_hcm:.1f}%;background:{DISEASE}"></div><div style="width:{100 * p_dcm:.1f}%;background:#6E2433"></div><div style="width:{100 * p_ben:.1f}%;background:{BENIGN}"></div></div>
     <p class="legend">HCM {pct(p_hcm)}, DCM {pct(p_dcm)}, benign {pct(p_ben)}</p>
@@ -930,8 +926,8 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
   
   <!-- How reliable the model is for similar variants, and its cross-validation AUC-ROC score-->
   <div class="panel">
-    <p><strong>How reliable is the model for {html.escape(cell)} variants?</strong></p>
-    <p>Cross-validated AUC {auc:.2f} (0.50 = coin flip, 1.00 = perfect), from {ctx['fit_counts'].get(cell, 0):,} training variants of this kind.</p>
+    <p><strong> Model reliability for {html.escape(cell)} variants</strong></p>
+    <p>Cross-validated AUC {auc:.2f}, from {ctx['fit_counts'].get(cell, 0):,} training variants of this kind.</p>
     <p>{html.escape(cal_text)}</p>
     {truth_html}
   </div>
@@ -940,25 +936,25 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
   {scale_svg(score, base)}
 
    <!--Completeness axiom in words, to show how the score went from an average benign variant to its actual score-->
-   <h2>Why the model says this</h2>
-   <p class="legend">Typical control = the average benign training variant of this gene and type, in this variant's own DNA window. Integrated Gradients splits the difference between it ({pct(base)}) and this variant ({pct(score)}) into one piece per reason. The difference between the baseline and variant is how IG can calculate attribtion scores. (gap {100 * gap:.2f} points). Red columns push toward disease, blue columns toward benign.</p>
+   <h2> Model score breakdown</h2>
+   <p class="legend">Typical control means the average benign training variant of this gene and type, in this variant's own DNA window. The difference between the baseline and variant is how IG can calculate attribtion scores. (gap {100 * gap:.2f} points). Red columns represent disease, blue columns represent benign.</p>
    {reasons_svg(base, items, score)}
    <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr>{detail_rows}</table>
 
    <!-- Where the model sits in the protein, how much to trust it, using flag(), and what other tools say.-->
-   <h2>Where it sits in the protein</h2>
+   <h2> Protein location </h2>
 {protein}
-<h2>How much to trust this</h2>
+<h2>Flags</h2>
 {flag_html}
-<h2>What other tools say</h2>
+<h2> Other tool predictors </h2>
 <table><tr><th>Tool</th><th class="num">Score</th><th>Published category</th></tr>{tool_rows}</table>
-<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7]. In cross-validation on missense variants my model tied all three; on TTN stop codons it beat CADD.</p>
+<p class="legend">REVEL, CADD, AlphaMissense categories: references [4] and [7].</p>
 
 <!-- Footer: model, explanation method, limits, and every reference used on this page -->
 <div class="foot">
-<p><strong>Model:</strong> CardiacCNN, 3 models trained on ClinVar [9] and gnomAD [10] variants.</p>
-<p><strong>Explanation:</strong> Integrated Gradients [1] computed with Captum [2].</p>
-<p><strong>Limits:</strong> Not validated for clinical use.</p>
+<p><strong>Model:</strong> CardiacCNN, a 1D CNN trained on genomic windows (average of 3 models), combined with 49 annotation features.</p>
+<p><strong>Explanation.</strong> Integrated Gradients [1] computed with Captum [2]. The contributions add up to the difference between the baseline score and this variant's score.</p>
+<p><strong>Score bands.</strong> High pathogenicity chance: 80% or more. Moderate pathogenicity chance: 60 to 79%. Uncertain: 41 to 59%. Low pathogenicity chance: 40% or less.</p>
 <p><strong>References</strong></p>
 <ol>
 <li>Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks. ICML 2017.</li>
@@ -1089,4 +1085,3 @@ def pick_showcase(table, high = 3, low = 2):
     for _, part in clean.groupby(["gene", "consequence"]):
         picks += list(part.nlargest(high, "score").index) + list(part.nsmallest(low, "score").index)
     return list(dict.fromkeys(picks))
-    
