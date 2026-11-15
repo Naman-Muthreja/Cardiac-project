@@ -937,7 +937,7 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
    <!--Completeness axiom in words, to show how the score went from an average benign variant to its actual score-->
    <h2> Model score breakdown</h2>
-   <p class="legend">Typical control means the average benign training variant of this gene and type, in this variant's own DNA window. The difference between the baseline and variant is how IG can calculate attribtion scores. (gap {100 * gap:.2f} points). Red columns represent disease, blue columns represent benign.</p>
+   <p class="legend">Typical control means the average benign training variant of this gene and type, in this variant's own DNA window. The difference between the baseline and variant is how IG can calculate attribution scores. (gap {100 * gap:.2f} points). Red columns represent disease, blue columns represent benign.</p>
    {reasons_svg(base, items, score)}
    <table><tr><th>Reason</th><th>What is true for this variant</th><th class="num">Effect</th></tr>{detail_rows}</table>
 

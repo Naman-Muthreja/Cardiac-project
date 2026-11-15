@@ -25,7 +25,7 @@ EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 def keys_of(df):
     return df["chrom"].astype(str) + ":" + df["pos"].astype(int).astype(str) + df["ref"] + ">" + df["alt"]
 
-# Assigns the cross-validation benignity and pathogenic prediction scores for each variant in a gene-consequence group.\
+# Assigns the cross-validation benignity and pathogenic prediction scores for each variant in a gene-consequence group.
 # Returns 1 minus the probability of being benign because the saved cv explanations show the chance of benigity.
 def cv_rows(cv_preds):
     return cv_preds.assign(model = 1 - cv_preds["p_benign"], cell = cv_preds["gene"] + "/" + cv_preds["consequence"])
@@ -75,3 +75,58 @@ def ttn_vs_curator_rule(matched, setup, cv_preds, n_boot = 1000):
     out = [compare(rows, "model", "psi", "TTN stop codons, model vs exon usage (PSI)", n_boot = n_boot),
            compare(rows, "model", "rule", "TTN stop codons, model vs PSI (>0.9) and A-band location", n_boot = n_boot)]
     return pd.DataFrame(out)
+
+# Dictionary for the archived files, most important columns, and correct genes
+ARCHIVE_FILES = {"2020-01": "variant_summary_2020-01.txt.gz", "2023-01": "variant_summary_2023-01.txt.gz"}
+OLD_COLS = ["GeneSymbol", "Type", "ClinicalSignificance", "Assembly", "Chromosome", "Start", "ReferenceAllele",
+            "AlternateAllele", "PositionVCF", "ReferenceAlleleVCF", "AlternateAlleleVCF"]
+
+# Uses semicolons as separation, so I don’t accidentally use “MYH70” or similar named variants.
+OUR_GENES = r"(^|;)(MYH7|MYBPC3|TTN)(;|$)"
+
+# Searches for the SNV VUS variants, and retrieves information about that variant
+def read_archive(release):
+
+    # Glues the path together, to make sure that the variants are being saved to the correct location
+    path = os.path.join(ARCHIVE, ARCHIVE_FILES[release])
+    assert os.path.exists(path), f"Missing {path}, not downloaded."
+
+    parts = []
+
+    # Reads TSVs 200,000 rows at a time, filtering only for OLD_COLS
+    for chunk in pd.read_csv(path, sep = "\t", dtype = str, usecols = lambda c: c in OLD_COLS, chunksize = 200_000):
+
+        # Keeps the gene name, genomic assembly, and only SNV variants 
+        keep = (chunk["GeneSymbol"].str.contains(OUR_GENES, na = False) & (chunk["Assembly"] == "GRCh38")
+                & (chunk["Type"] == "single nucleotide variant"))
+        parts.append(chunk[keep])
+
+    # Concatenates all the individual tables formed into one, assigns start, reference base, and alternate base
+    old = pd.concat(parts, ignore_index = True)
+    old = old.assign(pos = old["Start"], ref = old["ReferenceAllele"], alt = old["AlternateAllele"])
+
+    # Makes sure the position is a real number, that the reference base is a DNA base, and alternate base is a DNA base
+    ok = old["pos"].str.isdigit() & old["ref"].isin(list("ACGT")) & old["alt"].isin(list("ACGT"))
+
+    # Gets the chromosome number, sees if the "ClinicalSignificance" column includes "uncertain" or "conflicting", and returns
+    # the data
+    old = old[ok].copy()
+    old = old.assign(chrom = old["Chromosome"], pos = old["pos"].astype(int), release = release)
+    old["uncertain"] = old["ClinicalSignificance"].str.contains("Uncertain significance|Conflicting", case = False, na = False)
+    return old[["chrom", "pos", "ref", "alt", "ClinicalSignificance", "uncertain", "release"]]
+
+# Finds the hard variants (uncertain or conflicting) for both 2020 and 2023
+def find_hard(cv_preds):
+
+    # Reads the VUS variants for 2020 and 2023, marking "uncertain" variants
+    old = pd.concat([read_archive(r) for r in ARCHIVE_FILES], ignore_index = True)
+    unsure_keys = set(keys_of(old[old["uncertain"]]))
+
+    # Calls on cv_rows() for probability of benign vs pathogenic and keys_of() for variant IDs
+    rows = cv_rows(cv_preds)
+    rows["key"] = keys_of(rows)
+
+    # Tests specifically on pathogenic variants
+    rows["hard"] = rows["key"].isin(unsure_keys) & (rows["label"] != "Benign")
+    
+    return rows, old

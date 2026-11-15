@@ -298,7 +298,7 @@ def annotate(df, ann_dir = ANN_DIR):
                 # Translates the DNA sequence because the stored window is the plus end, but the gene is actually read from the minus strand.
                 codon = "".join(r.ref_sequence[p - pos + 100] for p in codon_pos).translate(COMPLEMENT)
 
-                # This changes the codon to include the alternate base, also known as the mutation. 
+                # This changes the codon to include the alternate base (mutation). 
                 # It finds the correct position to keep the alternate base by using frame (variant position), and then translates the regular sequence to the 
                 # alternate, mutation-including one.
                 mutant = list(codon)
