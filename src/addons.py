@@ -103,19 +103,18 @@ def read_archive(release):
         parts.append(chunk[keep])
 
     # Concatenates all the individual tables formed into one, assigns start, reference base, and alternate base
-    old = pd.concat(parts, ignore_index = True)
-    old = old.assign(pos = old["Start"], ref = old["ReferenceAllele"], alt = old["AlternateAllele"])
-
-    # Makes sure the position is a real number, that the reference base is a DNA base, and alternate base is a DNA base
-    ok = old["pos"].str.isdigit() & old["ref"].isin(list("ACGT")) & old["alt"].isin(list("ACGT"))
-
-    # Finds the base of the position and the alternate base, either through VCF posiions or "Reference/Alternate"
-    old = old[ok].copy()
     if "PositionVCF" in old.columns:
         old = old.assign(pos = old["PositionVCF"], ref = old["ReferenceAlleleVCF"], alt = old["AlternateAlleleVCF"])
     else:
         old = old.assign(pos = old["Start"], ref = old["ReferenceAllele"], alt = old["AlternateAllele"])
 
+    # Makes sure the position is a real number, that the reference base is a DNA base, and alternate base is a DNA base
+    ok = old["pos"].str.isdigit() & old["ref"].isin(list("ACGT")) & old["alt"].isin(list("ACGT"))
+
+    # Finds the base of the position and the alternate base, either through VCF posiions or "Reference/Alternate", saves chromosome number
+    old = old[ok].copy()
+    old = old.assign(chrom = old["Chromosome"], pos = old["pos"].astype(int), release = release)
+    
     # Sees if the "ClinicalSignificance" column includes "uncertain" or "conflicting", and returns the data
     old["uncertain"] = old["ClinicalSignificance"].str.contains("Uncertain significance|Conflicting", case = False, na = False)
     return old[["chrom", "pos", "ref", "alt", "ClinicalSignificance", "uncertain", "release"]]
