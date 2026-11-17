@@ -1,6 +1,6 @@
 """
 addons.py includes 3 addons that are used as additional benchmarks for my model. 
-1. TTN vs the curator's rule, which compares my model to whether the TTN nonsense variant to the typical rules used (A-band, PSI scores => 0.9)
+1. TTN vs the curator's rule, which compares my model to the typical rules used (A-band, PSI scores >= 0.9) for TTN nonsense variants.
 2. Hard variants. Checks to see how well the model does on hard variants that were VUS or conflicting in ClinVar in 2020 or 2023 
    and have a clear label now. Also compares with tools like REVEL, CADD, and AlphaMissense.
 3. Dated VUS recheck. The VUS scores committed to GitHub on November 6, 2026 were compared with ClinVar on _____ to check how
@@ -15,13 +15,18 @@ import requests
 import Revel_cadd_alphamissense_bench as bench
 from sklearn.metrics import roc_auc_score
 
-# Pathways, with the current location, the path of the data being saved, and eutils
+# Pathways, with the current location, the path of the data being saved, and eutils. Reads the data, and also defines tools.
 HERE = os.path.dirname(os.path.abspath(__file__))
 EXTERNAL = os.path.join(HERE, "..", "data", "external")
 TOOLS = ["revel", "alphamissense", "cadd"]
 ARCHIVE = os.path.join(EXTERNAL, "clinvar_archive")
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 
+# Rewrites the ID format into my own ID format
+def tool_key(ids):
+    key = ids.str.replace(r"^chr(\w+):g\.(\d+)([ACGT])>([ACGT])$", r"\1:\2\3>\4", regex = True)
+    assert not key.str.startswith("chr").any(), "some tool IDs are not in the chrN:g.POSREF>ALT form"
+    return key
 
 # Returns the unique ID for each variant, including chromosome number, position, reference base, and alternate base.
 def keys_of(df):
@@ -36,11 +41,11 @@ def cv_rows(cv_preds):
 def compare(rows, score_a, score_b, title, by_cell = False, n_boot = 1000):
 
     # Calculates the AUC-ROC score for each variant group consisting of the same gene and consequence with by_cell = True,
-    # using fold_auc().
+    # using fold_auc()
     a, b = bench.fold_auc(rows, score_a, by_cell = by_cell), bench.fold_auc(rows, score_b, by_cell = by_cell)
 
-    # 95% confidence interval through paired_bootstrap(), and creates a verdict to determine if the model did better or 
-    # worse than the PSI scores 
+    # 95% confidence interval through paired_bootstrap(), and creates a verdict to determine if the model did better
+    # or worse than the other tool (like PSI scores)
     low, high = bench.paired_bootstrap(rows, score_a, score_b, by_cell = by_cell, n_boot = n_boot)
     verdict = "model is better" if low > 0 else ("model is worse" if high < 0 else "model ties")
 
@@ -76,7 +81,7 @@ def ttn_vs_curator_rule(matched, setup, cv_preds, n_boot = 1000):
 
     # Calls the compare function, to compare the score between the curators rule (PSI and A-band location) and my model
     out = [compare(rows, "model", "psi", "TTN stop codons, model vs exon usage (PSI)", n_boot = n_boot),
-           compare(rows, "model", "rule", "TTN stop codons, model vs PSI (>0.9) or A-band location", n_boot = n_boot)]
+           compare(rows, "model", "rule", "TTN stop codons, model vs PSI (>=0.9) or A-band location", n_boot = n_boot)]
     return pd.DataFrame(out)
 
 # Dictionary for the archived files, most important columns, and correct genes
@@ -114,7 +119,7 @@ def read_archive(release):
     # Makes sure the position is a real number, that the reference base is a DNA base, and alternate base is a DNA base
     ok = old["pos"].str.isdigit() & old["ref"].isin(list("ACGT")) & old["alt"].isin(list("ACGT"))
 
-    # Finds the chromosome number after copying the df
+    # Takes the usable variants, assigns chromosome number and position, and adds the release date
     old = old[ok].copy()
     old = old.assign(chrom = old["Chromosome"], pos = old["pos"].astype(int), release = release)
     
@@ -125,7 +130,7 @@ def read_archive(release):
 # Finds the hard variants (uncertain or conflicting) for both 2020 and 2023, after reading all variants
 def find_hard(cv_preds):
 
-    # Reads the VUS variants for 2020 and 2023, marking "uncertain" variants
+    # Reads the variants for 2020 and 2023, marking "uncertain" variants
     old = pd.concat([read_archive(r) for r in ARCHIVE_FILES], ignore_index = True)
     unsure_keys = set(keys_of(old[old["uncertain"]]))
 
@@ -135,7 +140,7 @@ def find_hard(cv_preds):
     rows = cv_rows(cv_preds)
     rows["key"] = keys_of(rows)
 
-    # Tests specifically on pathogenic variants
+    # Marks variants as hard if they were VUS/Conflicting in the past or are benign (as a comparison in scores)
     rows["hard"] = rows["key"].isin(unsure_keys) & (rows["label"] != "Benign")
     
     return rows, old
@@ -173,12 +178,12 @@ def boot_diff(rows, score_a, score_b, n_boot = 1000, seed = 0):
     # Repeats the procedure "n_boot" amount of times
     for _ in range(n_boot):
 
-        # Randomly selects a variant, with replacement, resets the index, and appends the difference in AUC-ROC scores
+        # Randomly draws variants, with replacement, resets the index, and appends the difference in AUC-ROC scores
         pick = rng.choice(keys, size = len(keys), replace = True)
         sample = table.loc[pick].reset_index()
         diffs.append(cell_auc(sample, score_a) - cell_auc(sample, score_b))
 
-    # Finds the 95 percentile range and returns
+    # Finds the middle 95 percent and returns
     low, high = np.nanpercentile(diffs, [2.5, 97.5])
     return float(low), float(high)
 
@@ -188,15 +193,15 @@ def hard_variants(cv_preds, tools, n_boot = 1000):
     # Calls the find_hard() function defined earlier, drops duplicate rows
     rows, old = find_hard(cv_preds)
     rows = rows.drop(columns = [t for t in TOOLS if t in rows.columns])
-    tools = tools.assign(key = keys_of(tools)).drop_duplicates("key")[["key"] + TOOLS ]
+    tools = tools.assign(key = tool_key(tools["id"])).drop_duplicates("key")[["key"] + TOOLS ]
 
-    # Merges the rows 
+    # Merges the rows, attathcing each variant's tool scores.
     rows = rows.merge(tools, on = "key", how = "left")
     benign = rows["label"] == "Benign"
 
-    # hard_set includes all "hard" pathogenic variants and all benign variants (for comparison), while other_set is everything else
+    # hard_set includes all "hard" pathogenic variants and all benign variants (for comparison), while other_set is all non-hard pathogenic variants
     hard_set = rows[rows["hard"] | benign]
-    other_set = rows[(~rows["hard"] & ~benign) | benign]
+    other_set = rows[~rows["hard"]]
 
     # Calculates my model performance by adding hard pathogenic vs benign and other pathogenic vs benign to out
     out = [
@@ -223,17 +228,71 @@ def hard_variants(cv_preds, tools, n_boot = 1000):
         # If the confidence interval is all +, the model is better, and if all negative, the model is worse, else it ties
         verdict = "model is better" if low > 0 else ("model is worse" if high < 0 else "model ties")
 
-        # Numbers of both hard dataset, and benign
+        # Numbers of hard pathogenic variants and benign variants in the data
         n_hard = both.loc[both["hard"], "key"].nunique()
         n_ben = both.loc[both["label"] == "Benign", "key"].nunique()
 
         # Uses all of the metrics found to print out a final statement
         print(
-            f"Hard variants vs model: {a:.3f} vs {tool} {b:.3f}, with "
-            f"difference {a-b:+.3f} in confidence range[{low:+.3f}, {high:+.3f}], "
+            f"Hard variants, model: {a:.3f} vs {tool} {b:.3f}, with "
+            f"difference {a-b:+.3f} in confidence range [{low:+.3f}, {high:+.3f}], "
             f"meaning that the {verdict}, with "
             f"({n_hard} hard pathogenic variants / {n_ben} benign variants, scored by {tool})."
         )
         out.append({"comparison": f"hard variants, model vs {tool}", "a": "model", "auc_a": a, "b": tool, "auc_b": b,
                     "diff": a - b, "ci_low": low, "ci_high": high, "verdict": verdict, "pathogenic": n_hard, "benign": n_ben})
     return pd.DataFrame(out)
+
+# Makes sure that reclassifications still reclassify to a heart disease
+CARDIAC = r"cardi|heart|left ventricular"
+
+def clinvar_now(accessions, batch = 300):
+    out = []
+
+    # Turns VCV numbers like "VCV000036602" into "36602", to properly search ClinVar
+    uids = [str(int(a.replace("VCV", ""))) for a in accessions]
+
+    # Goes through the VUS variants batch (300) at a time
+    for start in range(0, len(uids), batch):
+        chunk = uids[start:start + batch]
+
+        # Asks for variant information up to 4 times, waiting longer each time
+        for attempt in range(4):
+            r = requests.post(EUTILS + "esummary.fcgi", data = {"db": "clinvar", "id": ",".join(chunk), "retmode": "json"}, timeout = 300)
+
+            # If the status code is not "too many variants" or a server problem, move on
+            if r.status_code != 429 and r.status_code < 500:
+                break
+            time.sleep(3 * (attempt + 1) ** 2)
+
+        # Raise for any issues and convert the result to json
+        r.raise_for_status()
+        result = r.json()["result"]
+
+        # For each variant ID in the chunk, grab the classification, like "Conflicting" or "HCM"
+        for uid in chunk:
+            g = result.get(uid, {}).get("germline_classification") or {}
+
+            # Loop over the list of traits and glues them together with ; (like MYBPC3-related disorder, Cardivascular Phenotype)
+            traits = "; ".join(t.get("trait_name", "") for t in g.get("trait_set", []))
+
+            # Appends the variant ID, evaluation date, current classification, and traits.
+            out.append({"uid": uid, "description_now": g.get("description", ""), "now_evaluated": g.get("last_evaluated", ""), "now_traits": traits})
+
+        # Waits half a second to prevent overwhelming ClinVar
+        time.sleep(0.5)
+    return pd.DataFrame(out)
+
+# Created function recheck_vus() to check how well the scores did on the reclassified VUS.
+def recheck_vus(scores_path, commit_date):
+
+    # Reads my committed scores, and calls clinvar_now based, with scores being the full file of rows
+    scores = pd.read_csv(scores_path)
+    now = clinvar_now(scores["clinvar_id"])
+
+    # Adds a scores column with the scores for each variant
+    scores = scores.assign(uid = [str(int(a.replace("VCV", ""))) for a in scores["clinvar_id"]]).merge(now, on = "uid", how = "left")
+
+    # Only counts labels that ClinVar decided on after my commit date
+    evaluated = pd.to_datetime(scores["now_evaluated"].str[:10], errors = "coerce")
+    after = evaluated >= pd.Timestamp(commit_date)

@@ -1,0 +1,6 @@
+comparison,a,auc_a,b,auc_b,diff,ci_low,ci_high,verdict,pathogenic,benign
+hard pathogenic vs benign,model,0.7165302706508991,,,,,,,,
+other pathogenic vs benign,model,0.7672600740057715,,,,,,,,
+"hard variants, model vs revel",model,0.7542902113107592,revel,0.7945081934807963,-0.040217982170037025,-0.1263033980063592,0.03815948115238844,model ties,48.0,172.0
+"hard variants, model vs alphamissense",model,0.7542902113107592,alphamissense,0.7572689344521536,-0.002978723141394357,-0.0762880272890549,0.07807325449791216,model ties,48.0,171.0
+"hard variants, model vs cadd",model,0.7029799281175796,cadd,0.519279325811475,0.18370060230610463,0.1144737633499043,0.2540884924143788,model is better,93.0,753.0
