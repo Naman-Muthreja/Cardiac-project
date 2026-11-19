@@ -260,7 +260,7 @@ def clinvar_now(accessions, batch = 300):
         for attempt in range(4):
             r = requests.post(EUTILS + "esummary.fcgi", data = {"db": "clinvar", "id": ",".join(chunk), "retmode": "json"}, timeout = 300)
 
-            # If the status code is not "too many variants" or a server problem, move on
+            # If the status code is not "too many requests" or a server problem, move on
             if r.status_code != 429 and r.status_code < 500:
                 break
             time.sleep(3 * (attempt + 1) ** 2)
@@ -269,7 +269,7 @@ def clinvar_now(accessions, batch = 300):
         r.raise_for_status()
         result = r.json()["result"]
 
-        # For each variant ID in the chunk, grab the classification, like "Conflicting" or "HCM"
+        # For each variant ID in the chunk, grab the classification, like "Conflicting" or "Pathogenic"
         for uid in chunk:
             g = result.get(uid, {}).get("germline_classification") or {}
 
@@ -286,13 +286,62 @@ def clinvar_now(accessions, batch = 300):
 # Created function recheck_vus() to check how well the scores did on the reclassified VUS.
 def recheck_vus(scores_path, commit_date):
 
-    # Reads my committed scores, and calls clinvar_now based, with scores being the full file of rows
+    # Reads my committed scores, and calls clinvar_now on the rows
     scores = pd.read_csv(scores_path)
     now = clinvar_now(scores["clinvar_id"])
 
-    # Adds a scores column with the scores for each variant
+    # Addds a uid column without "VCV" or zeroes, and joins the data for each row, with a score column
     scores = scores.assign(uid = [str(int(a.replace("VCV", ""))) for a in scores["clinvar_id"]]).merge(now, on = "uid", how = "left")
 
     # Only counts labels that ClinVar decided on after my commit date
     evaluated = pd.to_datetime(scores["now_evaluated"].str[:10], errors = "coerce")
     after = evaluated >= pd.Timestamp(commit_date)
+
+    # Searches for variants with "onfliciting" in name, to find conflicting labels that may have otherwise counted as pathogenic,
+    # like "Conflicting labels of pathogenicity". There is no "c" in "onflicting", so that capitalization does
+    # not matter. Also searches for benign and pathogenic variants, which are reclassifications of VUS.
+    conflicting = scores["description_now"].str.contains("onflicting", na = False)
+    pathogenic = scores["description_now"].str.contains("athogenic", na = False) & ~conflicting
+    benign = scores["description_now"].str.contains("enign", na = False) & ~conflicting
+
+    # Makes a copy of all rows that include variants that were a) reclassified after my commit date and 
+    # b) are now “pathogenic” or “benign”.
+    changed = scores[after & (pathogenic | benign)].copy()
+
+    # Assigns the label "Pathogenic" for pathogenic variants and "Benign" for benign variants.
+    changed["now_label"] = np.where(pathogenic[changed.index], "Pathogenic", "Benign")
+
+    # Cardiac-related variants only
+    changed["cardiac"] = changed["now_traits"].str.contains(CARDIAC, case = False, na = False)
+
+    # Prints out the amount of dated VUS variants, the amount that have a label now, and how many changed after the commit date
+    print(f"{len(scores):,} dated VUS; {int((pathogenic | benign).sum())} have a clear label now; "
+      f"{len(changed)} of them were labeled on or after {commit_date}.")
+
+    # Groups by gene and consequence to return the amount of reclassified VUS variants per gene and consequence.
+    if len(changed):
+        print(changed.groupby(["gene", "consequence", "now_label"]).size().to_string())
+
+        # If a variant's reclassification is not related to heart, add it to the "not_heart" dataframe, and explain the 
+        # number of variants in that dataframe through a print statement.
+        not_heart = changed[~changed["cardiac"]]
+        if len(not_heart):
+            print(f"{len(not_heart)} were labeled for a disease that is not a heart disease")
+
+        # Finds the number of benign and number of pathogenic variants, and if both values are greater than 5, 
+        # the AUC-ROC score is calculated.
+        n_p, n_b = int((changed["now_label"] == "Pathogenic").sum()), int((changed["now_label"] == "Benign").sum())
+        if n_p >= 5 and n_b >= 5:
+            auc = roc_auc_score(changed["now_label"] == "Pathogenic", changed["score"])
+            print(f"AUC-ROC of the newly labeled VUS variants: {auc:.3f} ({n_p} pathogenic, {n_b} benign)")
+        else:
+            print(f"Too few of one label for an AUC-ROC ({n_p} pathogenic, {n_b} benign). The variants include:")
+            print(changed[["clinvar_id", "gene", "consequence", "score", "now_label", "now_evaluated"]].to_string(index = False))
+
+        # Finds the accuracy of the model on these reclassified VUS variants
+        called = np.where(changed["score"] >= 0.5, "Pathogenic", "Benign")
+        right = int((called == changed["now_label"]).sum())
+        print(f"{right} were correct out of a total {len(changed)} variants")
+        print(f"This means that {right/changed * 100}% were right")
+
+    return changed
