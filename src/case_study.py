@@ -1,8 +1,12 @@
 """
-Case_study.py studies changes in the MYH7-coiled coil rod to the amino acid Proline.
-A change to Proline in the MYH7-coiled coil rod can disrupt the rod, creating a bend, and can have catastrophic effects, 
-especially if the mutation hits a hydrophobic amino acid position, because the “zipper” of the rod is replaced. This mutation results 
-in failed thick filaments, and I wanted to study how well my model picked up on this.
+case_study.py studies changes to proline in the MYH7 coiled-coil rod (codons 839-1935).
+The rod, which is one long alpha helix with another helix, is held together by a repeating pattern of hydrophobic amino acids 
+that forms a "zipper" between the two helices. Proline breaks alpha helices, so a change to proline can result in a kink in the rod. 
+Kinked rods can pack poorly into thick filaments, resulting in impaired muscle contraction.
+I wanted to see whether my model picked up on this, by checking:
+1. How often rod-proline changes appear in HCM variants vs benign ones,
+2. Whether the model scores the rod-proline VUS variants higher than other MYH7 VUS variants,
+3. What the reports for these VUS show.
 """
 import os
 import numpy as np
@@ -54,7 +58,7 @@ def rod_proline_counts(matched, h2_path = os.path.join(RESULTS, "h2_variants.csv
 
     # Joins with ref_sequence too (for the full sequence DNA)
     d = d.join(rows[["ref_sequence"]], on = ["chrom", "pos", "ref", "alt"]) if "ref_sequence" not in d else d
-
+    
     # Returns df, including whether the variant is inside the rod
     d = codon_and_new_aa(d)
     rod = d[d["in_rod"]]
@@ -74,16 +78,27 @@ def rod_proline_counts(matched, h2_path = os.path.join(RESULTS, "h2_variants.csv
 # Conducts the test on VUS variants
 def rod_proline_vus(vus_scores, vus_df, ig_vus, setup, ctx, n_reports = 5, out_dir = os.path.join(RESULTS, "reports_case")):
 
-    # Finds the codon and alternate amino acid
+    # Finds the codon and alternate amino acid, and reset indices
     v = codon_and_new_aa(vus_df.reset_index(drop = True))
+
+    # Assigns "codon" to the codon column, and "rod_proline" to the rod proline column of the respective scores
     table = vus_scores.reset_index(drop = True).assign(codon = v["codon"], rod_proline = v["rod_proline"])
+    assert (table["pos"].to_numpy() == v["pos"].to_numpy()).all(), "vus_scores and vus_df are not in the same order"
+
+    # Only keeps "rod_proline" VUS variants for use. "Others" is all MYH7 variants without the "rod_proline" label
     rod = table[table["rod_proline"]]
-    others = table[(table["gene"] == "MYH7") & ~table["rod_proline"]]
-    print(f"{len(rod)} rod-proline VUS: median score {rod['score'].median():.2f} (other MYH7 missense VUS "
-          f"{others['score'].median():.2f}); {int((rod['score'] >= 0.8).sum())} score at least 80%; "
+    others = table[(table["gene"] == "MYH7") & (table["consequence"] == "missense") & ~table["rod_proline"]]
+
+    print(f"{len(rod)} rod-proline VUS variants. Median score is {rod['score'].median():.2f}, while other MYH7 missense VUS had a median"
+          f"score of {others['score'].median():.2f}). {int((rod['score'] >= 0.8).sum())} variants have a pathogenicity score of at least 80%. "
           f"{int(rod['warning_kinds'].fillna('').str.contains('limit|caution').sum())} carry a limit or caution warning")
-    picks = list(rod.nlargest(n_reports, "score").index)
+    
+    # Gives the 5 variants with the highest scores and 5 with the lowest scores, and finds the index of them
+    picks = list(rod.nlargest(n_reports, "score").index) + list(rod.nsmallest(n_reports, "score").index)
+
+    # Generates the report for those chosen variants
     if picks:
         report.write_reports(setup["extra_df"].loc[picks], ig_vus.loc[picks], setup, ctx, out_dir, show_truth = False, prefix = "C")
         print(f"{len(picks)} case-study reports written to {out_dir}")
+    
     return rod
