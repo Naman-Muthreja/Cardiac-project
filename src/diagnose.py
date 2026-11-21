@@ -4,8 +4,8 @@ Diagnose.py is a simple lookup table that uses basic biological rules to classif
 If the returned data metrics for diagnose.py are high, that means that the data is flawed and should include more data 
 from varied consequence classes. 
 
-If the score is close to the neural network, it also means that the neural network is learning genetic code 
-rather than real biological signals.
+If the score is close to the neural network, it also means that the neural network is memorizing rather than learning
+real biological signals.
 """
 import pandas as pd
 from sklearn.metrics import roc_auc_score
@@ -37,7 +37,6 @@ def genetic_code_baseline(df):
     # returns the AUC_ROC score, will be called to check the lookup table's prediction classifying accuracy
     return roc_auc_score(pathogenic_vs_benign_labels, score)
 
-
 # Similar to genetic_code_baseline, assesses all variants with a stop codon as DCM. Basic rule #2
 def stop_codon_baseline(df):
     dcm_vs_nondcm_labels = (df["label"] == "DCM").astype(int)
@@ -62,12 +61,10 @@ def gene_only_hcm_dcm(fit_df, score_df):
     if dcm_vs_hcm.nunique() < 2:
         return float("nan")
 
-
     return roc_auc_score(dcm_vs_hcm, te["gene"].map(rate).fillna(overall))
 
 def gene_only_pathogenic(fit_df, score_df):
     
-
     # Checks for the label column, and returns true if not equal to benign (pathogenic), and false if it is equal to benign.
     # From there, it converts these truth values to integers, and adds this list of truth values to the dataframe, using groupby()
     # to separate by gene. I then take the mean, to see the pathogenicity indicator of each gene.
@@ -84,7 +81,6 @@ def gene_only_pathogenic(fit_df, score_df):
 
 def run(dataset_path, seed = 42):
 
-    
     df = add_consequence(pd.read_csv(dataset_path))
 
     # Runs the crosstabs (frequency counts of genes and consequence per label)

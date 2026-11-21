@@ -952,9 +952,9 @@ def render(row, ig, raw, names, ctx, warnings, truth = None, report_id = "", tod
 
 <!-- Footer: model, explanation method, limits, and every reference used on this page -->
 <div class="foot">
-<p><strong>Model:</strong> CardiacCNN, a 1D CNN trained on genomic windows (average of 3 models), combined with 49 annotation features.</p>
-<p><strong>Explanation.</strong> Integrated Gradients [1] computed with Captum [2]. The contributions add up to the difference between the baseline score and this variant's score.</p>
-<p><strong>Score bands.</strong> High pathogenicity chance: 80% or more. Moderate pathogenicity chance: 60 to 79%. Uncertain: 41 to 59%. Low pathogenicity chance: 40% or less.</p>
+<p>CardiacCNN, a 1D CNN trained on genomic windows (average of 3 models), combined with 49 annotation features.</p>
+<p>Integrated Gradients [1] computed with Captum [2]. The contributions add up to the difference between the baseline score and this variant's score.</p>
+<p>High pathogenicity chance: 80% or more. Moderate pathogenicity chance: 60 to 79%. Uncertain: 41 to 59%. Low pathogenicity chance: 40% or less.</p>
 <p><strong>References</strong></p>
 <ol>
 <li>Sundararajan M, Taly A, Yan Q. Axiomatic attribution for deep networks. ICML 2017.</li>
