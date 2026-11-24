@@ -1,12 +1,12 @@
 """
 case_study.py studies changes to proline in the MYH7 coiled-coil rod (codons 839-1935).
-The rod, which is one long alpha helix with another helix, is held together by a repeating pattern of hydrophobic amino acids 
-that forms a "zipper" between the two helices. Proline breaks alpha helices, so a change to proline can result in a kink in the rod. 
-Kinked rods can pack poorly into thick filaments, resulting in impaired muscle contraction.
-I wanted to see whether my model picked up on this, by checking:
+The rod, one long alpha helix with another helix, is held together by a repeating pattern of hydrophobic amino acids 
+that forms a "zipper" between the two helices. Proline breaks alpha helices, so a change to proline can result in a kink in the 
+rod.  Kinked rods can pack poorly into thick filaments, resulting in impaired muscle contraction.
+I wanted to see whether my model picked up on this, by checking
 1. How often rod-proline changes appear in HCM variants vs benign ones,
 2. Whether the model scores the rod-proline VUS variants higher than other MYH7 VUS variants,
-3. What the reports for these VUS show.
+3. What the reports for these VUS variants show.
 """
 import os
 import numpy as np
