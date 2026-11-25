@@ -19,6 +19,48 @@ import Revel_cadd_alphamissense_bench as bench
 # Flask is for building the website
 from flask import Flask, request
 
+# Styles the live report page
+APP_CSS ="""
+.app { max-width: 720px; margin: 32px auto; background: #fff; padding: 40px 48px 48px; box-shadow: 0 1px 3px rgba(22,33,58,.18); }
+.sub { color: var(--muted); margin: 6px 0 4px; max-width: 60ch; }
+.app h2 { margin-top: 28px; }
+
+form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+select, input { font-family: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #B8C0CC; border-radius: 4px; background: #fff; color: var(--ink); }
+#pick { flex: 1 1 360px; }
+
+button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer; }
+button:hover { background: #24345A; }
+button:disabled { background: var(--muted); cursor: wait; }
+
+.drop { flex: 1 1 100%; display: block; border: 2px dashed #B8C0CC; border-radius: 6px; background: var(--panel); padding: 28px; text-align: center; cursor: pointer; }
+.drop.over { border-color: var(--ink); background: #E6EBF3; }
+.drop input { display: none; }
+.drop strong { display: block; font-size: 15px; }
+.drop span { color: var(--muted); font-size: 12px; }
+
+.results li { margin: 4px 0; }
+.results .no { color: var(--muted); }
+"""
+
+# Javascript for the project is used for drop-zone highlighting, the chosen file's name, and a "working" note on the buttons
+APP_JS = """
+const drop = document.getElementById('drop'), file = document.getElementById('file');
+['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+
+drop.addEventListener('drop', ev => { file.files = ev.dataTransfer.files; file.dispatchEvent(new Event('change')); });
+file.addEventListener('change', () => { if (file.files.length) document.getElementById('dropname').textContent = file.files[0].name; });
+
+document.querySelectorAll('form').forEach(f => f.addEventListener('submit', () => {
+  const b = f.querySelector('button'); b.disabled = true; b.textContent = 'Working...'; }));
+document.querySelectorAll('button').forEach(b => b.dataset.label = b.textContent);
+
+window.addEventListener('pageshow', () => document.querySelectorAll('button').forEach(b => { b.disabled = false; b.textContent = b.dataset.label; }));
+window.addEventListener('dragover', ev => ev.preventDefault());
+window.addEventListener('drop', ev => ev.preventDefault());
+"""
+
 # Path directories, and app
 ROOT = os.path.join(HERE, "..")
 app = Flask(__name__)
@@ -84,7 +126,7 @@ def one_report(row, show_truth):
         page = open(os.path.join(tmp, files[0][1]), encoding = "utf-8").read()
 
     # Returns the report and the output of seen_before()
-    return page.replace('<main class="page">', '<main class="page">' + seen_before(row), 1)
+    return page.replace('<main class="page">', seen_before(row) + '<main class="page">', 1)
 
 def seen_before(row):
     gene, pos, ref, alt = row.loc[0, "gene"], int(row.loc[0, "pos"]), row.loc[0, "ref"], row.loc[0, "alt"]
@@ -148,36 +190,33 @@ def home():
 
     # Turns each choice from load() into one dropdown option. Each choice is (kind, row number, text):
     # the value "kind:row" is what gets sent when it is picked, and the text is what the user sees.
-    # All 174 options are joined into one string.
+    # All 174 options are joined into one string. Also adds a type a variant portion and file dropping portion.
     options = "".join(f"<option value='{kind}:{i}'>{html.escape(text)}</option>" for kind, i, text in STATE["choices"])
 
+    return f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><title>CardiacCNN live demo</title>
+    <style>{report.CSS}{APP_CSS}</style></head><body><main class='app'>
+    <h1>CardiacCNN live demo</h1>
+    <p class='sub'>Scores SNVs in genes MYH7, MYBPC3 or TTN and explains the score with a generated report.</p>
+
+    <h2>Pick a variant from my data</h2>
+    <form action='/report' method='get'><select id='pick' name='pick'>{options}</select>
+    <button type='submit'>Make the report</button></form>
+
+    <h2>Type a variant</h2>
+    <form action='/report' method='get'>
+    <select name='gene'><option>MYH7</option><option>MYBPC3</option><option>TTN</option></select>
+    <input name='pos' placeholder='GRCh38 position' size='14'><input name='ref' placeholder='ref' size='3'>
+    <input name='alt' placeholder='alt' size='3'><button type='submit'>Make the report</button></form>
+
+    <h2>Drop in a file</h2>
+    <form action='/upload' method='post' enctype='multipart/form-data'>
+    <label class='drop' id='drop'><input type='file' name='file' accept='.csv' id='file'>
+    <strong id='dropname'>Drop a CSV file here, or click to choose one</strong>
+    <span>Columns must be gene, pos, ref, alt.</span></label>
+    <button type='submit'>Check the file</button></form>
+    <script>{APP_JS}
     
-    return f"""<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Live demo</title><style>{report.CSS}
-    
-    /* Styles the "input" and "select" labels, and styles the button (for selection of a variant) */
-    label {{ display:block; margin:10px 0 4px; font-weight:600; }} input, select {{ font:14px sans-serif; padding:6px; }}
-    button {{ margin-top:12px; font:600 14px sans-serif; padding:8px 14px; }}</style></head><body><main class='page'>
-    <h1>Live Demo for CardiacCNN</h1>
-
-    <!-- Sends the information to the /report URL, as URL query parameters, given the "options" selections -->
-    <form action='/report' method='get'><label for='pick'>Pick a variant</label>
-    <select id='pick' name='pick'>{options}</select><br><button type='submit'>Make the report</button></form>
-
-    <!-- Lets a user type a variant in, with the options for the gene, a place to type the GRCh38 pos, and a submit button -->
-    <form action='/report' method='get'><label>Or type one in</label>
-    <select name='gene'>
-        <option>MYH7</option>
-        <option>MYBPC3</option>
-        <option>TTN</option>
-    </select>
-    <input name='pos' placeholder='GRCh38 position' size='14'> <input name='ref' placeholder='ref' size='3'>
-    <input name='alt' placeholder='alt' size='3'><br><button type='submit'>Make the report</button></form>
-
-    <!-- Lets a user give a CSV file of variants; it is sent to /upload inside the request-->
-    <form action='/upload' method='post' enctype='multipart/form-data'><label for='file'>Or drop in a CSV file (columns: gene, pos, ref, alt)</label>
-    <input type='file' id='file' name='file' accept='.csv'><br><button type='submit'>Check the file</button></form>
-
-    </main></body></html>"""
+    </script></main></body></html>"""
 
 # This will run the function make_report() every time “/report” is received, which is when the user clicks one 
 # of the drop down options or when the variant is typed
@@ -246,16 +285,15 @@ def upload():
 
         # If any variant was not scored, gives the variant and explains why
         except (AssertionError, ValueError, KeyError) as e:
-            items.append(f"<li>{text}: not scored ({html.escape(str(e))})</li>")
+            items.append(f"<li class='no'>{text}: not scored ({html.escape(str(e))})</li>")
 
-    return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Your variants</title><style>{report.CSS}</style>"
-        f"</head><body><main class='page'><h1>Your variants</h1><p>Click a variant to make its report.</p>"
-        f"<ul>{''.join(items)}</ul><p><a href='/'>Back</a></p></main></body></html>")
+    return (f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>Your variants</title><style>{report.CSS}"
+            f"{APP_CSS}</style></head><body><main class='app'><h1>Your variants</h1><p class='sub'>Click a variant to make its report.</p>"
+            f"<ul class='results'>{''.join(items)}</ul><p><a href='/'>Back</a></p></main></body></html>")
         
 # Only run if this is the main script being ran
 if __name__ == "__main__":
     load()
     app.run(debug = False)
 
-    
 
