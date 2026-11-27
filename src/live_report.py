@@ -25,16 +25,20 @@ APP_CSS ="""
 .sub { color: var(--muted); margin: 6px 0 4px; max-width: 60ch; }
 .app h2 { margin-top: 28px; }
 
+.app h1 { font-family: inherit; font-weight: 700; font-size: 28px; }
+.app h2 { font-family: inherit; font-weight: 600; font-size: 16px; }
+select:focus, input:focus, button:focus { outline: 2px solid #4F86C6; outline-offset: 1px; }
+
 form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 select, input { font-family: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #B8C0CC; border-radius: 4px; background: #fff; color: var(--ink); }
 #pick { flex: 1 1 360px; }
 
-button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer; }
-button:hover { background: #24345A; }
+button { font-family: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border: 0; border-radius: 4px; background: #4F86C6; color: #fff; cursor: pointer; }
+button:hover { background: #4374AE; }
 button:disabled { background: var(--muted); cursor: wait; }
 
-.drop { flex: 1 1 100%; display: block; border: 2px dashed #B8C0CC; border-radius: 6px; background: var(--panel); padding: 28px; text-align: center; cursor: pointer; }
-.drop.over { border-color: var(--ink); background: #E6EBF3; }
+.drop { flex: 1 1 100%; display: block; border: 1px solid #C9D1DC; border-radius: 6px; background: #F7F9FC; padding: 28px; text-align: center; cursor: pointer; }
+.drop.over { border-color: #4F86C6; background: #EEF3FA; }
 .drop input { display: none; }
 .drop strong { display: block; font-size: 15px; }
 .drop span { color: var(--muted); font-size: 12px; }
