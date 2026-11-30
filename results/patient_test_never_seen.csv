@@ -1,0 +1,4 @@
+band,patient variants,patient carriers,population variants,times more common,95% low,95% high
+High (0.80 or more),138,364,130,13.5,11.5,15.8
+Middle,113,181,166,5.0,4.2,5.9
+Low (under 0.20),21,25,76,1.8,1.2,2.7

@@ -1,0 +1,1123 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+  <head>
+    <title>Atlas of Cardiac Genetic Variation</title>
+    <meta name="Keywords" content="">
+    <meta name="Description" content="">
+    <link rel="stylesheet" media="screen" type="text/css" href="includes/icc_main.css" />
+    <link rel="stylesheet" media="print" type="text/css" href="includes/icc_main.css" />
+    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js"></script>
+    <script src="//code.highcharts.com/highcharts.js"></script>
+    <script src="//code.highcharts.com/modules/exporting.js"></script>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-67290280-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+
+<script language="JavaScript">
+<!--
+function goToURL(form)
+  {
+    var myindex=form.dropdownmenu.selectedIndex
+    if(!myindex=="")
+      {
+        window.location.href=form.dropdownmenu.options[myindex].value;
+      }
+}
+//-->
+</script>
+
+
+  </head>
+
+<body>
+
+<div id="container"><ul id="top_menu">
+    <li><a href="index.php">Atlas of Cardiac Genetic Variation</a>
+    </li>
+    <li><a href="about.php">About</a>
+    </li>
+    <li><a href="#">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Inherited Cardiac Conditions&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</a>
+    <ul>
+    <li><a href="acgv_disease.php?icc=HCM">Hypertrophic Cardiomyopathy - HCM</a></li>
+    <li><a href="acgv_disease.php?icc=DCM">Dilated Cardiomyopathy - DCM</a></li>
+    <li><a href="acgv_disease.php?icc=ARVC">Arrhythmogenic RV Cardiomyopathy - ARVC</a></li>
+    </ul>
+    </li>
+    <li class="gene_link">Gene Quick Link:&nbsp;</li><li class="gene_link_dropdown"><form><div class="top_menu_dropdown"><select name="dropdownmenu" size=1 onChange="goToURL(this.form)">
+<option selected value=""></option><option value="acgv_gene.php?gene=ABCC9">ABCC9</option><option value="acgv_gene.php?gene=ACTC1">ACTC1</option><option value="acgv_gene.php?gene=ACTN2">ACTN2</option><option value="acgv_gene.php?gene=ANK2">ANK2</option><option value="acgv_gene.php?gene=ANKRD1">ANKRD1</option><option value="acgv_gene.php?gene=CASQ2">CASQ2</option><option value="acgv_gene.php?gene=CAV3">CAV3</option><option value="acgv_gene.php?gene=CRYAB">CRYAB</option><option value="acgv_gene.php?gene=CSRP3">CSRP3</option><option value="acgv_gene.php?gene=CTF1">CTF1</option><option value="acgv_gene.php?gene=DES">DES</option><option value="acgv_gene.php?gene=DSC2">DSC2</option><option value="acgv_gene.php?gene=DSG2">DSG2</option><option value="acgv_gene.php?gene=DSP">DSP</option><option value="acgv_gene.php?gene=DTNA">DTNA</option><option value="acgv_gene.php?gene=EMD">EMD</option><option value="acgv_gene.php?gene=FHL1">FHL1</option><option value="acgv_gene.php?gene=FHL2">FHL2</option><option value="acgv_gene.php?gene=GLA">GLA</option><option value="acgv_gene.php?gene=JUP">JUP</option><option value="acgv_gene.php?gene=KCNE1">KCNE1</option><option value="acgv_gene.php?gene=KCNE2">KCNE2</option><option value="acgv_gene.php?gene=KCNH2">KCNH2</option><option value="acgv_gene.php?gene=KCNJ2">KCNJ2</option><option value="acgv_gene.php?gene=KCNQ1">KCNQ1</option><option value="acgv_gene.php?gene=LAMA4">LAMA4</option><option value="acgv_gene.php?gene=LAMP2">LAMP2</option><option value="acgv_gene.php?gene=LDB3">LDB3</option><option value="acgv_gene.php?gene=LMNA">LMNA</option><option value="acgv_gene.php?gene=MYBPC3">MYBPC3</option><option value="acgv_gene.php?gene=MYH6">MYH6</option><option value="acgv_gene.php?gene=MYH7">MYH7</option><option value="acgv_gene.php?gene=MYL2">MYL2</option><option value="acgv_gene.php?gene=MYL3">MYL3</option><option value="acgv_gene.php?gene=MYLK2">MYLK2</option><option value="acgv_gene.php?gene=MYOZ2">MYOZ2</option><option value="acgv_gene.php?gene=NEXN">NEXN</option><option value="acgv_gene.php?gene=PDLIM3">PDLIM3</option><option value="acgv_gene.php?gene=PKP2">PKP2</option><option value="acgv_gene.php?gene=PLN">PLN</option><option value="acgv_gene.php?gene=PRKAG2">PRKAG2</option><option value="acgv_gene.php?gene=RBM20">RBM20</option><option value="acgv_gene.php?gene=RYR2">RYR2</option><option value="acgv_gene.php?gene=SCN5A">SCN5A</option><option value="acgv_gene.php?gene=SGCD">SGCD</option><option value="acgv_gene.php?gene=TAZ">TAZ</option><option value="acgv_gene.php?gene=TCAP">TCAP</option><option value="acgv_gene.php?gene=TGFB3">TGFB3</option><option value="acgv_gene.php?gene=TMEM43">TMEM43</option><option value="acgv_gene.php?gene=TNNC1">TNNC1</option><option value="acgv_gene.php?gene=TNNI3">TNNI3</option><option value="acgv_gene.php?gene=TNNT2">TNNT2</option><option value="acgv_gene.php?gene=TPM1">TPM1</option><option value="acgv_gene.php?gene=TTN">TTN</option><option value="acgv_gene.php?gene=TTR">TTR</option><option value="acgv_gene.php?gene=VCL">VCL</option></select></div></form></li></ul><h1 class="exacheader">MYH7 variants in HCM cohorts</h1><div class="gd_gene_link"><a href="acgv_gene.php?gene=MYH7">MYH7 gene summary</a></div><div class="gd_disease_link"><a href="acgv_gene_disease.php?gene=MYH7&icc=HCM">Overview of MYH7 in HCM</a></div><div class="spacer"></div><br><p class="title_paragraph">The table below lists the <strong>869</strong> rare (MAF<0.0001 in ExAC) protein-altering <strong>MYH7</strong> variants identified in a cohort of 6112 HCM patients (3200 patients from OMGL, 2912 patients from LMM). When this rare variant frequency of <strong>0.14218</strong> is compared with a background population rate of <strong>0.01398</strong>,
+    there is a statistically significant case excess of <strong>0.12820</strong> (p<0.0001), which suggests that approximately <strong>782</strong> of these variants may be pathogenic. </p><br><div class="image_float_right"><span class="var_class_links"><strong>Variant Type: </strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="underline">All protein-altering variants</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&vartype=Truncating">Truncating variants</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&vartype=Non-Truncating">Non-Truncating variants</a></span></div><span class="var_class_links"><strong>Source: </strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="underline">Combined (OMGL + LMM)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&source=ORGL">OMGL</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&source=LMM">LMM</a></span><div class="spacer"></div><br><div id="graph_container" style="min-width: 310px; max-width: 800px; height: 200px; margin: 0 auto"></div><script>
+$(function () {
+    $('#graph_container').highcharts({
+        chart: {
+            type: 'bar'
+        },
+        title: {
+            text: ''
+        },
+        xAxis: {
+            categories: ['ExAC', 'LMM HCM', 'OMGL HCM']
+        },
+        yAxis: {
+            min: 0,
+            title: {
+                text: 'Frequency of variants (per sample/patient)'
+            }
+        },
+        colors: ['#9aa6b1', '#602320', '#a32020', '#6A5ACD', '#3D96AE', '#89A54E'],
+        legend: {
+            reversed: true
+        },
+        plotOptions: {
+            series: {
+                stacking: 'normal'
+            }
+        },
+        series: [{
+            name: 'ExAC variants',
+            data: [0.01398]
+        }, {
+            name: 'Pathogenic',
+            data: [0, 0.0546, 0.0444]
+        }, {
+            name: 'Likely Pathogenic',
+            data: [0, 0.0529, 0.0444]
+        }, {
+            name: 'VUS favour pathogenic',
+            data: [0, 0.0234, 0.0000]
+        }, {
+            name: 'VUS',
+            data: [0, 0.0165, 0.0481]
+        }, {
+            name: 'VUS favour benign',
+            data: [0, 0.0007, 0.0000]
+        }]
+    });
+});
+</script><br><br><table id="gene_clinical_variants"><tr>
+<th>No.</th>
+<th>Variant (CDS)<span class="exac_sort_link"><a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&sort=variant">&#x25BC;</a></span></th>
+<th>Variant (Protein)</th>
+<th>Variant Type<span class="exac_sort_link"><a href="acgv_disease_variants.php?gene=MYH7&icc=HCM&sort=vartype">&#x25BC;</a></span></th>
+<th class="numeric">Cases (6112)<span class="exac_sort_link">&#x25BC;</span></th><th>OMGL class</th><th>LMM class</th></th>
+<th class="numeric">ExAC frequency</th>
+</tr><tr><td>1.</td>
+    <td><a href="acgv_variant.php?id=4495">c.1988G>A</a></td>
+    <td><a href="acgv_variant.php?id=4495">p.R663H</a></td><td>missense</td>
+    <td class="numeric">37</td><td>Pathogenic (17)</td><td>Pathogenic (20)</td><td class="numeric">0.000016</td></tr><tr><td>2.</td>
+    <td><a href="acgv_variant.php?id=4548">c.2389G>A</a></td>
+    <td><a href="acgv_variant.php?id=4548">p.A797T</a></td><td>missense</td>
+    <td class="numeric">36</td><td>Pathogenic (24)</td><td>Pathogenic (12)</td><td class="numeric">0.000032</td></tr><tr><td>3.</td>
+    <td><a href="acgv_variant.php?id=4446">c.1357C>T</a></td>
+    <td><a href="acgv_variant.php?id=4446">p.R453C</a></td><td>missense</td>
+    <td class="numeric">23</td><td>Pathogenic (10)</td><td>Pathogenic (13)</td><td class="numeric">0.000000</td></tr><tr><td>4.</td>
+    <td><a href="acgv_variant.php?id=4484">c.1816G>A</a></td>
+    <td><a href="acgv_variant.php?id=4484">p.V606M</a></td><td>missense</td>
+    <td class="numeric">22</td><td>Pathogenic (13)</td><td>Pathogenic (9)</td><td class="numeric">0.000000</td></tr><tr><td>5.</td>
+    <td><a href="acgv_variant.php?id=4476">c.1750G>C</a></td>
+    <td><a href="acgv_variant.php?id=4476">p.G584R</a></td><td>missense</td>
+    <td class="numeric">22</td><td></td><td>Likely Pathogenic (22)</td><td class="numeric">0.000000</td></tr><tr><td>6.</td>
+    <td><a href="acgv_variant.php?id=4591">c.2722C>G</a></td>
+    <td><a href="acgv_variant.php?id=4591">p.L908V</a></td><td>missense</td>
+    <td class="numeric">21</td><td>Pathogenic (5)</td><td>Pathogenic (16)</td><td class="numeric">0.000000</td></tr><tr><td>7.</td>
+    <td><a href="acgv_variant.php?id=4576">c.2609G>A</a></td>
+    <td><a href="acgv_variant.php?id=4576">p.R870H</a></td><td>missense</td>
+    <td class="numeric">16</td><td>Pathogenic (13)</td><td>Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>8.</td>
+    <td><a href="acgv_variant.php?id=4669">c.5135G>A</a></td>
+    <td><a href="acgv_variant.php?id=4669">p.R1712Q</a></td><td>missense</td>
+    <td class="numeric">16</td><td>VUS (8)</td><td>Likely Pathogenic (8)</td><td class="numeric">0.000008</td></tr><tr><td>9.</td>
+    <td><a href="acgv_variant.php?id=4426">c.1208G>A</a></td>
+    <td><a href="acgv_variant.php?id=4426">p.R403Q</a></td><td>missense</td>
+    <td class="numeric">15</td><td>Pathogenic (4)</td><td>Pathogenic (11)</td><td class="numeric">0.000000</td></tr><tr><td>10.</td>
+    <td><a href="acgv_variant.php?id=4561">c.2539A>G</a></td>
+    <td><a href="acgv_variant.php?id=4561">p.K847E</a></td><td>missense</td>
+    <td class="numeric">14</td><td>Likely Pathogenic (10)</td><td>Likely Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>11.</td>
+    <td><a href="acgv_variant.php?id=4511">c.2167C>T</a></td>
+    <td><a href="acgv_variant.php?id=4511">p.R723C</a></td><td>missense</td>
+    <td class="numeric">13</td><td>Pathogenic (4)</td><td>Pathogenic (9)</td><td class="numeric">0.000024</td></tr><tr><td>12.</td>
+    <td><a href="acgv_variant.php?id=4526">c.2221G>T</a></td>
+    <td><a href="acgv_variant.php?id=4526">p.G741W</a></td><td>missense</td>
+    <td class="numeric">13</td><td>Pathogenic (8)</td><td>Pathogenic (5)</td><td class="numeric">0.000000</td></tr><tr><td>13.</td>
+    <td><a href="acgv_variant.php?id=4410">c.1063G>A</a></td>
+    <td><a href="acgv_variant.php?id=4410">p.A355T</a></td><td>missense</td>
+    <td class="numeric">13</td><td>Likely Pathogenic (10)</td><td>VUS favour pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>14.</td>
+    <td><a href="acgv_variant.php?id=4508">c.2156G>A</a></td>
+    <td><a href="acgv_variant.php?id=4508">p.R719Q</a></td><td>missense</td>
+    <td class="numeric">12</td><td>Pathogenic (1)</td><td>Pathogenic (11)</td><td class="numeric">0.000000</td></tr><tr><td>15.</td>
+    <td><a href="acgv_variant.php?id=4642">c.4130C>T</a></td>
+    <td><a href="acgv_variant.php?id=4642">p.T1377M</a></td><td>missense</td>
+    <td class="numeric">12</td><td>VUS (5)</td><td>VUS favour pathogenic (7)</td><td class="numeric">0.000000</td></tr><tr><td>16.</td>
+    <td><a href="acgv_variant.php?id=4522">c.2207T>C</a></td>
+    <td><a href="acgv_variant.php?id=4522">p.I736T</a></td><td>missense</td>
+    <td class="numeric">11</td><td>Pathogenic (6)</td><td>Likely Pathogenic (5)</td><td class="numeric">0.000000</td></tr><tr><td>17.</td>
+    <td><a href="acgv_variant.php?id=4584">c.2681A>G</a></td>
+    <td><a href="acgv_variant.php?id=4584">p.E894G</a></td><td>missense</td>
+    <td class="numeric">11</td><td>Likely Pathogenic (7)</td><td>Likely Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>18.</td>
+    <td><a href="acgv_variant.php?id=4590">c.2717A>G</a></td>
+    <td><a href="acgv_variant.php?id=4590">p.D906G</a></td><td>missense</td>
+    <td class="numeric">11</td><td>Likely Pathogenic (7)</td><td>Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>19.</td>
+    <td><a href="acgv_variant.php?id=4427">c.1207C>T</a></td>
+    <td><a href="acgv_variant.php?id=4427">p.R403W</a></td><td>missense</td>
+    <td class="numeric">10</td><td>Pathogenic (6)</td><td>Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>20.</td>
+    <td><a href="acgv_variant.php?id=4509">c.2155C>T</a></td>
+    <td><a href="acgv_variant.php?id=4509">p.R719W</a></td><td>missense</td>
+    <td class="numeric">10</td><td>Pathogenic (5)</td><td>Pathogenic (5)</td><td class="numeric">0.000000</td></tr><tr><td>21.</td>
+    <td><a href="acgv_variant.php?id=4595">c.2770G>A</a></td>
+    <td><a href="acgv_variant.php?id=4595">p.E924K</a></td><td>missense</td>
+    <td class="numeric">9</td><td>Pathogenic (5)</td><td>Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>22.</td>
+    <td><a href="acgv_variant.php?id=4494">c.1987C>T</a></td>
+    <td><a href="acgv_variant.php?id=4494">p.R663C</a></td><td>missense</td>
+    <td class="numeric">8</td><td></td><td>Likely Pathogenic (8)</td><td class="numeric">0.000000</td></tr><tr><td>23.</td>
+    <td><a href="acgv_variant.php?id=4543">c.2348G>A</a></td>
+    <td><a href="acgv_variant.php?id=4543">p.R783H</a></td><td>missense</td>
+    <td class="numeric">8</td><td>Likely Pathogenic (8)</td><td></td><td class="numeric">0.000016</td></tr><tr><td>24.</td>
+    <td><a href="acgv_variant.php?id=4506">c.2146G>A</a></td>
+    <td><a href="acgv_variant.php?id=4506">p.G716R</a></td><td>missense</td>
+    <td class="numeric">7</td><td></td><td>Pathogenic (7)</td><td class="numeric">0.000000</td></tr><tr><td>25.</td>
+    <td><a href="acgv_variant.php?id=4643">c.4135G>A</a></td>
+    <td><a href="acgv_variant.php?id=4643">p.A1379T</a></td><td>missense</td>
+    <td class="numeric">7</td><td>Pathogenic (5)</td><td>Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>26.</td>
+    <td><a href="acgv_variant.php?id=4533">c.2302G>A</a></td>
+    <td><a href="acgv_variant.php?id=4533">p.G768R</a></td><td>missense</td>
+    <td class="numeric">7</td><td>Likely Pathogenic (3)</td><td>Likely Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>27.</td>
+    <td><a href="acgv_variant.php?id=4619">c.3158G>A</a></td>
+    <td><a href="acgv_variant.php?id=4619">p.R1053Q</a></td><td>missense</td>
+    <td class="numeric">7</td><td>Likely Pathogenic (6)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000074</td></tr><tr><td>28.</td>
+    <td><a href="acgv_variant.php?id=4359">c.428G>A</a></td>
+    <td><a href="acgv_variant.php?id=4359">p.R143Q</a></td><td>missense</td>
+    <td class="numeric">7</td><td>Likely Pathogenic (2)</td><td>Likely Pathogenic (5)</td><td class="numeric">0.000008</td></tr><tr><td>29.</td>
+    <td><a href="acgv_variant.php?id=4385">c.715G>A</a></td>
+    <td><a href="acgv_variant.php?id=4385">p.D239N</a></td><td>missense</td>
+    <td class="numeric">7</td><td>Likely Pathogenic (3)</td><td>Likely Pathogenic (4)</td><td class="numeric">0.000000</td></tr><tr><td>30.</td>
+    <td><a href="acgv_variant.php?id=4639">c.4066G>A</a></td>
+    <td><a href="acgv_variant.php?id=4639">p.E1356K</a></td><td>missense</td>
+    <td class="numeric">6</td><td>Likely Pathogenic (5)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>31.</td>
+    <td><a href="acgv_variant.php?id=4597">c.2779G>A</a></td>
+    <td><a href="acgv_variant.php?id=4597">p.E927K</a></td><td>missense</td>
+    <td class="numeric">6</td><td>VUS (3)</td><td>VUS favour pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>32.</td>
+    <td><a href="acgv_variant.php?id=8585">c.1370T>C</a></td>
+    <td><a href="acgv_variant.php?id=8585">p.I457T</a></td><td>missense</td>
+    <td class="numeric">6</td><td>Likely Pathogenic (3)</td><td>Likely Pathogenic (3)</td><td class="numeric">0.000008</td></tr><tr><td>33.</td>
+    <td><a href="acgv_variant.php?id=4455">c.1491G>T</a></td>
+    <td><a href="acgv_variant.php?id=4455">p.E497D</a></td><td>missense</td>
+    <td class="numeric">5</td><td></td><td>Likely Pathogenic (5)</td><td class="numeric">0.000000</td></tr><tr><td>34.</td>
+    <td><a href="acgv_variant.php?id=4356">c.343T>C</a></td>
+    <td><a href="acgv_variant.php?id=4356">p.Y115H</a></td><td>missense</td>
+    <td class="numeric">5</td><td>Likely Pathogenic (4)</td><td>Pathogenic (1)</td><td class="numeric">0.000008</td></tr><tr><td>35.</td>
+    <td><a href="acgv_variant.php?id=215000">c.1142C>A</a></td>
+    <td><a href="acgv_variant.php?id=215000">p.A381D</a></td><td>missense</td>
+    <td class="numeric">5</td><td>Likely Pathogenic (5)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>36.</td>
+    <td><a href="acgv_variant.php?id=4616">c.3133C>T</a></td>
+    <td><a href="acgv_variant.php?id=4616">p.R1045C</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (3)</td><td class="numeric">0.000016</td></tr><tr><td>37.</td>
+    <td><a href="acgv_variant.php?id=4391">c.746G>A</a></td>
+    <td><a href="acgv_variant.php?id=4391">p.R249Q</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Pathogenic (3)</td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>38.</td>
+    <td><a href="acgv_variant.php?id=8598">c.2221G>A</a></td>
+    <td><a href="acgv_variant.php?id=8598">p.G741R</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Pathogenic (1)</td><td>Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>39.</td>
+    <td><a href="acgv_variant.php?id=4599">c.2788G>A</a></td>
+    <td><a href="acgv_variant.php?id=4599">p.E930K</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Likely Pathogenic (1)</td><td>Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>40.</td>
+    <td><a href="acgv_variant.php?id=4397">c.788T>C</a></td>
+    <td><a href="acgv_variant.php?id=4397">p.I263T</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Pathogenic (1)</td><td>Likely Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>41.</td>
+    <td><a href="acgv_variant.php?id=4438">c.1318G>A</a></td>
+    <td><a href="acgv_variant.php?id=4438">p.V440M</a></td><td>missense</td>
+    <td class="numeric">4</td><td>VUS (2)</td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>42.</td>
+    <td><a href="acgv_variant.php?id=49253">c.4817G>A</a></td>
+    <td><a href="acgv_variant.php?id=49253">p.R1606H</a></td><td>missense</td>
+    <td class="numeric">4</td><td>VUS (1)</td><td>VUS (3)</td><td class="numeric">0.000049</td></tr><tr><td>43.</td>
+    <td><a href="acgv_variant.php?id=214693">c.611G>T</a></td>
+    <td><a href="acgv_variant.php?id=214693">p.R204L</a></td><td>missense</td>
+    <td class="numeric">4</td><td></td><td>VUS (4)</td><td class="numeric">0.000000</td></tr><tr><td>44.</td>
+    <td><a href="acgv_variant.php?id=4404">c.958G>A</a></td>
+    <td><a href="acgv_variant.php?id=4404">p.V320M</a></td><td>missense</td>
+    <td class="numeric">4</td><td>VUS (4)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>45.</td>
+    <td><a href="acgv_variant.php?id=61087">c.508G>A</a></td>
+    <td><a href="acgv_variant.php?id=61087">p.E170K</a></td><td>missense</td>
+    <td class="numeric">4</td><td>Pathogenic (4)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>46.</td>
+    <td><a href="acgv_variant.php?id=214968">c.3475G>A</a></td>
+    <td><a href="acgv_variant.php?id=214968">p.V1159M</a></td><td>missense</td>
+    <td class="numeric">4</td><td>VUS (4)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>47.</td>
+    <td><a href="acgv_variant.php?id=4360">c.427C>T</a></td>
+    <td><a href="acgv_variant.php?id=4360">p.R143W</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (2)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000049</td></tr><tr><td>48.</td>
+    <td><a href="acgv_variant.php?id=4676">c.5326A>G</a></td>
+    <td><a href="acgv_variant.php?id=4676">p.S1776G</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000032</td></tr><tr><td>49.</td>
+    <td><a href="acgv_variant.php?id=4497">c.2011C>T</a></td>
+    <td><a href="acgv_variant.php?id=4497">p.R671C</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (2)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>50.</td>
+    <td><a href="acgv_variant.php?id=4530">c.2287G>A</a></td>
+    <td><a href="acgv_variant.php?id=4530">p.V763M</a></td><td>missense</td>
+    <td class="numeric">3</td><td></td><td>Likely Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>51.</td>
+    <td><a href="acgv_variant.php?id=8173">c.2539_2541delAAG</a></td>
+    <td><a href="acgv_variant.php?id=8173"></a></td><td>inframe</td>
+    <td class="numeric">3</td><td></td><td>Likely Pathogenic (3)</td><td class="numeric">0.000000</td></tr><tr><td>52.</td>
+    <td><a href="acgv_variant.php?id=4565">c.2572C>T</a></td>
+    <td><a href="acgv_variant.php?id=4565">p.R858C</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (2)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>53.</td>
+    <td><a href="acgv_variant.php?id=4686">c.5561C>T</a></td>
+    <td><a href="acgv_variant.php?id=4686">p.T1854M</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (2)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000033</td></tr><tr><td>54.</td>
+    <td><a href="acgv_variant.php?id=4440">c.1324C>T</a></td>
+    <td><a href="acgv_variant.php?id=4440">p.R442C</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (2)</td><td>Pathogenic (1)</td><td class="numeric">0.000008</td></tr><tr><td>55.</td>
+    <td><a href="acgv_variant.php?id=120978">c.3134G>T</a></td>
+    <td><a href="acgv_variant.php?id=120978">p.R1045L</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (1)</td><td>Likely Pathogenic (2)</td><td class="numeric">0.000016</td></tr><tr><td>56.</td>
+    <td><a href="acgv_variant.php?id=4447">c.1358G>A</a></td>
+    <td><a href="acgv_variant.php?id=4447">p.R453H</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>57.</td>
+    <td><a href="acgv_variant.php?id=121043">c.1405G>A</a></td>
+    <td><a href="acgv_variant.php?id=121043">p.D469N</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (2)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000008</td></tr><tr><td>58.</td>
+    <td><a href="acgv_variant.php?id=4405">c.976G>C</a></td>
+    <td><a href="acgv_variant.php?id=4405">p.A326P</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (2)</td><td>VUS (1)</td><td class="numeric">0.000067</td></tr><tr><td>59.</td>
+    <td><a href="acgv_variant.php?id=214703">c.1757T>C</a></td>
+    <td><a href="acgv_variant.php?id=214703">p.V586A</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>60.</td>
+    <td><a href="acgv_variant.php?id=214713">c.4124A>G</a></td>
+    <td><a href="acgv_variant.php?id=214713">p.Y1375C</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (2)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>61.</td>
+    <td><a href="acgv_variant.php?id=214716">c.5380C>A</a></td>
+    <td><a href="acgv_variant.php?id=214716">p.Q1794K</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (1)</td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>62.</td>
+    <td><a href="acgv_variant.php?id=214878">c.2623_2625delGAG</a></td>
+    <td><a href="acgv_variant.php?id=214878">p.Glu875del</a></td><td>inframe</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (1)</td><td>Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>63.</td>
+    <td><a href="acgv_variant.php?id=121026">c.1856C>T</a></td>
+    <td><a href="acgv_variant.php?id=121026">p.T619I</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (3)</td><td></td><td class="numeric">0.000033</td></tr><tr><td>64.</td>
+    <td><a href="acgv_variant.php?id=4372">c.611G>A</a></td>
+    <td><a href="acgv_variant.php?id=4372">p.R204H</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (3)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>65.</td>
+    <td><a href="acgv_variant.php?id=214982">c.2631G>C</a></td>
+    <td><a href="acgv_variant.php?id=214982">p.M877I</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (3)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>66.</td>
+    <td><a href="acgv_variant.php?id=214996">c.1279C>A</a></td>
+    <td><a href="acgv_variant.php?id=214996">p.L427M</a></td><td>missense</td>
+    <td class="numeric">3</td><td>Likely Pathogenic (3)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>67.</td>
+    <td><a href="acgv_variant.php?id=215002">c.1063G>T</a></td>
+    <td><a href="acgv_variant.php?id=215002">p.A355S</a></td><td>missense</td>
+    <td class="numeric">3</td><td>VUS (3)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>68.</td>
+    <td><a href="acgv_variant.php?id=4350">c.49C>T</a></td>
+    <td><a href="acgv_variant.php?id=4350">p.R17C</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>69.</td>
+    <td><a href="acgv_variant.php?id=15830">c.5704G>C</a></td>
+    <td><a href="acgv_variant.php?id=15830">p.E1902Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000074</td></tr><tr><td>70.</td>
+    <td><a href="acgv_variant.php?id=4646">c.4258C>T</a></td>
+    <td><a href="acgv_variant.php?id=4646">p.R1420W</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000008</td></tr><tr><td>71.</td>
+    <td><a href="acgv_variant.php?id=8176">c.2791_2793delGAG</a></td>
+    <td><a href="acgv_variant.php?id=8176"></a></td><td>inframe</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>72.</td>
+    <td><a href="acgv_variant.php?id=4574">c.2606G>A</a></td>
+    <td><a href="acgv_variant.php?id=4574">p.R869H</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000032</td></tr><tr><td>73.</td>
+    <td><a href="acgv_variant.php?id=4512">c.2167C>G</a></td>
+    <td><a href="acgv_variant.php?id=4512">p.R723G</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Pathogenic (1)</td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>74.</td>
+    <td><a href="acgv_variant.php?id=4517">c.2198G>A</a></td>
+    <td><a href="acgv_variant.php?id=4517">p.G733E</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>75.</td>
+    <td><a href="acgv_variant.php?id=61082">c.4145G>A</a></td>
+    <td><a href="acgv_variant.php?id=61082">p.R1382Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>76.</td>
+    <td><a href="acgv_variant.php?id=4435">c.1283C>T</a></td>
+    <td><a href="acgv_variant.php?id=4435">p.A428V</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>77.</td>
+    <td><a href="acgv_variant.php?id=4564">c.2555T>C</a></td>
+    <td><a href="acgv_variant.php?id=4564">p.M852T</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>78.</td>
+    <td><a href="acgv_variant.php?id=4451">c.1436A>G</a></td>
+    <td><a href="acgv_variant.php?id=4451">p.N479S</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>79.</td>
+    <td><a href="acgv_variant.php?id=4373">c.619A>C</a></td>
+    <td><a href="acgv_variant.php?id=4373">p.K207Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>80.</td>
+    <td><a href="acgv_variant.php?id=4621">c.3169G>A</a></td>
+    <td><a href="acgv_variant.php?id=4621">p.G1057S</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000008</td></tr><tr><td>81.</td>
+    <td><a href="acgv_variant.php?id=15412">c.4259G>A</a></td>
+    <td><a href="acgv_variant.php?id=15412">p.R1420Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>82.</td>
+    <td><a href="acgv_variant.php?id=4474">c.1727A>G</a></td>
+    <td><a href="acgv_variant.php?id=4474">p.H576R</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000008</td></tr><tr><td>83.</td>
+    <td><a href="acgv_variant.php?id=4600">c.2788G>C</a></td>
+    <td><a href="acgv_variant.php?id=4600">p.E930Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>84.</td>
+    <td><a href="acgv_variant.php?id=120859">c.5342G>A</a></td>
+    <td><a href="acgv_variant.php?id=120859">p.R1781H</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000008</td></tr><tr><td>85.</td>
+    <td><a href="acgv_variant.php?id=4625">c.3346G>A</a></td>
+    <td><a href="acgv_variant.php?id=4625">p.E1116K</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>86.</td>
+    <td><a href="acgv_variant.php?id=15411">c.2546T>C</a></td>
+    <td><a href="acgv_variant.php?id=15411">p.M849T</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>87.</td>
+    <td><a href="acgv_variant.php?id=40618">c.2129C>A</a></td>
+    <td><a href="acgv_variant.php?id=40618">p.P710H</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>88.</td>
+    <td><a href="acgv_variant.php?id=61090">c.799C>G</a></td>
+    <td><a href="acgv_variant.php?id=61090">p.L267V</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>89.</td>
+    <td><a href="acgv_variant.php?id=62780">c.1012G>A</a></td>
+    <td><a href="acgv_variant.php?id=62780">p.V338M</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>90.</td>
+    <td><a href="acgv_variant.php?id=4571">c.2602G>C</a></td>
+    <td><a href="acgv_variant.php?id=4571">p.A868P</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>91.</td>
+    <td><a href="acgv_variant.php?id=120863">c.5287G>A</a></td>
+    <td><a href="acgv_variant.php?id=120863">p.A1763T</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000041</td></tr><tr><td>92.</td>
+    <td><a href="acgv_variant.php?id=48121">c.596C>T</a></td>
+    <td><a href="acgv_variant.php?id=48121">p.A199V</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>93.</td>
+    <td><a href="acgv_variant.php?id=15405">c.872C>T</a></td>
+    <td><a href="acgv_variant.php?id=15405">p.S291F</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Likely Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>94.</td>
+    <td><a href="acgv_variant.php?id=21457">c.28G>C</a></td>
+    <td><a href="acgv_variant.php?id=21457">p.G10R</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000074</td></tr><tr><td>95.</td>
+    <td><a href="acgv_variant.php?id=8609">c.3994G>A</a></td>
+    <td><a href="acgv_variant.php?id=8609">p.A1332T</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000016</td></tr><tr><td>96.</td>
+    <td><a href="acgv_variant.php?id=4575">c.2608C>T</a></td>
+    <td><a href="acgv_variant.php?id=4575">p.R870C</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS (2)</td><td class="numeric">0.000008</td></tr><tr><td>97.</td>
+    <td><a href="acgv_variant.php?id=4374">c.632C>T</a></td>
+    <td><a href="acgv_variant.php?id=4374">p.P211L</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>VUS (1)</td><td class="numeric">0.000024</td></tr><tr><td>98.</td>
+    <td><a href="acgv_variant.php?id=4657">c.4537A>T</a></td>
+    <td><a href="acgv_variant.php?id=4657">p.T1513S</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS (2)</td><td class="numeric">0.000000</td></tr><tr><td>99.</td>
+    <td><a href="acgv_variant.php?id=214719">c.2744T>C</a></td>
+    <td><a href="acgv_variant.php?id=214719">p.L915P</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>Pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>100.</td>
+    <td><a href="acgv_variant.php?id=214720">c.1003G>T</a></td>
+    <td><a href="acgv_variant.php?id=214720">p.A335S</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS favour pathogenic (2)</td><td class="numeric">0.000000</td></tr><tr><td>101.</td>
+    <td><a href="acgv_variant.php?id=214728">c.1759G>A</a></td>
+    <td><a href="acgv_variant.php?id=214728">p.D587N</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>102.</td>
+    <td><a href="acgv_variant.php?id=214731">c.2471T>C</a></td>
+    <td><a href="acgv_variant.php?id=214731">p.V824A</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>103.</td>
+    <td><a href="acgv_variant.php?id=214749">c.2069T>C</a></td>
+    <td><a href="acgv_variant.php?id=214749">p.M690T</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>104.</td>
+    <td><a href="acgv_variant.php?id=214751">c.2296A>C</a></td>
+    <td><a href="acgv_variant.php?id=214751">p.K766Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (1)</td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>105.</td>
+    <td><a href="acgv_variant.php?id=214733">c.2719C>A</a></td>
+    <td><a href="acgv_variant.php?id=214733">p.Q907K</a></td><td>missense</td>
+    <td class="numeric">2</td><td></td><td>VUS (2)</td><td class="numeric">0.000000</td></tr><tr><td>106.</td>
+    <td><a href="acgv_variant.php?id=214744">c.3637G>A</a></td>
+    <td><a href="acgv_variant.php?id=214744">p.V1213M</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (1)</td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>107.</td>
+    <td><a href="acgv_variant.php?id=4677">c.5329G>A</a></td>
+    <td><a href="acgv_variant.php?id=4677">p.A1777T</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000041</td></tr><tr><td>108.</td>
+    <td><a href="acgv_variant.php?id=4560">c.2536G>C</a></td>
+    <td><a href="acgv_variant.php?id=4560">p.E846Q</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>109.</td>
+    <td><a href="acgv_variant.php?id=4544">c.2359C>T</a></td>
+    <td><a href="acgv_variant.php?id=4544">p.R787C</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000057</td></tr><tr><td>110.</td>
+    <td><a href="acgv_variant.php?id=123669">c.2220G>T</a></td>
+    <td><a href="acgv_variant.php?id=123669">p.K740N</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>111.</td>
+    <td><a href="acgv_variant.php?id=4491">c.1954A>G</a></td>
+    <td><a href="acgv_variant.php?id=4491">p.R652G</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>112.</td>
+    <td><a href="acgv_variant.php?id=4452">c.1447G>A</a></td>
+    <td><a href="acgv_variant.php?id=4452">p.E483K</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Pathogenic (2)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>113.</td>
+    <td><a href="acgv_variant.php?id=4432">c.1231G>A</a></td>
+    <td><a href="acgv_variant.php?id=4432">p.V411I</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>114.</td>
+    <td><a href="acgv_variant.php?id=61064">c.1182C>A</a></td>
+    <td><a href="acgv_variant.php?id=61064">p.D394E</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>115.</td>
+    <td><a href="acgv_variant.php?id=4409">c.1051A>G</a></td>
+    <td><a href="acgv_variant.php?id=4409">p.K351E</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>116.</td>
+    <td><a href="acgv_variant.php?id=121051">c.1045A>G</a></td>
+    <td><a href="acgv_variant.php?id=121051">p.M349V</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>117.</td>
+    <td><a href="acgv_variant.php?id=4394">c.767G>A</a></td>
+    <td><a href="acgv_variant.php?id=4394">p.G256E</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>118.</td>
+    <td><a href="acgv_variant.php?id=4375">c.641G>A</a></td>
+    <td><a href="acgv_variant.php?id=4375">p.G214D</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>119.</td>
+    <td><a href="acgv_variant.php?id=214960">c.4259G>T</a></td>
+    <td><a href="acgv_variant.php?id=214960">p.R1420L</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>120.</td>
+    <td><a href="acgv_variant.php?id=214993">c.1433T>A</a></td>
+    <td><a href="acgv_variant.php?id=214993">p.I478N</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>121.</td>
+    <td><a href="acgv_variant.php?id=214997">c.1268C>T</a></td>
+    <td><a href="acgv_variant.php?id=214997">p.A423V</a></td><td>missense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>122.</td>
+    <td><a href="acgv_variant.php?id=215013">c.578A>G</a></td>
+    <td><a href="acgv_variant.php?id=215013">p.Q193R</a></td><td>missense</td>
+    <td class="numeric">2</td><td>Likely Pathogenic (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>123.</td>
+    <td><a href="acgv_variant.php?id=215015">c.345C>A</a></td>
+    <td><a href="acgv_variant.php?id=215015">p.Y115X</a></td><td>nonsense</td>
+    <td class="numeric">2</td><td>VUS (2)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>124.</td>
+    <td><a href="acgv_variant.php?id=4525">c.2221G>C</a></td>
+    <td><a href="acgv_variant.php?id=4525">p.G741R</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>125.</td>
+    <td><a href="acgv_variant.php?id=4605">c.2845G>A</a></td>
+    <td><a href="acgv_variant.php?id=4605">p.E949K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>126.</td>
+    <td><a href="acgv_variant.php?id=4498">c.2080C>T</a></td>
+    <td><a href="acgv_variant.php?id=4498">p.R694C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000016</td></tr><tr><td>127.</td>
+    <td><a href="acgv_variant.php?id=4449">c.1357C>A</a></td>
+    <td><a href="acgv_variant.php?id=4449">p.R453S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>128.</td>
+    <td><a href="acgv_variant.php?id=4457">c.1499A>C</a></td>
+    <td><a href="acgv_variant.php?id=4457">p.E500A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>129.</td>
+    <td><a href="acgv_variant.php?id=4581">c.2644C>G</a></td>
+    <td><a href="acgv_variant.php?id=4581">p.Q882E</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>130.</td>
+    <td><a href="acgv_variant.php?id=4466">c.1549C>A</a></td>
+    <td><a href="acgv_variant.php?id=4466">p.L517M</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>131.</td>
+    <td><a href="acgv_variant.php?id=4598">c.2782G>A</a></td>
+    <td><a href="acgv_variant.php?id=4598">p.D928N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>132.</td>
+    <td><a href="acgv_variant.php?id=4361">c.438G>T</a></td>
+    <td><a href="acgv_variant.php?id=4361">p.K146N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>133.</td>
+    <td><a href="acgv_variant.php?id=62790">c.2246T>A</a></td>
+    <td><a href="acgv_variant.php?id=62790">p.L749Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>134.</td>
+    <td><a href="acgv_variant.php?id=4390">c.739T>C</a></td>
+    <td><a href="acgv_variant.php?id=4390">p.F247L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>135.</td>
+    <td><a href="acgv_variant.php?id=48119">c.505A>G</a></td>
+    <td><a href="acgv_variant.php?id=48119">p.R169G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>136.</td>
+    <td><a href="acgv_variant.php?id=8584">c.727C>T</a></td>
+    <td><a href="acgv_variant.php?id=8584">p.R243C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>137.</td>
+    <td><a href="acgv_variant.php?id=20654">c.1157A>G</a></td>
+    <td><a href="acgv_variant.php?id=20654">p.Y386C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>138.</td>
+    <td><a href="acgv_variant.php?id=4587">c.2708A>G</a></td>
+    <td><a href="acgv_variant.php?id=4587">p.E903G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>139.</td>
+    <td><a href="acgv_variant.php?id=120932">c.4283T>C</a></td>
+    <td><a href="acgv_variant.php?id=120932">p.L1428S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000032</td></tr><tr><td>140.</td>
+    <td><a href="acgv_variant.php?id=21427">c.4816C>T</a></td>
+    <td><a href="acgv_variant.php?id=21427">p.R1606C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>141.</td>
+    <td><a href="acgv_variant.php?id=123338">c.968T>A</a></td>
+    <td><a href="acgv_variant.php?id=123338">p.I323N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>142.</td>
+    <td><a href="acgv_variant.php?id=49275">c.1315A>T</a></td>
+    <td><a href="acgv_variant.php?id=49275">p.M439L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000016</td></tr><tr><td>143.</td>
+    <td><a href="acgv_variant.php?id=120993">c.2846A>T</a></td>
+    <td><a href="acgv_variant.php?id=120993">p.E949V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000008</td></tr><tr><td>144.</td>
+    <td><a href="acgv_variant.php?id=62798">c.5192A>T</a></td>
+    <td><a href="acgv_variant.php?id=62798">p.D1731V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>145.</td>
+    <td><a href="acgv_variant.php?id=123313">c.2123G>C</a></td>
+    <td><a href="acgv_variant.php?id=123313">p.G708A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>146.</td>
+    <td><a href="acgv_variant.php?id=123331">c.5341C>T</a></td>
+    <td><a href="acgv_variant.php?id=123331">p.R1781C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>147.</td>
+    <td><a href="acgv_variant.php?id=4566">c.2572C>G</a></td>
+    <td><a href="acgv_variant.php?id=4566">p.R858G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>148.</td>
+    <td><a href="acgv_variant.php?id=4352">c.115G>A</a></td>
+    <td><a href="acgv_variant.php?id=4352">p.V39M</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000057</td></tr><tr><td>149.</td>
+    <td><a href="acgv_variant.php?id=4593">c.2725A>G</a></td>
+    <td><a href="acgv_variant.php?id=4593">p.I909V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>150.</td>
+    <td><a href="acgv_variant.php?id=4431">c.1220G>T</a></td>
+    <td><a href="acgv_variant.php?id=4431">p.G407V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>151.</td>
+    <td><a href="acgv_variant.php?id=62781">c.1013T>C</a></td>
+    <td><a href="acgv_variant.php?id=62781">p.V338A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>152.</td>
+    <td><a href="acgv_variant.php?id=61068">c.1477_1478delAT</a></td>
+    <td><a href="acgv_variant.php?id=61068"></a></td><td>frameshift</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>153.</td>
+    <td><a href="acgv_variant.php?id=121018">c.2052G>A</a></td>
+    <td><a href="acgv_variant.php?id=121018">p.M684I</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour benign (1)</td><td class="numeric">0.000008</td></tr><tr><td>154.</td>
+    <td><a href="acgv_variant.php?id=4523">c.2206A>G</a></td>
+    <td><a href="acgv_variant.php?id=4523">p.I736V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000008</td></tr><tr><td>155.</td>
+    <td><a href="acgv_variant.php?id=121010">c.2425G>T</a></td>
+    <td><a href="acgv_variant.php?id=121010">p.D809Y</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000049</td></tr><tr><td>156.</td>
+    <td><a href="acgv_variant.php?id=4622">c.3236G>A</a></td>
+    <td><a href="acgv_variant.php?id=4622">p.R1079Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000008</td></tr><tr><td>157.</td>
+    <td><a href="acgv_variant.php?id=62792">c.3626A>G</a></td>
+    <td><a href="acgv_variant.php?id=62792">p.N1209S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>158.</td>
+    <td><a href="acgv_variant.php?id=49260">c.4078G>A</a></td>
+    <td><a href="acgv_variant.php?id=49260">p.V1360I</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000057</td></tr><tr><td>159.</td>
+    <td><a href="acgv_variant.php?id=120919">c.4525A>C</a></td>
+    <td><a href="acgv_variant.php?id=120919">p.I1509L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000016</td></tr><tr><td>160.</td>
+    <td><a href="acgv_variant.php?id=62797">c.4540G>A</a></td>
+    <td><a href="acgv_variant.php?id=62797">p.E1514K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>161.</td>
+    <td><a href="acgv_variant.php?id=120883">c.5020G>A</a></td>
+    <td><a href="acgv_variant.php?id=120883">p.V1674M</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000024</td></tr><tr><td>162.</td>
+    <td><a href="acgv_variant.php?id=120839">c.5696T>C</a></td>
+    <td><a href="acgv_variant.php?id=120839">p.V1899A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000008</td></tr><tr><td>163.</td>
+    <td><a href="acgv_variant.php?id=121089">c.161G>A</a></td>
+    <td><a href="acgv_variant.php?id=121089">p.R54Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000016</td></tr><tr><td>164.</td>
+    <td><a href="acgv_variant.php?id=61081">c.3830G>A</a></td>
+    <td><a href="acgv_variant.php?id=61081">p.R1277Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000041</td></tr><tr><td>165.</td>
+    <td><a href="acgv_variant.php?id=121054">c.968T>C</a></td>
+    <td><a href="acgv_variant.php?id=121054">p.I323T</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000075</td></tr><tr><td>166.</td>
+    <td><a href="acgv_variant.php?id=214689">c.2191C>G</a></td>
+    <td><a href="acgv_variant.php?id=214689">p.P731A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>167.</td>
+    <td><a href="acgv_variant.php?id=214690">c.1871A>G</a></td>
+    <td><a href="acgv_variant.php?id=214690">p.Y624C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>168.</td>
+    <td><a href="acgv_variant.php?id=214691">c.1496A>G</a></td>
+    <td><a href="acgv_variant.php?id=214691">p.E499G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>169.</td>
+    <td><a href="acgv_variant.php?id=214692">c.4136C>A</a></td>
+    <td><a href="acgv_variant.php?id=214692">p.A1379D</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>170.</td>
+    <td><a href="acgv_variant.php?id=214694">c.2470G>C</a></td>
+    <td><a href="acgv_variant.php?id=214694">p.V824L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>171.</td>
+    <td><a href="acgv_variant.php?id=214695">c.2716G>A</a></td>
+    <td><a href="acgv_variant.php?id=214695">p.D906N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>172.</td>
+    <td><a href="acgv_variant.php?id=214697">c.507A>T</a></td>
+    <td><a href="acgv_variant.php?id=214697">p.R169S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>173.</td>
+    <td><a href="acgv_variant.php?id=214698">c.2746G>A</a></td>
+    <td><a href="acgv_variant.php?id=214698">p.E916K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>174.</td>
+    <td><a href="acgv_variant.php?id=214699">c.1060G>A</a></td>
+    <td><a href="acgv_variant.php?id=214699">p.G354S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>175.</td>
+    <td><a href="acgv_variant.php?id=214700">c.1490A>G</a></td>
+    <td><a href="acgv_variant.php?id=214700">p.E497G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>176.</td>
+    <td><a href="acgv_variant.php?id=214701">c.1562T>C</a></td>
+    <td><a href="acgv_variant.php?id=214701">p.I521T</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>177.</td>
+    <td><a href="acgv_variant.php?id=214702">c.1608G>T</a></td>
+    <td><a href="acgv_variant.php?id=214702">p.E536D</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>178.</td>
+    <td><a href="acgv_variant.php?id=214704">c.1969A>C</a></td>
+    <td><a href="acgv_variant.php?id=214704">p.K657Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>179.</td>
+    <td><a href="acgv_variant.php?id=214705">c.2129C>T</a></td>
+    <td><a href="acgv_variant.php?id=214705">p.P710L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>180.</td>
+    <td><a href="acgv_variant.php?id=214706">c.2217G>T</a></td>
+    <td><a href="acgv_variant.php?id=214706">p.R739S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>181.</td>
+    <td><a href="acgv_variant.php?id=214707">c.2342T>C</a></td>
+    <td><a href="acgv_variant.php?id=214707">p.L781P</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>182.</td>
+    <td><a href="acgv_variant.php?id=214708">c.2432T>C</a></td>
+    <td><a href="acgv_variant.php?id=214708">p.L811P</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>183.</td>
+    <td><a href="acgv_variant.php?id=214709">c.2543A>G</a></td>
+    <td><a href="acgv_variant.php?id=214709">p.E848G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>184.</td>
+    <td><a href="acgv_variant.php?id=214710">c.2692C>G</a></td>
+    <td><a href="acgv_variant.php?id=214710">p.L898V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>185.</td>
+    <td><a href="acgv_variant.php?id=214711">c.2742G>T</a></td>
+    <td><a href="acgv_variant.php?id=214711">p.Q914H</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>186.</td>
+    <td><a href="acgv_variant.php?id=214712">c.2899G>A</a></td>
+    <td><a href="acgv_variant.php?id=214712">p.E967K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>187.</td>
+    <td><a href="acgv_variant.php?id=214714">c.506G>A</a></td>
+    <td><a href="acgv_variant.php?id=214714">p.R169K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>188.</td>
+    <td><a href="acgv_variant.php?id=214715">c.5344A>G</a></td>
+    <td><a href="acgv_variant.php?id=214715">p.M1782V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>189.</td>
+    <td><a href="acgv_variant.php?id=214717">c.743T>C</a></td>
+    <td><a href="acgv_variant.php?id=214717">p.I248T</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>190.</td>
+    <td><a href="acgv_variant.php?id=214718">c.848A>G</a></td>
+    <td><a href="acgv_variant.php?id=214718">p.Y283C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Likely Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>191.</td>
+    <td><a href="acgv_variant.php?id=214723">c.1166G>A</a></td>
+    <td><a href="acgv_variant.php?id=214723">p.G389E</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>192.</td>
+    <td><a href="acgv_variant.php?id=214875">c.2627_2629delAGA</a></td>
+    <td><a href="acgv_variant.php?id=214875">p.Lys876del</a></td><td>inframe</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>193.</td>
+    <td><a href="acgv_variant.php?id=214734">c.4436C>T</a></td>
+    <td><a href="acgv_variant.php?id=214734">p.T1479I</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>194.</td>
+    <td><a href="acgv_variant.php?id=214735">c.5156A>G</a></td>
+    <td><a href="acgv_variant.php?id=214735">p.Q1719R</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>195.</td>
+    <td><a href="acgv_variant.php?id=214736">c.5749G>T</a></td>
+    <td><a href="acgv_variant.php?id=214736">p.V1917F</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>196.</td>
+    <td><a href="acgv_variant.php?id=214737">c.707T>C</a></td>
+    <td><a href="acgv_variant.php?id=214737">p.V236A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>197.</td>
+    <td><a href="acgv_variant.php?id=214738">c.830T>C</a></td>
+    <td><a href="acgv_variant.php?id=214738">p.L277P</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>198.</td>
+    <td><a href="acgv_variant.php?id=214741">c.2101G>A</a></td>
+    <td><a href="acgv_variant.php?id=214741">p.G701S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>199.</td>
+    <td><a href="acgv_variant.php?id=214742">c.2178C>A</a></td>
+    <td><a href="acgv_variant.php?id=214742">p.N726K</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>200.</td>
+    <td><a href="acgv_variant.php?id=214743">c.2699A>G</a></td>
+    <td><a href="acgv_variant.php?id=214743">p.D900G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>201.</td>
+    <td><a href="acgv_variant.php?id=214745">c.4864C>T</a></td>
+    <td><a href="acgv_variant.php?id=214745">p.L1622F</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>202.</td>
+    <td><a href="acgv_variant.php?id=214747">c.748A>G</a></td>
+    <td><a href="acgv_variant.php?id=214747">p.I250V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>203.</td>
+    <td><a href="acgv_variant.php?id=214748">c.920C>T</a></td>
+    <td><a href="acgv_variant.php?id=214748">p.P307L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>204.</td>
+    <td><a href="acgv_variant.php?id=214750">c.2285A>G</a></td>
+    <td><a href="acgv_variant.php?id=214750">p.K762R</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>205.</td>
+    <td><a href="acgv_variant.php?id=214752">c.2502C>G</a></td>
+    <td><a href="acgv_variant.php?id=214752">p.F834L</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>206.</td>
+    <td><a href="acgv_variant.php?id=214753">c.2525G>A</a></td>
+    <td><a href="acgv_variant.php?id=214753">p.S842N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>207.</td>
+    <td><a href="acgv_variant.php?id=214755">c.2105T>A</a></td>
+    <td><a href="acgv_variant.php?id=214755">p.I702N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>Pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>208.</td>
+    <td><a href="acgv_variant.php?id=214757">c.293A>T</a></td>
+    <td><a href="acgv_variant.php?id=214757">p.E98V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>209.</td>
+    <td><a href="acgv_variant.php?id=214758">c.3664A>G</a></td>
+    <td><a href="acgv_variant.php?id=214758">p.S1222G</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>210.</td>
+    <td><a href="acgv_variant.php?id=214759">c.4156C>T</a></td>
+    <td><a href="acgv_variant.php?id=214759">p.L1386F</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour pathogenic (1)</td><td class="numeric">0.000000</td></tr><tr><td>211.</td>
+    <td><a href="acgv_variant.php?id=214696">c.2783A>C</a></td>
+    <td><a href="acgv_variant.php?id=214696">p.D928A</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>212.</td>
+    <td><a href="acgv_variant.php?id=214721">c.1132A>C</a></td>
+    <td><a href="acgv_variant.php?id=214721">p.T378P</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>213.</td>
+    <td><a href="acgv_variant.php?id=214722">c.1148A>G</a></td>
+    <td><a href="acgv_variant.php?id=214722">p.K383R</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>214.</td>
+    <td><a href="acgv_variant.php?id=214724">c.135G>T</a></td>
+    <td><a href="acgv_variant.php?id=214724">p.E45D</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>215.</td>
+    <td><a href="acgv_variant.php?id=214725">c.137T>G</a></td>
+    <td><a href="acgv_variant.php?id=214725">p.F46C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>216.</td>
+    <td><a href="acgv_variant.php?id=214726">c.1514G>T</a></td>
+    <td><a href="acgv_variant.php?id=214726">p.G505V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>217.</td>
+    <td><a href="acgv_variant.php?id=214727">c.1541G>A</a></td>
+    <td><a href="acgv_variant.php?id=214727">p.G514D</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>218.</td>
+    <td><a href="acgv_variant.php?id=214729">c.2401T>A</a></td>
+    <td><a href="acgv_variant.php?id=214729">p.Y801N</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>219.</td>
+    <td><a href="acgv_variant.php?id=214730">c.2462T>C</a></td>
+    <td><a href="acgv_variant.php?id=214730">p.F821S</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>220.</td>
+    <td><a href="acgv_variant.php?id=214732">c.2570C>T</a></td>
+    <td><a href="acgv_variant.php?id=214732">p.T857I</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>221.</td>
+    <td><a href="acgv_variant.php?id=214739">c.1352A>C</a></td>
+    <td><a href="acgv_variant.php?id=214739">p.Q451P</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>222.</td>
+    <td><a href="acgv_variant.php?id=214740">c.1426C>G</a></td>
+    <td><a href="acgv_variant.php?id=214740">p.L476V</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>223.</td>
+    <td><a href="acgv_variant.php?id=214746">c.5332C>T</a></td>
+    <td><a href="acgv_variant.php?id=214746">p.H1778Y</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>224.</td>
+    <td><a href="acgv_variant.php?id=214754">c.3967G>A</a></td>
+    <td><a href="acgv_variant.php?id=214754">p.V1323I</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS favour benign (1)</td><td class="numeric">0.000000</td></tr><tr><td>225.</td>
+    <td><a href="acgv_variant.php?id=214756">c.2498A>G</a></td>
+    <td><a href="acgv_variant.php?id=214756">p.Y833C</a></td><td>missense</td>
+    <td class="numeric">1</td><td></td><td>VUS (1)</td><td class="numeric">0.000000</td></tr><tr><td>226.</td>
+    <td><a href="acgv_variant.php?id=20668">c.5740G>A</a></td>
+    <td><a href="acgv_variant.php?id=20668">p.E1914K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>227.</td>
+    <td><a href="acgv_variant.php?id=120837">c.5725C>T</a></td>
+    <td><a href="acgv_variant.php?id=120837">p.R1909W</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000032</td></tr><tr><td>228.</td>
+    <td><a href="acgv_variant.php?id=4688">c.5647G>A</a></td>
+    <td><a href="acgv_variant.php?id=4688">p.E1883K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>229.</td>
+    <td><a href="acgv_variant.php?id=49245">c.5587C>T</a></td>
+    <td><a href="acgv_variant.php?id=49245">p.R1863W</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>230.</td>
+    <td><a href="acgv_variant.php?id=49251">c.5088G>C</a></td>
+    <td><a href="acgv_variant.php?id=49251">p.E1696D</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>231.</td>
+    <td><a href="acgv_variant.php?id=49252">c.5029C>T</a></td>
+    <td><a href="acgv_variant.php?id=49252">p.R1677C</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000016</td></tr><tr><td>232.</td>
+    <td><a href="acgv_variant.php?id=60449">c.5002A>G</a></td>
+    <td><a href="acgv_variant.php?id=60449">p.K1668E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>233.</td>
+    <td><a href="acgv_variant.php?id=8615">c.4985G>A</a></td>
+    <td><a href="acgv_variant.php?id=8615">p.R1662H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000057</td></tr><tr><td>234.</td>
+    <td><a href="acgv_variant.php?id=4664">c.4954G>T</a></td>
+    <td><a href="acgv_variant.php?id=4664">p.D1652Y</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>235.</td>
+    <td><a href="acgv_variant.php?id=120901">c.4787C>T</a></td>
+    <td><a href="acgv_variant.php?id=120901">p.S1596L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000041</td></tr><tr><td>236.</td>
+    <td><a href="acgv_variant.php?id=4647">c.4276G>A</a></td>
+    <td><a href="acgv_variant.php?id=4647">p.E1426K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>237.</td>
+    <td><a href="acgv_variant.php?id=4644">c.4144C>T</a></td>
+    <td><a href="acgv_variant.php?id=4644">p.R1382W</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>238.</td>
+    <td><a href="acgv_variant.php?id=69209">c.4048G>A</a></td>
+    <td><a href="acgv_variant.php?id=69209">p.E1350K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>239.</td>
+    <td><a href="acgv_variant.php?id=20664">c.4030C>T</a></td>
+    <td><a href="acgv_variant.php?id=20664">p.R1344W</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000016</td></tr><tr><td>240.</td>
+    <td><a href="acgv_variant.php?id=60445">c.4004C>T</a></td>
+    <td><a href="acgv_variant.php?id=60445">p.S1335L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000033</td></tr><tr><td>241.</td>
+    <td><a href="acgv_variant.php?id=4637">c.4000C>T</a></td>
+    <td><a href="acgv_variant.php?id=4637">p.Q1334X</a></td><td>nonsense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>242.</td>
+    <td><a href="acgv_variant.php?id=120953">c.3974C>T</a></td>
+    <td><a href="acgv_variant.php?id=120953">p.A1325V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000026</td></tr><tr><td>243.</td>
+    <td><a href="acgv_variant.php?id=123323">c.3622G>A</a></td>
+    <td><a href="acgv_variant.php?id=123323">p.D1208N</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>244.</td>
+    <td><a href="acgv_variant.php?id=20662">c.3578G>A</a></td>
+    <td><a href="acgv_variant.php?id=20662">p.R1193H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>245.</td>
+    <td><a href="acgv_variant.php?id=120969">c.3493A>G</a></td>
+    <td><a href="acgv_variant.php?id=120969">p.K1165E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000012</td></tr><tr><td>246.</td>
+    <td><a href="acgv_variant.php?id=12801">c.3208G>A</a></td>
+    <td><a href="acgv_variant.php?id=12801">p.E1070K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>247.</td>
+    <td><a href="acgv_variant.php?id=4620">c.3170G>A</a></td>
+    <td><a href="acgv_variant.php?id=4620">p.G1057D</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>248.</td>
+    <td><a href="acgv_variant.php?id=21442">c.3138G>A</a></td>
+    <td><a href="acgv_variant.php?id=21442">p.M1046I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>249.</td>
+    <td><a href="acgv_variant.php?id=120984">c.3046A>G</a></td>
+    <td><a href="acgv_variant.php?id=120984">p.K1016E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>250.</td>
+    <td><a href="acgv_variant.php?id=74248">c.2785G>A</a></td>
+    <td><a href="acgv_variant.php?id=74248">p.E929K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>251.</td>
+    <td><a href="acgv_variant.php?id=79527">c.2776C>G</a></td>
+    <td><a href="acgv_variant.php?id=79527">p.L926V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000016</td></tr><tr><td>252.</td>
+    <td><a href="acgv_variant.php?id=4596">c.2770G>C</a></td>
+    <td><a href="acgv_variant.php?id=4596">p.E924Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>253.</td>
+    <td><a href="acgv_variant.php?id=123676">c.2738T>C</a></td>
+    <td><a href="acgv_variant.php?id=123676">p.I913T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>254.</td>
+    <td><a href="acgv_variant.php?id=8603">c.2711G>A</a></td>
+    <td><a href="acgv_variant.php?id=8603">p.R904H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>255.</td>
+    <td><a href="acgv_variant.php?id=4586">c.2701G>C</a></td>
+    <td><a href="acgv_variant.php?id=4586">p.A901P</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>256.</td>
+    <td><a href="acgv_variant.php?id=123674">c.2680G>A</a></td>
+    <td><a href="acgv_variant.php?id=123674">p.E894K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>257.</td>
+    <td><a href="acgv_variant.php?id=4567">c.2573G>A</a></td>
+    <td><a href="acgv_variant.php?id=4567">p.R858H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>258.</td>
+    <td><a href="acgv_variant.php?id=4562">c.2549C>A</a></td>
+    <td><a href="acgv_variant.php?id=4562">p.A850D</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>259.</td>
+    <td><a href="acgv_variant.php?id=4547">c.2389G>C</a></td>
+    <td><a href="acgv_variant.php?id=4547">p.A797P</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>260.</td>
+    <td><a href="acgv_variant.php?id=4514">c.2183C>T</a></td>
+    <td><a href="acgv_variant.php?id=4514">p.A728V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>261.</td>
+    <td><a href="acgv_variant.php?id=61071">c.2104A>G</a></td>
+    <td><a href="acgv_variant.php?id=61071">p.I702V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>262.</td>
+    <td><a href="acgv_variant.php?id=4499">c.2081G>A</a></td>
+    <td><a href="acgv_variant.php?id=4499">p.R694H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>263.</td>
+    <td><a href="acgv_variant.php?id=48115">c.1625A>G</a></td>
+    <td><a href="acgv_variant.php?id=48115">p.K542R</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>264.</td>
+    <td><a href="acgv_variant.php?id=4465">c.1544T>C</a></td>
+    <td><a href="acgv_variant.php?id=4465">p.M515T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>265.</td>
+    <td><a href="acgv_variant.php?id=62787">c.1477A>G</a></td>
+    <td><a href="acgv_variant.php?id=62787">p.M493V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>266.</td>
+    <td><a href="acgv_variant.php?id=4430">c.1216G>A</a></td>
+    <td><a href="acgv_variant.php?id=4430">p.V406M</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>267.</td>
+    <td><a href="acgv_variant.php?id=4425">c.1208G>T</a></td>
+    <td><a href="acgv_variant.php?id=4425">p.R403L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>268.</td>
+    <td><a href="acgv_variant.php?id=4406">c.983A>G</a></td>
+    <td><a href="acgv_variant.php?id=4406">p.E328G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>269.</td>
+    <td><a href="acgv_variant.php?id=61092">c.925G>A</a></td>
+    <td><a href="acgv_variant.php?id=61092">p.D309N</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>270.</td>
+    <td><a href="acgv_variant.php?id=4399">c.809A>G</a></td>
+    <td><a href="acgv_variant.php?id=4399">p.K270R</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>271.</td>
+    <td><a href="acgv_variant.php?id=4396">c.789A>G</a></td>
+    <td><a href="acgv_variant.php?id=4396">p.I263M</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>272.</td>
+    <td><a href="acgv_variant.php?id=4387">c.728G>A</a></td>
+    <td><a href="acgv_variant.php?id=4387">p.R243H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000008</td></tr><tr><td>273.</td>
+    <td><a href="acgv_variant.php?id=121067">c.610C>T</a></td>
+    <td><a href="acgv_variant.php?id=121067">p.R204C</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000024</td></tr><tr><td>274.</td>
+    <td><a href="acgv_variant.php?id=48116">c.298G>A</a></td>
+    <td><a href="acgv_variant.php?id=48116">p.A100T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000016</td></tr><tr><td>275.</td>
+    <td><a href="acgv_variant.php?id=214947">c.5773C>T</a></td>
+    <td><a href="acgv_variant.php?id=214947">p.R1925C</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>276.</td>
+    <td><a href="acgv_variant.php?id=214948">c.5690G>A</a></td>
+    <td><a href="acgv_variant.php?id=214948">p.R1897H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>277.</td>
+    <td><a href="acgv_variant.php?id=214949">c.5471A>G</a></td>
+    <td><a href="acgv_variant.php?id=214949">p.N1824S</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>278.</td>
+    <td><a href="acgv_variant.php?id=214950">c.5291T>A</a></td>
+    <td><a href="acgv_variant.php?id=214950">p.M1764K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>279.</td>
+    <td><a href="acgv_variant.php?id=214951">c.5172C>G</a></td>
+    <td><a href="acgv_variant.php?id=214951">p.I1724M</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>280.</td>
+    <td><a href="acgv_variant.php?id=214952">c.5110C>T</a></td>
+    <td><a href="acgv_variant.php?id=214952">p.Q1704X</a></td><td>nonsense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>281.</td>
+    <td><a href="acgv_variant.php?id=214953">c.4919A>G</a></td>
+    <td><a href="acgv_variant.php?id=214953">p.Q1640R</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>282.</td>
+    <td><a href="acgv_variant.php?id=214954">c.4664A>G</a></td>
+    <td><a href="acgv_variant.php?id=214954">p.E1555G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>283.</td>
+    <td><a href="acgv_variant.php?id=214955">c.4660G>A</a></td>
+    <td><a href="acgv_variant.php?id=214955">p.E1554K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>284.</td>
+    <td><a href="acgv_variant.php?id=214956">c.4636G>C</a></td>
+    <td><a href="acgv_variant.php?id=214956">p.E1546Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>285.</td>
+    <td><a href="acgv_variant.php?id=214957">c.4532A>C</a></td>
+    <td><a href="acgv_variant.php?id=214957">p.D1511A</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>286.</td>
+    <td><a href="acgv_variant.php?id=214958">c.4418A>G</a></td>
+    <td><a href="acgv_variant.php?id=214958">p.E1473G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>287.</td>
+    <td><a href="acgv_variant.php?id=214959">c.4343A>G</a></td>
+    <td><a href="acgv_variant.php?id=214959">p.N1448S</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>288.</td>
+    <td><a href="acgv_variant.php?id=214961">c.4132G>C</a></td>
+    <td><a href="acgv_variant.php?id=214961">p.D1378H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>289.</td>
+    <td><a href="acgv_variant.php?id=214962">c.4108C>A</a></td>
+    <td><a href="acgv_variant.php?id=214962">p.Q1370K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>290.</td>
+    <td><a href="acgv_variant.php?id=214963">c.3899A>T</a></td>
+    <td><a href="acgv_variant.php?id=214963">p.Q1300L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>291.</td>
+    <td><a href="acgv_variant.php?id=214964">c.3803G>C</a></td>
+    <td><a href="acgv_variant.php?id=214964">p.R1268P</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>292.</td>
+    <td><a href="acgv_variant.php?id=214965">c.3593A>G</a></td>
+    <td><a href="acgv_variant.php?id=214965">p.D1198G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>293.</td>
+    <td><a href="acgv_variant.php?id=214966">c.3548T>A</a></td>
+    <td><a href="acgv_variant.php?id=214966">p.L1183Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>294.</td>
+    <td><a href="acgv_variant.php?id=214967">c.3484G>A</a></td>
+    <td><a href="acgv_variant.php?id=214967">p.E1162K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>295.</td>
+    <td><a href="acgv_variant.php?id=214969">c.3428T>G</a></td>
+    <td><a href="acgv_variant.php?id=214969">p.L1143R</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>296.</td>
+    <td><a href="acgv_variant.php?id=214970">c.3373G>C</a></td>
+    <td><a href="acgv_variant.php?id=214970">p.E1125Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>297.</td>
+    <td><a href="acgv_variant.php?id=214971">c.3341G>A</a></td>
+    <td><a href="acgv_variant.php?id=214971">p.R1114H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>298.</td>
+    <td><a href="acgv_variant.php?id=214972">c.3325A>G</a></td>
+    <td><a href="acgv_variant.php?id=214972">p.K1109E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>299.</td>
+    <td><a href="acgv_variant.php?id=214973">c.3289G>A</a></td>
+    <td><a href="acgv_variant.php?id=214973">p.E1097K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>300.</td>
+    <td><a href="acgv_variant.php?id=215139">c.3229_3240del</a></td>
+    <td><a href="acgv_variant.php?id=215139">p.Asp1077_Leu1080del</a></td><td>inframe</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>301.</td>
+    <td><a href="acgv_variant.php?id=214974">c.3231T>G</a></td>
+    <td><a href="acgv_variant.php?id=214974">p.D1077E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>302.</td>
+    <td><a href="acgv_variant.php?id=214975">c.3064A>G</a></td>
+    <td><a href="acgv_variant.php?id=214975">p.K1022E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>303.</td>
+    <td><a href="acgv_variant.php?id=214976">c.2906A>C</a></td>
+    <td><a href="acgv_variant.php?id=214976">p.H969P</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>304.</td>
+    <td><a href="acgv_variant.php?id=214977">c.2894A>G</a></td>
+    <td><a href="acgv_variant.php?id=214977">p.E965G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>305.</td>
+    <td><a href="acgv_variant.php?id=214978">c.2881C>G</a></td>
+    <td><a href="acgv_variant.php?id=214978">p.L961V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>306.</td>
+    <td><a href="acgv_variant.php?id=214979">c.2707G>C</a></td>
+    <td><a href="acgv_variant.php?id=214979">p.E903Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>307.</td>
+    <td><a href="acgv_variant.php?id=214980">c.2700T>A</a></td>
+    <td><a href="acgv_variant.php?id=214980">p.D900E</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>308.</td>
+    <td><a href="acgv_variant.php?id=214981">c.2683C>A</a></td>
+    <td><a href="acgv_variant.php?id=214981">p.Q895K</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>309.</td>
+    <td><a href="acgv_variant.php?id=214983">c.2631G>A</a></td>
+    <td><a href="acgv_variant.php?id=214983">p.M877I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>310.</td>
+    <td><a href="acgv_variant.php?id=214984">c.2606G>T</a></td>
+    <td><a href="acgv_variant.php?id=214984">p.R869L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>311.</td>
+    <td><a href="acgv_variant.php?id=214985">c.2501T>A</a></td>
+    <td><a href="acgv_variant.php?id=214985">p.F834Y</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>312.</td>
+    <td><a href="acgv_variant.php?id=214986">c.2353A>G</a></td>
+    <td><a href="acgv_variant.php?id=214986">p.I785V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>313.</td>
+    <td><a href="acgv_variant.php?id=214987">c.2273T>G</a></td>
+    <td><a href="acgv_variant.php?id=214987">p.F758C</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>314.</td>
+    <td><a href="acgv_variant.php?id=214988">c.1804A>T</a></td>
+    <td><a href="acgv_variant.php?id=214988">p.N602Y</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>315.</td>
+    <td><a href="acgv_variant.php?id=214989">c.1753A>T</a></td>
+    <td><a href="acgv_variant.php?id=214989">p.I585F</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>316.</td>
+    <td><a href="acgv_variant.php?id=214990">c.1579C>A</a></td>
+    <td><a href="acgv_variant.php?id=214990">p.P527T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>317.</td>
+    <td><a href="acgv_variant.php?id=214991">c.1479G>A</a></td>
+    <td><a href="acgv_variant.php?id=214991">p.M493I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>318.</td>
+    <td><a href="acgv_variant.php?id=214992">c.1477A>T</a></td>
+    <td><a href="acgv_variant.php?id=214992">p.M493L</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>319.</td>
+    <td><a href="acgv_variant.php?id=214994">c.1346C>T</a></td>
+    <td><a href="acgv_variant.php?id=214994">p.T449I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>320.</td>
+    <td><a href="acgv_variant.php?id=214995">c.1345A>T</a></td>
+    <td><a href="acgv_variant.php?id=214995">p.T449S</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>321.</td>
+    <td><a href="acgv_variant.php?id=214998">c.1228T>G</a></td>
+    <td><a href="acgv_variant.php?id=214998">p.Y410D</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>322.</td>
+    <td><a href="acgv_variant.php?id=214999">c.1207C>G</a></td>
+    <td><a href="acgv_variant.php?id=214999">p.R403G</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>323.</td>
+    <td><a href="acgv_variant.php?id=215001">c.1121A>T</a></td>
+    <td><a href="acgv_variant.php?id=215001">p.E374V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>324.</td>
+    <td><a href="acgv_variant.php?id=215003">c.964T>A</a></td>
+    <td><a href="acgv_variant.php?id=215003">p.S322T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>325.</td>
+    <td><a href="acgv_variant.php?id=215004">c.920C>A</a></td>
+    <td><a href="acgv_variant.php?id=215004">p.P307H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>326.</td>
+    <td><a href="acgv_variant.php?id=215005">c.904C>A</a></td>
+    <td><a href="acgv_variant.php?id=215005">p.L302M</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>327.</td>
+    <td><a href="acgv_variant.php?id=215006">c.793A>T</a></td>
+    <td><a href="acgv_variant.php?id=215006">p.T265S</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>328.</td>
+    <td><a href="acgv_variant.php?id=215007">c.737A>T</a></td>
+    <td><a href="acgv_variant.php?id=215007">p.K246I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>329.</td>
+    <td><a href="acgv_variant.php?id=215008">c.731T>G</a></td>
+    <td><a href="acgv_variant.php?id=215008">p.F244C</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>330.</td>
+    <td><a href="acgv_variant.php?id=215009">c.710G>A</a></td>
+    <td><a href="acgv_variant.php?id=215009">p.R237Q</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>331.</td>
+    <td><a href="acgv_variant.php?id=215010">c.694A>C</a></td>
+    <td><a href="acgv_variant.php?id=215010">p.N232H</a></td><td>missense</td>
+    <td class="numeric">1</td><td>Likely Pathogenic (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>332.</td>
+    <td><a href="acgv_variant.php?id=215011">c.677C>T</a></td>
+    <td><a href="acgv_variant.php?id=215011">p.A226V</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>333.</td>
+    <td><a href="acgv_variant.php?id=215012">c.595G>A</a></td>
+    <td><a href="acgv_variant.php?id=215012">p.A199T</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>334.</td>
+    <td><a href="acgv_variant.php?id=215014">c.500C>T</a></td>
+    <td><a href="acgv_variant.php?id=215014">p.T167I</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr><tr><td>335.</td>
+    <td><a href="acgv_variant.php?id=215016">c.80A>G</a></td>
+    <td><a href="acgv_variant.php?id=215016">p.Q27R</a></td><td>missense</td>
+    <td class="numeric">1</td><td>VUS (1)</td><td></td><td class="numeric">0.000000</td></tr></table><br><h2 class="cggv_subheader">References</h2><p class="justify">
+<strong>1. </strong>Roddy Walsh, Kate L. Thomson, James S. Ware, Birgit H. Funke, Jessica Woodley, Karen J. McGuire, Francesco Mazzarotto, Edward Blair, Anneke Seller, Jenny C. Taylor, Eric V. Minikel, Exome Aggregation Consortium, Daniel G. MacArthur, Martin Farrall, Stuart A. Cook and Hugh Watkins.
+<strong>Reassessment of Mendelian gene pathogenicity using 7,855 cardiomyopathy cases and 60,706 reference samples.</strong> <a href="http://www.nature.com/gim/journal/vaop/ncurrent/full/gim201690a.html" target="_blank">Genet Med. 2016 doi:10.1038/gim.2016.90.</a><p class="justify">
+  <strong>2. </strong>Alfares AA, Kelly MA, McDermott G, Funke BH, Lebo MS, Baxter SB, Shen J, McLaughlin HM, Clark EH, Babb LJ, Cox SW, DePalma SR, Ho CY, Seidman JG, Seidman CE, Rehm HL.
+  <strong>Results of clinical genetic testing of 2,912 probands with hypertrophic cardiomyopathy: expanded panels offer limited additional sensitivity.</strong>
+  <a href="http://www.ncbi.nlm.nih.gov/pubmed/25611685" target="_blank">Genet Med. 2015 Nov;17(11):880-8.</a></div></body></html>
