@@ -1,6 +1,8 @@
-# Tests Dr. Jongming Sung's idea: Does my model still work without its position features? In other words, the results of this
-# script will show either that the model relies to much on "hot spots" where pathogenic patients are clustered, or that real
-# biology is being learned
+"""
+Tests Dr. Jongming Sung's idea: Does my model still work without its position features? In other words, the results of this
+script will show either that the model relies to much on "hot spots" where pathogenic patients are clustered, or that real
+biology is being learned
+"""
 
 
 import pandas as pd

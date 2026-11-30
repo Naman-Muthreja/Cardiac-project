@@ -1,6 +1,8 @@
-# Patient_test.py checks my model against real patient variants, to see whether the variants that the model scores high are 
-# much more common in HCM patients than in the typical population.
-# Data: Atlas of Cardiac Genetic Variation (Walsh et al. 2017). Includes 6,112 HCM patients vs 60,706 ExAC reference people.
+"""
+Patient_test.py checks my model against real patient variants, to see whether the variants that the model scores high are 
+much more common in HCM patients than in the typical population.
+Data: Atlas of Cardiac Genetic Variation (Walsh et al. 2017). Includes 6,112 HCM patients vs 60,706 ExAC reference people.
+"""
 import re
 from pathlib import Path
 import numpy as np
