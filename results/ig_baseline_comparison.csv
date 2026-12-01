@@ -1,0 +1,9 @@
+,my baseline,all zeros
+completeness gap at 64 steps,0.0038,0.012
+largest completeness gap,0.0021,0.0048
+Lowest baseline score,0.27,0.51
+Highest baseline score,0.86,0.51
+credit on gene and variant type,0.0,0.076
+DNA credit on the changed letter,1.0,0.005
+DNA share of all credit,0.005,0.202
+ablation sign agreement,0.99,0.998
