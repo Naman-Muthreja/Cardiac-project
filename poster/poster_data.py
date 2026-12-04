@@ -1,3 +1,6 @@
+"""
+Retrieves all the data needed in order for the figure construction for the poster to be accurate
+"""
 import os
 import re
 import numpy as np
@@ -97,7 +100,7 @@ def heldout_groups(s, models, typical, names):
          parts.append(g)
     pd.concat(parts, ignore_index = True).to_csv(f"{OUT}/ig_heldout.csv", index = False)
 
-# Xredits for one kind of variant across all labeled data, with the columns each figure needs
+# Dredits for one kind of variant across all labeled data, with the columns each figure needs
 def kind_credits(s, models, typical, names, gene, consequence):
     parts = []
 
