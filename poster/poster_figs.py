@@ -99,6 +99,7 @@ def leakage(w = 10.65, h = 2.93):
     scale_height = 0.7        
     legend_height = 0.55     
     right_margin = 0.35       
+
     dot = 240                 
 
     # Plots the figure, adds axes
@@ -133,3 +134,111 @@ def leakage(w = 10.65, h = 2.93):
                 Line2D([], [], marker = "o", ls = "", ms = 11, color = INK)], ["first dataset", "rebuilt, matched 1 : 1"],
                loc = "upper right", bbox_to_anchor = (1, 1), ncol = 2, frameon = False, fontsize = 15)
     save(fig, "07_leakage")
+
+# Shows how random splitting compares to my way of using genomic blocks
+def block_split(w = 10.65, h = 2.83):
+    folds = load("myh7_folds.csv")
+    shades = ["#0B2545", "#3A5072", "#6A7D98", "#9DABBE", "#D0D7E0"]
+
+    # Position along the gene for MYH7 (reversed becuase MYH7 is on the reverse strand)
+    x = ((folds["pos"].max() - folds["pos"]) / (folds["pos"].max() - folds["pos"].min())).values
+    order = np.argsort(x)
+
+    # Finds the block edges, by concatenating 0, the mid point between every value but the first and every value but the last, 
+    # and 1
+    edges = np.concatenate([[0], (x[order][1:] + x[order][:-1]) / 2, [1]])
+
+    # Sizes in inches
+    names_width = 2.4
+    right_margin = 0.1
+    top_note = 0.4
+    bottom_note = 0.4
+    strip_gap = 0.2
+    bar_width = w - names_width - right_margin
+    strip = (h - top_note - bottom_note - strip_gap) / 2
+    top_y = h - top_note - strip
+    bottom_y = top_y - strip_gap - strip
+
+    fig, ax = canvas(w, h)
+
+    # For the top (the random split), use a normal weight and "random_fold" column, and for the bottom, bolden it 
+    # and use "fold" column
+    for y0, column, name, weight in [(top_y, "random_fold", "Random split", "normal"),
+                                     (bottom_y, "fold", "Genomic blocks\n(what I used)", "bold")]:
+
+        # Inside of that for loop, iterates over each variant, getting the left and right boundaries, and the fold 
+        # assigned to that variant.
+        for a, b, fold in zip(edges[:-1], edges[1:], folds[column].values[order]):
+
+            # Creates the colored rectangle, by using the left corner, the width of the rectangle, the height ("strip"), and color
+            ax.add_patch(Rectangle((names_width + a * bar_width, y0), (b - a) * bar_width + 0.005, strip, color = shades[int(fold)], lw = 0))
+
+         # Creates the text nearby the color block. Instead of doing this 3 different times, I use “ax”, and then supply 
+         # different strings for “ax”.   
+        ax.text(names_width - 0.15, y0 + strip / 2, name, ha = "right", va = "center", fontsize = 16, fontweight = weight)
+
+    # Supplies the three values for ax and where to keep them. I supply these values with parameters matching x, y, the text, 
+    # centering, font size, and color respectively.
+    ax.text(names_width, h - top_note / 2, f"{len(folds)} MYH7 variants in 5 folds, one shade per fold", va = "center", fontsize = 14, color = MUTED)
+    ax.text(names_width, bottom_note / 2, "start of gene", va = "center", fontsize = 14, color = MUTED)
+    ax.text(names_width + bar_width, bottom_note / 2, "end of gene", ha = "right", va = "center", fontsize = 14, color = MUTED)
+    save(fig, "block_split")
+
+# Function that can turn a DNA letter into any shape, color, and size. It will help make the next figure, which will
+# stretch out the DNA letters in the sequence based on the number of credits per letter. 
+def letter(ax, ch, x, y, w, h, color):
+
+    # Turns a letter, like "T", into an outline shape at size 1
+    path = TextPath((0, 0), ch, size = 1, prop = FontProperties(family = "DejaVu Sans", weight = "bold"))
+
+    # Gets the dimensions of the box, translates it, and scales it based on the width and height
+    box = path.get_extents()
+    shape = Affine2D().translate(-box.x0, -box.y0).scale(w / box.width, h / box.height).translate(x, y)
+
+    # Draws the box, and matches the color
+    ax.add_patch(PathPatch(shape.transform_path(path), color = color, lw = 0))
+
+
+def baseline_logo(w = 10.65, h = 3.06):
+
+    # Loads the csv file of the letters 
+    credit = load("r403q_letters.csv")
+    seq = load("r403q_window.csv")["sequence"][0]
+
+    # Because 201 letters is too much to display at once, I only display letters 82-119, and set equal distances between each
+    lo, hi = 82, 119
+    fig, ax = canvas(w, h)
+    left = 2.25
+    cell = (w - left - 0.05) / (hi - lo)
+    row_h = (h - 0.75) / 2
+
+    
+    for r, (column, name, note) in enumerate([("mine", "My baseline", "{} of DNA credit on the change"), ("zeros", "All zeros\n(standard)", "{} on the change")]):
+
+        # Find the bottom position, add up the credits, find the share, and note it if the share is >0.01 (non-zero)
+        y0 = h - 0.04 - (r + 1) * row_h
+        v = credit[column].values
+        share = abs(v[100]) / abs(v).sum()
+        note = note.format(f"{share:.0%}" if share >= 0.01 else f"{share:.1%}")
+
+        # Rescales the attribution values
+        v = v / (v.max() if column == "mine" else np.quantile(v[lo:hi], 0.97))
+
+        # Draws a gray line underneath the stretched DNA letters 
+        ax.plot([left, w - 0.05], [y0, y0], color = LIGHT_GREY, lw = 1)
+
+        # For each letter, make sure the height does not exceed the maximum value (the most stretched it can get), make sure it
+        #  is above the minimum value, and draws it. If it is the variant letter, draw it red.
+        for i in range(lo, hi):
+            height = (row_h - 0.42) * min(v[i], 1)
+            if height > 0.004:
+                letter(ax, seq[i], left + (i - lo) * cell + 0.012, y0 + 0.01, cell - 0.024, height, RED if i == 100 else NAVY)
+        ax.text(left - 0.13, y0 + 0.3, name, ha = "right", va = "center", fontsize = 16, fontweight = "bold" if r == 0 else "normal")
+        ax.text(w - 0.05, y0 + row_h - 0.4, note, ha = "right", va = "center", fontsize = 14, color = RED if r == 0 else MUTED,
+                fontweight = "bold" if r == 0 else "normal")
+
+    # Write the plain DNA sequence underneath    
+    for i in range(lo, hi):
+        ax.text(left + (i - lo + 0.5) * cell, 0.17, seq[i], ha = "center", va = "center", fontsize = 12,
+                color = RED if i == 100 else MUTED, fontweight = "bold" if i == 100 else "normal")
+    save(fig, "baseline_logo")
