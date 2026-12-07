@@ -27,7 +27,7 @@ INK, MUTED, GREY, LIGHT_GREY, PALE = "#0E1E36", "#5B6577", "#9AA3B2", "#C9D0DA",
 RISK = LinearSegmentedColormap.from_list("risk", [BLUE, "#F5F5F5", RED])
 
 # Font family, font size, color, and axes are labeled black, with no top or right axes
-plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "font.size": 16, "text.color": INK,
+plt.rcParams.update({"font.family": ["Inter 18pt", "Inter", "DejaVu Sans"], "font.size": 16, "text.color": INK,
                      "axes.edgecolor": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 1.2,
                      "xtick.labelsize": 15, "ytick.labelsize": 15, "axes.labelsize": 15})
@@ -124,14 +124,13 @@ def leakage(w = 10.65, h = 2.93):
     ax.tick_params(axis = "y", length = 0)
     ax.spines["left"].set_visible(False)
     ax.axvline(0.5, color = LIGHT_GREY, lw = 1.5, ls = "--", zorder = 0)
-    ax.text(0.505, -0.45, "chance", fontsize = 14, color = MUTED, va = "center")
     ax.set_xlim(0.45, 1.0)
     ax.set_ylim(-0.6, 1.6)
-    ax.set_xlabel("binary AUC (disease vs benign)")
+    ax.set_xlabel("Binary AUC (disease vs benign)")
 
     # The key at the top right: hollow dot = first dataset, filled dot = rebuilt
     fig.legend([Line2D([], [], marker = "o", ls = "", ms = 11, mfc = "white", mec = INK, mew = 2),
-                Line2D([], [], marker = "o", ls = "", ms = 11, color = INK)], ["first dataset", "rebuilt, matched 1 : 1"],
+                Line2D([], [], marker = "o", ls = "", ms = 11, color = INK)], ["First dataset", "Rebuilt, matched 1 : 1"],
                loc = "upper right", bbox_to_anchor = (1, 1), ncol = 2, frameon = False, fontsize = 15)
     save(fig, "07_leakage")
 
@@ -205,7 +204,7 @@ def baseline_logo(w = 10.65, h = 3.06):
     credit = load("r403q_letters.csv")
     seq = load("r403q_window.csv")["sequence"][0]
 
-    # Because 201 letters is too much to display at once, I only display letters 82-119, and set equal distances between each
+    # Because 201 letters is too much to display at once, I only display letters 82-119 (not included), and set equal distances between each
     lo, hi = 82, 119
     fig, ax = canvas(w, h)
     left = 2.25
@@ -215,14 +214,14 @@ def baseline_logo(w = 10.65, h = 3.06):
     
     for r, (column, name, note) in enumerate([("mine", "My baseline", "{} of DNA credit on the change"), ("zeros", "All zeros\n(standard)", "{} on the change")]):
 
-        # Find the bottom position, add up the credits, find the share, and note it if the share is >0.01 (non-zero)
+        # Find the bottom position, add up the credits, find the share, and pick a percent format
         y0 = h - 0.04 - (r + 1) * row_h
         v = credit[column].values
         share = abs(v[100]) / abs(v).sum()
         note = note.format(f"{share:.0%}" if share >= 0.01 else f"{share:.1%}")
 
         # Rescales the attribution values
-        v = v / (v.max() if column == "mine" else np.quantile(v[lo:hi], 0.97))
+        v = v / v[lo:hi].max()
 
         # Draws a gray line underneath the stretched DNA letters 
         ax.plot([left, w - 0.05], [y0, y0], color = LIGHT_GREY, lw = 1)
@@ -242,3 +241,97 @@ def baseline_logo(w = 10.65, h = 3.06):
         ax.text(left + (i - lo + 0.5) * cell, 0.17, seq[i], ha = "center", va = "center", fontsize = 12,
                 color = RED if i == 100 else MUTED, fontweight = "bold" if i == 100 else "normal")
     save(fig, "baseline_logo")
+
+
+def ig_path(w = 8.60, h = 4.47):
+    fig, ax = canvas(w, h)
+
+    # With LaTeX, draw out the IG formula by hand for the image, and centerize
+    with plt.rc_context({"mathtext.fontset": "cm"}):
+        ax.text(w / 2, h - 0.5, r"$\mathrm{credit}_i = (x_i - x'_i) \times \int_0^1 \frac{\partial F(x' + \alpha (x - x'))}{\partial x_i}\, d\alpha$",
+                ha = "center", va = "center", fontsize = 20)
+
+    # Load the credits, sequence before, and sequence after
+    window = load("r403q_window.csv")
+    before = window["ref_sequence"][0][95:104]
+    after = window["sequence"][0][95:104]
+
+    # Starting position of the grid and grid formatting
+    slot = (w - 0.5) / 5
+    y0 = h - 1.75
+    cell = (slot - 0.16) / 9
+
+    # Iterates each grid of 0.25
+    for k, a in enumerate([0, 0.25, 0.5, 0.75, 1]):
+
+        # Calculate the horizontal grid position
+        x0 = 0.33 + k * slot
+
+        # Iterates over the 9 DNA positions
+        for i in range(9):
+
+            # Over each DNA base
+            for r, base in enumerate("ACGT"):
+
+                # Calculaes the interpolated value as alpha changes
+                amount = (before[i] == base) + a * ((after[i] == base) - (before[i] == base))
+
+                # Marks the variant position as red, else uses pale color
+                color = np.array(matplotlib.colors.to_rgb(RED if i == 5 else NAVY))
+                pale = np.array(matplotlib.colors.to_rgb(PALE))
+
+                # Creates a rectangle patch illustration at the top of the figure, with gray meaning 0, 1 meaning pathogenic,
+                # and a mix of the two colors being 0.5.
+                ax.add_patch(Rectangle((x0 + i * cell, y0 + (3 - r) * 0.13), cell - 0.015, 0.115, color = (1 - amount) * pale + amount * color, lw = 0))
+
+        # Labels the panel        
+        ax.text(x0 + (slot - 0.16) / 2, y0 + 0.66, f"α = {a:g}", ha = "center", fontsize = 14, fontweight = "bold")
+
+    # Loads the variant, and finds the score of the variant at the start and end of the IG path
+    path = load("r403q_path.csv")
+    s0, s1 = path["score"].iloc[0], path["score"].iloc[-1]
+
+    # Adds the axes, and fills the area under the score curve, indicating it with color pink to show how much the score changed
+    a2 = fig.add_axes([0.78 / w, 0.62 / h, 1 - 1.05 / w, (y0 - 1.1) / h])
+    a2.fill_between(path["alpha"], s0, path["score"], color = PINK, alpha = 0.7, lw = 0)
+
+    # Labels the starting score with blue, and ending score with red
+    a2.plot(path["alpha"], path["score"], color = RED, lw = 2.6)
+    a2.text(0.03, s0 + 0.12, f"{s0:.2f}", fontsize = 13.5, color = BLUE, fontweight = "bold")
+    a2.text(0.98, s1 - 0.03, f"{s1:.2f}", fontsize = 13.5, color = RED, fontweight = "bold", ha = "right", va = "top")
+
+    # Sets the graph limits, and adds labels
+    a2.set_xlim(0, 1)
+    a2.set_ylim(0.2, 1.02)
+    a2.tick_params(labelsize = 12.5)
+    a2.set_xlabel("α (baseline → variant)", fontsize = 13)
+    a2.set_ylabel("Score", fontsize = 13)
+    save(fig, "ig_path")
+
+# Depicts the AUC-ROC score by "kind" (Gene + Consequence)
+def auc_by_kind(w = 7.33, h = 4.60):
+    rows = [("All kinds", 0.765, (0.741, 0.786)), ("MYBPC3 noncoding", 0.91, None), ("MYH7 missense", 0.79, None),
+            ("TTN stop codons", 0.74, None), ("MYBPC3 missense", 0.53, None)]
+
+    # Plots the figure, with correct axes and array positions
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([2.55 / w, 0.17, 1 - 2.8 / w, 0.78])
+    ys = np.array([4.2, 3, 2, 1, 0])
+
+    # For each line, draw the dot, add the confidence interval, center, and write the group name
+    for y, (name, auc, ci) in zip(ys, rows):
+        ax.axhline(y, color = PALE, lw = 1.2, zorder = 0)
+        if ci:
+            ax.plot(ci, [y, y], color = NAVY, lw = 3.2)
+        ax.scatter(auc, y, s = 260, color = NAVY, zorder = 3)
+        ax.text(auc, y + 0.27, f"{auc:.3f}" if ci else f"{auc:.2f}", ha = "center", fontsize = 15.5, fontweight = "bold")
+        ax.text(0.392, y, name, ha = "right", va = "center", fontsize = 15.5, fontweight = "bold" if ci else "normal")
+
+    # Adds the 0.5 axis line of random guessing, sets the limits, makes the spines inivisble, and adds a label
+    ax.axvline(0.5, color = LIGHT_GREY, lw = 1.5, ls = "--", zorder = 0)
+    ax.set_xlim(0.4, 1.0)
+    ax.set_ylim(-0.6, 4.9)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("Cross-validated AUC-ROC score")
+    save(fig, "auc_by_kind")
