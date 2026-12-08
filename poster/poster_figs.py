@@ -79,14 +79,14 @@ def vus_bars(w = 10.65, h = 2.96):
     # Sets down each row at heights 3,2,1,0, removes the small dash marks, defines the length, and removes the bottom line
     ax.set_yticks(y, [r[0] for r in rows], fontsize = 16)
     ax.tick_params(axis = "y", length = 0)
-    ax.set_xlim(0, 2850)
+    ax.set_xlim(0, 2700)
     ax.set_xticks([])
     ax.spines["bottom"].set_visible(False)  
 
     fig.legend([Rectangle((0, 0), 1, 1, color = NAVY), Rectangle((0, 0), 1, 1, color = LIGHT_GREY)],
     ["Labeled in my data", "VUS"], loc = "upper left", bbox_to_anchor = (2.44 / w, 1.03),
     ncol = 2, frameon = False, fontsize = 15.5)
-    save(fig, "05_vus_bars")
+    save(fig, "vus_bars")
 
 # Illustrates how a dataset leakage that resulted in a lookup table being able to score just as high as my model was fixed
 def leakage(w = 10.65, h = 2.93):
@@ -95,7 +95,7 @@ def leakage(w = 10.65, h = 2.93):
     rows = [("Simple genetic-code rule", 0.931, 0.500, GREY), ("My CNN", 0.931, 0.736, RED)]
 
     # Sizes in inches
-    names_width = 2.7         
+    names_width = 2.85        
     scale_height = 0.7        
     legend_height = 0.55     
     right_margin = 0.35       
@@ -132,7 +132,7 @@ def leakage(w = 10.65, h = 2.93):
     fig.legend([Line2D([], [], marker = "o", ls = "", ms = 11, mfc = "white", mec = INK, mew = 2),
                 Line2D([], [], marker = "o", ls = "", ms = 11, color = INK)], ["First dataset", "Rebuilt, matched 1 : 1"],
                loc = "upper right", bbox_to_anchor = (1, 1), ncol = 2, frameon = False, fontsize = 15)
-    save(fig, "07_leakage")
+    save(fig, "leakage")
 
 # Shows how random splitting compares to my way of using genomic blocks
 def block_split(w = 10.65, h = 2.83):
@@ -148,7 +148,7 @@ def block_split(w = 10.65, h = 2.83):
     edges = np.concatenate([[0], (x[order][1:] + x[order][:-1]) / 2, [1]])
 
     # Sizes in inches
-    names_width = 2.4
+    names_width = 2.0
     right_margin = 0.1
     top_note = 0.4
     bottom_note = 0.4
@@ -172,8 +172,8 @@ def block_split(w = 10.65, h = 2.83):
             # Creates the colored rectangle, by using the left corner, the width of the rectangle, the height ("strip"), and color
             ax.add_patch(Rectangle((names_width + a * bar_width, y0), (b - a) * bar_width + 0.005, strip, color = shades[int(fold)], lw = 0))
 
-         # Creates the text nearby the color block. Instead of doing this 3 different times, I use “ax”, and then supply 
-         # different strings for “ax”.   
+        # Creates the text nearby the color block. Instead of doing this 3 different times, I use “ax”, and then supply 
+        # different strings for “ax”.
         ax.text(names_width - 0.15, y0 + strip / 2, name, ha = "right", va = "center", fontsize = 16, fontweight = weight)
 
     # Supplies the three values for ax and where to keep them. I supply these values with parameters matching x, y, the text, 
@@ -207,8 +207,8 @@ def baseline_logo(w = 10.65, h = 3.06):
     # Because 201 letters is too much to display at once, I only display letters 82-119 (not included), and set equal distances between each
     lo, hi = 82, 119
     fig, ax = canvas(w, h)
-    left = 2.25
-    cell = (w - left - 0.05) / (hi - lo)
+    left = 1.55
+    cell = (w - left - 0.12) / (hi - lo)
     row_h = (h - 0.75) / 2
 
     
@@ -224,7 +224,7 @@ def baseline_logo(w = 10.65, h = 3.06):
         v = v / v[lo:hi].max()
 
         # Draws a gray line underneath the stretched DNA letters 
-        ax.plot([left, w - 0.05], [y0, y0], color = LIGHT_GREY, lw = 1)
+        ax.plot([left, w - 0.12], [y0, y0], color = LIGHT_GREY, lw = 1)
 
         # For each letter, make sure the height does not exceed the maximum value (the most stretched it can get), make sure it
         #  is above the minimum value, and draws it. If it is the variant letter, draw it red.
@@ -233,7 +233,7 @@ def baseline_logo(w = 10.65, h = 3.06):
             if height > 0.004:
                 letter(ax, seq[i], left + (i - lo) * cell + 0.012, y0 + 0.01, cell - 0.024, height, RED if i == 100 else NAVY)
         ax.text(left - 0.13, y0 + 0.3, name, ha = "right", va = "center", fontsize = 16, fontweight = "bold" if r == 0 else "normal")
-        ax.text(w - 0.05, y0 + row_h - 0.4, note, ha = "right", va = "center", fontsize = 14, color = RED if r == 0 else MUTED,
+        ax.text(w - 0.12, y0 + row_h - 0.4, note, ha = "right", va = "center", fontsize = 14, color = RED if r == 0 else MUTED,
                 fontweight = "bold" if r == 0 else "normal")
 
     # Write the plain DNA sequence underneath    
@@ -315,7 +315,7 @@ def auc_by_kind(w = 7.33, h = 4.60):
 
     # Plots the figure, with correct axes and array positions
     fig = plt.figure(figsize = (w, h))
-    ax = fig.add_axes([2.55 / w, 0.17, 1 - 2.8 / w, 0.78])
+    ax = fig.add_axes([2.25 / w, 0.17, 1 - 2.5 / w, 0.78])
     ys = np.array([4.2, 3, 2, 1, 0])
 
     # For each line, draw the dot, add the confidence interval, center, and write the group name
@@ -335,3 +335,158 @@ def auc_by_kind(w = 7.33, h = 4.60):
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("Cross-validated AUC-ROC score")
     save(fig, "auc_by_kind")
+
+# My model (filled dot) vs other tools (hollow dot) on the same variants and folds
+def benchmark(w = 9.51, h = 4.60):
+
+    # Scores for my model vs the other tools, with the difference between them shown
+    rows = [("CADD (all kinds)", 0.749, 0.683, "+0.066"), ("CADD (TTN stop codons)", 0.741, 0.668, "+0.073"),
+            ("Exon use, PSI (TTN)", 0.742, 0.692, "+0.050"), ("Curators' rule (TTN)", 0.742, 0.681, "+0.060"),
+            ("CADD (hard variants)", 0.703, 0.519, "+0.184"), ("REVEL (missense)", 0.776, 0.755, "tie"),
+            ("AlphaMissense (missense)", 0.776, 0.790, "tie"), ("CADD (missense)", 0.776, 0.730, "tie")]
+
+    # Plots as a matplotlib figure
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([3.2 / w, 0.15, 1 - 4.25 / w, 0.75])
+
+    # Creates a visual gap between the first 5 comparisons and last 3 ones, which are ties
+    ys = np.arange(8)[::-1].astype(float)
+    ys[5:] -= 0.45
+
+    # Iterates over each comparison in the group of all rows
+    for y, (name, mine, theirs, diff) in zip(ys, rows):
+
+        # Searches to see if the model is better
+        better = diff != "tie"
+
+        # Use pink if better, and pale if it's a tie. 
+        ax.plot([theirs, mine], [y, y], color = PINK if better else PALE, lw = 4, zorder = 1)
+
+        # Draws the dots for both
+        ax.scatter(theirs, y, s = 170, facecolor = "white", edgecolor = GREY, lw = 2, zorder = 3)
+        ax.scatter(mine, y, s = 210, color = RED if better else NAVY, zorder = 4)
+
+        # Adds the text and difference label
+        ax.text(0.488, y, name, ha = "right", va = "center", fontsize = 14.5)
+        ax.text(0.86, y, diff, va = "center", fontsize = 15, fontweight = "bold" if better else "normal", color = RED if better else MUTED)
+
+    # Sets axes, comparison lines, removes spine, adds the graph ticks, and the label
+    ax.axhline(ys[4] - 0.72, color = LIGHT_GREY, lw = 1.1, xmin = -0.57, xmax = 1.17, clip_on = False)
+    ax.set_xlim(0.49, 0.85)
+    ax.set_ylim(ys[-1] - 0.6, ys[0] + 0.6)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xticks([0.5, 0.6, 0.7, 0.8])
+    ax.set_xlabel("AUC, same variants and folds")
+
+    # Legend to show what colors/circles mean
+    fig.legend([Line2D([], [], marker = "o", ls = "", ms = 12, color = RED), Line2D([], [], marker = "o", ls = "", ms = 11, mfc = "white", mec = GREY, mew = 2)],
+               ["my model", "other tool"], loc = "upper left", bbox_to_anchor = (3.19 / w, 1.01), ncol = 2, frameon = False, fontsize = 14.5)
+    save(fig, "benchmark")
+
+
+# Visualizes the 95% confidence intervals for how common HCM variants are across my model's low (0.0 -- 0.20), 
+# medium (0.20 -- 0.80), and high (0.80+) score groups. 
+def patients(w = 11.22, h = 4.70):
+
+    # Reads the csv of patients, categorizes in groups based on pathogenicity score
+    table = pd.read_csv(os.path.join("results", "patient_test_never_seen.csv"))
+    names = [("High", "score 0.80 or more", RED), ("Middle", "0.20 to 0.80", GREY), ("Low", "under 0.20", BLUE)]
+
+    # Plots the figures and adds axes
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([1.95 / w, 0.18, 1 - 4.55 / w, 0.76])
+
+    # Runs over each row in the zip file of different score regions
+    for y, (name, sub, color), (_, row) in zip([2, 1, 0], names, table.iterrows()):
+
+        # Find how many times more common HCM patients are in that region
+        ratio, lo, hi = row["times more common"], row["95% low"], row["95% high"]
+        big = name == "High"
+
+        # Plots the graph, and adds labels that describe the ratio and confidence interval with numbers
+        ax.plot([lo, hi], [y, y], color = color, lw = 4.5, solid_capstyle = "round")
+        ax.scatter(ratio, y, s = 480 if big else 340, marker = "s", color = color, zorder = 3)
+        ax.text(0.86, y + 0.12, name, ha = "right", va = "center", fontsize = 17, fontweight = "bold", color = color)
+        ax.text(0.86, y - 0.22, sub, ha = "right", va = "center", fontsize = 13, color = MUTED)
+        ax.text(32, y + 0.12, f"{ratio:.1f}×", va = "center", fontsize = 40 if big else 22, fontweight = "bold", color = color, clip_on = False)
+        ax.text(32, y - 0.33, f"95% CI {lo:.1f} to {hi:.1f}", va = "center", fontsize = 13, color = MUTED, clip_on = False)
+
+    # Sets the xscale to logarithimic, sits the x limit, 
+    ax.set_xscale("log")
+    ax.set_xlim(0.9, 22)
+    ax.axvline(1, color = INK, lw = 1.5, zorder = 0)
+
+    # Adds a label, x ticks, y limit, y ticks
+    ax.text(1.06, -0.55, "1× (Same rate as the reference population)", fontsize = 13, color = MUTED, va = "center")
+    ax.set_xticks([1, 2, 5, 10, 20], ["1×", "2×", "5×", "10×", "20×"])
+    ax.minorticks_off()
+    ax.set_ylim(-0.75, 2.55)
+    ax.set_yticks([])
+
+    # Removes the spine, adds label, saves figure
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("times more common in 6,112 HCM patients (log scale)", fontsize = 14.5)
+    save(fig, "patients")
+
+# Counts the confident held-out calls (score 0.90 or more, or 0.10 or less), right and wrong, with and without a report warning
+def confident_calls():
+    calls = pd.read_csv(os.path.join("results", "trust_test_cv.csv"))
+    calls = calls[(calls["score"] >= 0.90) | (calls["score"] <= 0.10)]
+    right = (calls["score"] >= 0.90) == (calls["y"] == 1)
+    warned = calls["warnings"].notna()
+    return {"clean": (int((right & ~warned).sum()), int((~right & ~warned).sum())),
+            "warned": (int((right & warned).sum()), int((~right & warned).sum()))}
+
+# Draws one waffle on an inch canvas. It includes filled navy circles for right calls, and hollow red circles for wrong calls
+def waffle(ax, x0, top, right, wrong, pitch):
+    i = np.arange(right + wrong)
+    x = x0 + (i % 15 + 0.5) * pitch
+    y = top - (i // 15 + 0.5) * pitch
+    size = (0.7 * pitch * 72) ** 2
+    ax.scatter(x[:right], y[:right], s = size, color = NAVY, lw = 0)
+    ax.scatter(x[right:], y[right:], s = size, facecolor = "white", edgecolor = RED, lw = 1.8)
+
+# Every confident held-out call, split by whether the report showed a warning
+def warnings_waffle(w = 11.22, h = 4.70):
+    counts = confident_calls()
+    fig, ax = canvas(w, h)
+
+    # Sizes in inches
+    pitch = 0.235            
+    top = h - 1.0           
+    lefts = [0.15, 5.95]   
+
+    # One waffle per pass
+    for x0, (key, title) in zip(lefts, [("clean", "No warning"), ("warned", "Warning shown")]):
+        right, wrong = counts[key]
+
+        # Calls on waffle, and adds a text label with tht title and the amount of correctly classified variants for that group
+        waffle(ax, x0, top, right, wrong, pitch)
+        ax.text(x0, h - 0.12, title, va = "top", fontsize = 18, fontweight = "bold")
+        ax.text(x0, h - 0.5, f"{right} of {right + wrong} right ({right / (right + wrong):.0%})", va = "top", fontsize = 16, fontweight = "bold", color = NAVY)
+
+    # How many of all the confident mistakes got a warning
+    caught, missed = counts["warned"][1], counts["clean"][1]
+
+    # 15/row, finds the approx number of correct per row
+    rows_right = int(np.ceil(sum(counts["warned"]) / 15))
+
+    # Adds the label showing the amount of confident mistakes caught by this check
+    y_note = (top - rows_right * pitch) / 2
+    ax.text(lefts[1], y_note, f"{caught} of {caught + missed}", va = "center", fontsize = 30, fontweight = "bold", color = RED)
+    ax.text(lefts[1] + 1.95, y_note, "confident mistakes were\ncaught by a warning", va = "center", fontsize = 14)
+
+    # The key at the top right
+    ax.legend([Line2D([], [], marker = "o", ls = "", ms = 10, color = NAVY), Line2D([], [], marker = "o", ls = "", ms = 10, mfc = "white", mec = RED, mew = 1.8)],
+              ["right", "wrong"], loc = "upper right", bbox_to_anchor = (w - 0.1, h - 0.05), bbox_transform = ax.transData,
+              ncol = 2, frameon = False, fontsize = 14)
+    save(fig, "warnings_waffle")
+
+# A small copy of the no-warning waffle with a see-through background
+def mini_waffle(w = 2.30, h = 2.10):
+    right, wrong = confident_calls()["clean"]
+    fig, ax = canvas(w, h)
+    pitch = h / 15.5
+    waffle(ax, (w - 15 * pitch) / 2, h - 0.25 * pitch, right, wrong, pitch)
+    save(fig, "tile_waffle", transparent = True)
