@@ -490,3 +490,108 @@ def mini_waffle(w = 2.30, h = 2.10):
     pitch = h / 15.5
     waffle(ax, (w - 15 * pitch) / 2, h - 0.25 * pitch, right, wrong, pitch)
     save(fig, "tile_waffle", transparent = True)
+
+
+# The 10 reason groups shown as rows of the heat map, in order from top to bottom
+REASONS = ["Position along the gene", "Position in the protein", "Amino-acid change", "Splice-site distance", "DNA letters",
+           "Exon number and NMD", "Heart use of this TTN exon", "TTN isoforms", "Titin region", "Mutation-rate signals"]
+
+# IG heat map with one column per held-out variant, one row per reason, grouped by kind of variant
+def ig_heatmap(w = 22.90, h = 4.20):
+
+    # Loads the dataset, seperates into variant kinds, and classifies pathogenic/benign
+    d = load("ig_heldout.csv")
+    kinds = [("TTN/nonsense", "TTN stop codons"), ("MYH7/missense", "MYH7 missense"), ("MYBPC3/noncoding", "MYBPC3 noncoding"),
+             ("MYBPC3/missense", "MYBPC3\nmissense"), ("other", "other\nkinds")]
+    d["kind"] = np.where(d["kind"].isin([k for k, _ in kinds[:4]]), d["kind"], "other")
+    d["disease"] = (d["label"] != "Benign").astype(int)
+
+    columns, labels, blocks = [], [], []
+
+    # For each kind of variant, sort it by disease and score (descending), and append where each group starts
+    for k, name in kinds:
+        block = d[d["kind"] == k].sort_values(["disease", "score"], ascending = False)
+        blocks.append((name, len(columns), len(block)))
+
+        # Adds the group's credits to the list and 6 blank columns
+        columns += list(block[REASONS].values) + [np.full(len(REASONS), np.nan)] * 6
+        labels += list(block["disease"]) + [np.nan] * 6
+
+    # Adds the columns, draws plot, and uses proper indenting and axes
+    grid = np.array(columns).T
+    fig = plt.figure(figsize = (w, h))
+    left, right = 2.6 / w, 0.95 / w
+    ax = fig.add_axes([left, 0.04, 1 - left - right, 1 - 1.21 / h])
+
+    # Linear segmented color map from blue to white to red to show the magnitude of the credits per reason.
+    cmap = LinearSegmentedColormap.from_list("ig", [BLUE, "#FFFFFF", RED])
+
+    # For each cell (one reason, one variant), color it from -0.25 (very blue, benign) to 0.25 (very red, pathogenic)
+    image = ax.imshow(np.ma.masked_invalid(grid), aspect = "auto", cmap = cmap, vmin = -0.25, vmax = 0.25, interpolation = "nearest")
+
+    # Set the y ticks, parameters, and adds no ticks to x
+    ax.set_yticks(range(len(REASONS)), REASONS, fontsize = 14)
+    ax.tick_params(axis = "y", length = 0)
+    ax.set_xticks([])
+
+    # Remove the box outline
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+    # Add a thin box above the heat map showing the true label distribution for the variants, colored
+    strip = fig.add_axes([left, 1 - 0.79 / h, 1 - left - right, 0.16 / h])
+    strip.imshow(np.ma.masked_invalid(np.array(labels, dtype = float)[None, :]), aspect = "auto",
+                 cmap = LinearSegmentedColormap.from_list("lab", [BLUE, RED]), interpolation = "nearest")
+    strip.axis("off")
+
+    fig.text(left - 0.08 / w, 1 - 0.71 / h, "label", ha = "right", va = "center", fontsize = 13, color = MUTED)
+
+    # Start with the middle, add text showing the count only if it fits, and add the respective group name
+    # (e.g. MYBPC3 noncoding, MYH7 Missense)
+    for name, start, n in blocks:
+        middle = left + (1 - left - right) * (start + n / 2) / len(labels)
+        title = name if "\n" in name else f"{name}  ({n})"
+        fig.text(middle, 1 - 0.57 / h, title, ha = "center", va = "bottom", fontsize = 13.5 if n > 30 else 11.5, fontweight = "bold")   
+
+    # Using the same colors, draw a bar showing the graph's key, with the outline invisible    
+    bar = fig.colorbar(image, cax = fig.add_axes([1 - right + 0.22 / w, 0.10, 0.17 / w, 0.62]))
+    bar.set_ticks([-0.25, 0, 0.25], labels = ["−25", "0", "+25"])
+    bar.outline.set_visible(False)
+
+    # Labels the key, and saves the heatmap
+    fig.text(1 - right + 0.62 / w, 0.41, "IG credit (points)", rotation = 90, va = "center", fontsize = 12.5, color = MUTED)
+    save(fig, "ig_heatmap")
+
+# Proline rod case study demonstration
+def rod_swarm(w = 8.20, h = 2.97):
+
+    # Loads the csv of saved scores, and classifies into groups
+    rod = load("rod_scores.csv")
+    groups = [("HCM, adds a proline", rod[rod["rod_proline"] & (rod["label"] != "Benign")], RED),
+              ("HCM, other change", rod[~rod["rod_proline"] & (rod["label"] != "Benign")], "#E38A93"),
+              ("Benign", rod[rod["label"] == "Benign"], BLUE)]
+
+    # Adds the figure and axes
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([2.25 / w, 0.72 / h, 1 - 2.4 / w, 1 - 0.84 / h])
+
+    # Uses a random number generator to scatter variants at a score group that may otherwise overlap with each other
+    rng = np.random.default_rng(3)
+    for y, (name, g, color) in zip([2, 1, 0], groups):
+        ax.scatter(g["score"], y + rng.uniform(-0.22, 0.22, len(g)), s = 34, color = color, lw = 0)
+
+        # Added the group name and count underneath the group name
+        ax.text(-0.04, y + 0.1, name, ha = "right", va = "center", fontsize = 14, fontweight = "bold" if y == 2 else "normal")
+        ax.text(-0.04, y - 0.25, f"n = {len(g)}", ha = "right", va = "center", fontsize = 12, color = MUTED)
+
+    # Adds the axis vertical line at 0.80 with label with x and y limits
+    ax.axvline(0.8, color = INK, lw = 1.2, ls = "--")
+    ax.text(0.81, 2.55, "0.80", fontsize = 12, va = "center")
+    ax.set_xlim(0, 1.02)
+    ax.set_ylim(-0.5, 2.75)
+
+    # No ticks or spine, label, and save
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    ax.set_xlabel("MYH7 held-out score (cross-validation)", fontsize = 14)
+    save(fig, "rod_swarm")
