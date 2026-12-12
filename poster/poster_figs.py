@@ -595,3 +595,113 @@ def rod_swarm(w = 8.20, h = 2.97):
     ax.spines["left"].set_visible(False)
     ax.set_xlabel("MYH7 held-out score (cross-validation)", fontsize = 14)
     save(fig, "rod_swarm")
+
+# Final model's score for every possible MYH7 missense change. One column per amino acid, one row per new amino acid
+def myh7_heatmap(w = 14.30, h = 5.50):
+
+    # Reads the csv including all MYH7 changes scored by the final models
+    d = pd.read_csv(os.path.join("results", "myh7_all_missense_scores.csv"))
+    d = d[d["alt_aa"].notna() & d["ref_aa"].notna()]
+    amino = list("PGAVLIMFWYCSTNQDEKRH")
+
+    # Creates a 20 x 1935 grid, with 20 amino acids and 1935 positions to fit an amino acid in MYH7.
+    grid = np.full((20, 1935), np.nan)
+
+    # For the same amino acid and position, average the score and reset index
+    for r in d.groupby(["codon", "alt_aa"])["score"].mean().reset_index().itertuples():
+
+        # Checks that the amino acid in list "amino", then writes down the score
+        if r.alt_aa in amino:
+            grid[amino.index(r.alt_aa), int(r.codon) - 1] = r.score
+
+    # Plots the figure, adds the distance and indentation, and axes
+    fig = plt.figure(figsize = (w, h))
+    left, right, top = 0.6 / w, 1.25 / w, 0.5 / h
+    ax = fig.add_axes([left, 0.13, 1 - left - right, 0.82 - top])
+
+    # Colors each change based on the amount of credits
+    image = ax.imshow(grid, aspect = "auto", cmap = RISK, vmin = 0, vmax = 1, interpolation = "nearest")
+
+    # Sets the ticks for the x and y axis, adds labels on the right to identify the amino acid, constructs a box around proline
+    # variants, and shows labels for the x and y axis.
+    ax.set_yticks(range(20), amino, fontsize = 12.5)
+    ax.get_yticklabels()[0].set(fontweight = "bold", color = RED, fontsize = 17)
+    ax.add_patch(Rectangle((838, -0.5), 1097, 1, fill = False, ec = INK, lw = 2.4))
+    ax.set_xticks([1, 500, 1000, 1500, 1935], ["1", "500", "1,000", "1,500", "1,935"])
+    ax.set_xlabel("MYH7 amino acid")
+    ax.set_ylabel("new amino acid", fontsize = 14)
+    ax.tick_params(axis = "y", length = 0) 
+
+    # Makes the spine for left and bottom invisble
+    for side in ["left", "bottom"]:
+        ax.spines[side].set_visible(False)
+
+    # Thin box for the domain bar
+    bar = fig.add_axes([left, 0.13 + 0.82 - top + 0.012, 1 - left - right, top * 0.82])
+
+    # The motor domain (head), and coiled-coil rod are highlighted underneath their respective position ranges.
+    for a, b, name, color in [(85, 778, "Motor domain (head)", NAVY), (839, 1935, "Coiled-coil rod (tail)", BLUE)]:
+        bar.add_patch(Rectangle((a, 0), b - a, 1, color = color))
+        bar.text((a + b) / 2, 0.5, name, ha = "center", va = "center", color = "white", fontsize = 15, fontweight = "bold")
+
+    # Adds a key on the right and saves
+    bar.set_xlim(-0.5, 1934.5)
+    bar.axis("off")
+    cbar = fig.colorbar(image, cax = fig.add_axes([1 - right + 0.16 / w, 0.13, 0.18 / w, 0.82 - top]))
+    cbar.set_ticks([0, 0.5, 1])
+    cbar.outline.set_visible(False)
+    fig.text(1 - right + 0.95 / w, 0.13 + (0.82 - top) / 2, "model score", rotation = 90, va = "center", fontsize = 13, color = MUTED)
+    save(fig, "myh7_heatmap")
+
+# Shows the hypothesis 2 test
+def h2_dots(w = 10.65, h = 2.81):
+
+    # Reads the csv, finds the important spots for MYH7, reads the h2_results csv
+    d = pd.read_csv(os.path.join("results", "h2_variants.csv"))
+    d = d[d["gene"] == "MYH7"]
+    spots = pd.read_csv(os.path.join("results", "myh7_all_missense_scores.csv"))[["chrom", "pos", "ref", "alt", "codon"]]
+    d = d.merge(spots, on = ["chrom", "pos", "ref", "alt"], how = "inner")
+    test = pd.read_csv(os.path.join("results", "h2_results.csv")).iloc[0]
+
+    # Differentiates between the domains, adds a plot of the figure and axes
+    motor = d["domain"] == "Motor domain"
+    rod = d["domain"] == "Coiled-coil rod"
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([0.98 / w, 0.30, 1 - 1.13 / w, 0.64])
+
+    # Creates scatterplots of how the model ranks lever arm and outside (gray), the rod (blue) and red dots (motor)
+    ax.scatter(d[~motor & ~rod]["codon"], d[~motor & ~rod]["protein_level"], s = 30, color = GREY, alpha = 0.8, lw = 0)
+    ax.scatter(d[rod]["codon"], d[rod]["protein_level"], s = 30, color = BLUE, alpha = 0.75, lw = 0)
+    ax.scatter(d[motor]["codon"], d[motor]["protein_level"], s = 30, color = RED, alpha = 0.8, lw = 0)
+
+    # Iterates over each median, positions and color
+    for median, (a, b), color in [(test["median_a"], (85, 778), RED), (test["median_b"], (779, 1935), BLUE)]:
+
+        # Adds the median line and median text label
+        ax.plot([a, b], [median, median], color = color, lw = 3)
+        ax.text(b - 10, median + 0.05, f"median {median * 100:+.0f}", ha = "right", fontsize = 13.5, fontweight = "bold", color = color,
+                bbox = dict(fc = "white", ec = "none", alpha = 0.85, pad = 1))
+
+    # Writes the p-value for the Mann-Whitney U test using scientific notation
+    power = int(np.floor(np.log10(test["p"])))
+    ax.text(90, 1.08, f"Mann-Whitney p = {test['p'] / 10 ** power:.0f} × 10$^{{{power}}}$", fontsize = 13.5, va = "center", color = INK)
+
+    # Adds the axes lines, x-limit, y-limit, and ticks for the credits
+    ax.axhline(0, color = INK, lw = 0.9)
+    ax.set_xlim(0, 1935)
+    ax.set_ylim(-0.38, 1.2)
+    ax.set_xticks([])
+    ax.spines["bottom"].set_visible(False)
+    ax.set_yticks([-0.25, 0, 0.25, 0.5, 0.75, 1.0], ["−25", "0", "+25", "+50", "+75", "+100"])
+    ax.set_ylabel("protein credit (pts)", fontsize = 14)
+
+    # Paints two boxes underneath the main scatterplots, showing the motor domain and coiled-coil rod domain
+    bar = fig.add_axes([0.98 / w, 0.135, 1 - 1.13 / w, 0.07])
+    for a, b, name, color in [(85, 778, "Motor domain", RED), (839, 1935, "Coiled-coil rod", BLUE)]:
+        bar.add_patch(Rectangle((a, 0), b - a, 1, color = color))
+        bar.text((a + b) / 2, 0.5, name, ha = "center", va = "center", color = "white", fontsize = 14, fontweight = "bold")
+    bar.set_xlim(0, 1935)
+    bar.axis("off")
+
+    fig.text(0.98 / w, 0.04, "MYH7 amino acid 1 to 1,935", fontsize = 13, color = MUTED)
+    save(fig, "h2_dots")
