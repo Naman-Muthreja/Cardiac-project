@@ -342,6 +342,6 @@ def recheck_vus(scores_path, commit_date):
         called = np.where(changed["score"] >= 0.5, "Pathogenic", "Benign")
         right = int((called == changed["now_label"]).sum())
         print(f"{right} were correct out of a total {len(changed)} variants")
-        print(f"This means that {right/changed * 100}% were right")
+        print(f"This means that {right/len(changed) * 100}% were right")
 
     return changed

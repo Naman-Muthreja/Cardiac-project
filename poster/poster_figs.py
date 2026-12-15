@@ -705,3 +705,121 @@ def h2_dots(w = 10.65, h = 2.81):
 
     fig.text(0.98 / w, 0.04, "MYH7 amino acid 1 to 1,935", fontsize = 13, color = MUTED)
     save(fig, "h2_dots")
+
+# Shows how much credit IG gives the splice site for each MYBPC3 intron variant, based on how far into the intron it is
+def splice(w = 10.65, h = 2.41):
+
+    # Loads the csv of MYBPC3 splice variants, keeps only the variants inside an intron, and turns the distance back into 
+    # a number of letters
+    d = load("mybpc3_splice.csv")
+    d = d[d["intronic"] > 0.5].copy()
+    d["letters"] = np.round(np.expm1(d["intron_dist"])).clip(lower = 1)
+
+    # Plots the figure and adds the axes
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([1.05 / w, 0.62 / h, 1 - 1.35 / w, (h - 0.75) / h])
+
+    # Plots benign (blue) and HCM (red) variants, with a small random spread left and right so dots at the same distance don't stack
+    rng = np.random.default_rng(1)
+    for label, color in [("Benign", BLUE), ("HCM", RED)]:
+        g = d[d["label"] == label]
+        ax.scatter(g["letters"] * np.exp(rng.uniform(-0.12, 0.12, len(g))), g["Splice-site distance"], s = 38, color = color, alpha = 0.8, lw = 0)
+
+    # Sets the x axis to a log scale, and shades the canonical splice site, which is 1 to 2 letters into the intron, with pink. 
+    # I chose a log scale because the area of focus is x=1 and x=2, and a linear scale would make that hard to see
+    ax.set_xscale("log")
+    ax.set_xlim(0.7, 700)
+    ax.axvspan(0.7, 2.5, color = PINK, alpha = 0.45, lw = 0)
+    ax.text(1.32, -0.16, "canonical\nsplice site", ha = "center", va = "center", fontsize = 12, color = RED, fontweight = "bold")
+
+    # Sets the y-limit and ticks (splice credit and distance), as well as the labels.
+    ax.set_ylim(-0.32, 0.56)
+    ax.set_yticks([-0.2, 0, 0.2, 0.4], ["−20", "0", "+20", "+40"])
+    ax.set_ylabel("Splice credit (pts)", fontsize = 13)
+    ax.set_xticks([1, 10, 100], ["1", "10", "100"])
+    ax.minorticks_off()
+    ax.set_xlabel("Letters into the intron", fontsize = 13, labelpad = 1)
+    ax.axhline(0, color = INK, lw = 0.8)
+
+    # The key at the top right
+    ax.legend([Line2D([], [], marker = "o", ls = "", ms = 9, color = RED), Line2D([], [], marker = "o", ls = "", ms = 9, color = BLUE)],
+              ["HCM", "benign"], loc = "upper right", frameon = False, fontsize = 13, ncol = 2)
+    save(fig, "splice")
+
+# Shows every TTN stop codon along titin, with the model predicting a variant as DCM going up and model predicting the variant as
+# benign going down, with the line length as the score
+def titin(w = 10.65, h = 2.11):
+
+    # Loads the csv, and the 4 regions of titin as fractions of the protein, with each being assigned a color
+    t = load("ttn_barcode.csv")
+    regions = [("Z-disk", 0, 0.03, "#7F98C0"), ("I-band", 0.03, 0.436, "#9DB2D2"), ("A-band", 0.436, 0.935, NAVY), ("M-band", 0.935, 1, "#7F98C0")]
+    fig, ax = canvas(w, h)
+
+    # Sizes in inches
+    left, width, mid, band = 0.9, w - 1.02, h / 2, 0.30
+    reach = h / 2 - band / 2 - 0.10
+
+    # Draws each region of the bar, and only labels the regions that are wide enough to fit their name
+    for name, a, b, color in regions:
+        ax.add_patch(Rectangle((left + a * width, mid - band / 2), (b - a) * width, band, color = color))
+        if b - a > 0.1:
+            ax.text(left + (a + b) / 2 * width, mid, name, ha = "center", va = "center", color = "white", fontsize = 14.5, fontweight = "bold")
+
+    # Splits into DCM and benign, then drawing DCM up in red, and benign down in blue. How up/down it goes depends on the score
+    dcm, benign = t[t["label"] != "Benign"], t[t["label"] == "Benign"]
+    ax.vlines(left + dcm["x"] * width, mid + band / 2 + 0.03, mid + band / 2 + 0.03 + reach * dcm["score"], color = RED, lw = 0.8, alpha = 0.6)
+    ax.vlines(left + benign["x"] * width, mid - band / 2 - 0.03, mid - band / 2 - 0.03 - reach * benign["score"], color = BLUE, lw = 0.8, alpha = 0.6)
+
+    # Adds the names and counts on the left
+    ax.text(left - 0.1, mid + 0.5, f"DCM\n{len(dcm)}", ha = "right", va = "center", color = RED, fontsize = 14, fontweight = "bold")
+    ax.text(left - 0.1, mid - 0.5, f"Benign\n{len(benign)}", ha = "right", va = "center", color = BLUE, fontsize = 14, fontweight = "bold")
+    save(fig, "titin")
+
+# Shows all of the ClinVar VUS as dots, one block per kind, colored if my model made a confident call with no warning
+def vus_dots(w = 10.65, h = 3.30):
+
+    # Loads the csv, the kinds in order, and the order to sort the calls (disease first, then benign, then the rest)
+    v = load("vus_calls.csv")
+    kinds = [("MYH7/missense", "MYH7 missense"), ("MYBPC3/missense", "MYBPC3 missense"), ("MYBPC3/noncoding", "MYBPC3 noncoding"), ("TTN/nonsense", "TTN stop codons")]
+    order = {"disease": 0, "benign": 1, "other": 2}
+
+    # Sizes in inches. Shrinks the dot spacing until all 4 blocks fit in the height of the figure
+    label_h = 0.30
+    pitch = 0.12
+    while sum(np.ceil((v["kind"] == k).sum() / int((w - 0.02) / pitch)) for k, _ in kinds) * pitch + 4 * label_h + 0.18 > h - 0.02:
+        pitch -= 0.001
+    per_row = int((w - 0.02) / pitch)
+
+    fig, ax = canvas(w, h)
+    y = h - 0.01
+
+    # One block per pass: sorts the VUS, counts the confident calls, and writes the block's name and counts
+    for kind, name in kinds:
+        g = v[v["kind"] == kind].assign(o = lambda t: t["call"].map(order)).sort_values(["o", "score"], ascending = [True, False])
+        n_dis, n_ben = int((g["call"] == "disease").sum()), int((g["call"] == "benign").sum())
+        ax.text(0.01, y - label_h / 2, name, va = "center", fontsize = 13.5, fontweight = "bold")
+        ax.text(w - 3.21, y - label_h / 2, f"{len(g):,} VUS", ha = "right", va = "center", fontsize = 13, color = MUTED)
+        if n_dis + n_ben:
+            ax.text(w - 1.33, y - label_h / 2, f"{n_dis} disease,", ha = "right", va = "center", fontsize = 13, color = RED, fontweight = "bold")
+            ax.text(w - 0.01, y - label_h / 2, f"{n_ben} benign", ha = "right", va = "center", fontsize = 13, color = BLUE, fontweight = "bold")
+        else:
+            ax.text(w - 0.01, y - label_h / 2, "no confident calls", ha = "right", va = "center", fontsize = 13, color = MUTED, fontweight = "bold")
+        y -= label_h
+
+        # Each variant kind has red dots to represent pathogenic variants, blue dots for benign variants, and gray dots for VUS variants.
+        for i, call in enumerate(g["call"]):
+            color = RED if call == "disease" else BLUE if call == "benign" else LIGHT_GREY
+            ax.add_patch(Circle((0.01 + (i % per_row + 0.5) * pitch, y - (i // per_row + 0.5) * pitch), pitch * 0.4, color = color, lw = 0))
+
+        # Moves down past this block's rows to start the next block
+        y -= int(np.ceil(len(g) / per_row)) * pitch + 0.06
+
+    save(fig, "vus_dots")
+
+# The color key under the 3D myosin (blue means tolerated, red means disease-causing)
+def color_key(w = 3.20, h = 0.18):
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(np.linspace(0, 1, 600)[None, :], aspect = "auto", cmap = RISK)
+    ax.axis("off")
+    save(fig, "color_key")
