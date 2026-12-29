@@ -12,6 +12,7 @@ from matplotlib.patches import Rectangle, Circle, PathPatch
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.lines import Line2D
 from matplotlib.textpath import TextPath
+from matplotlib.patches import Rectangle, Circle, PathPatch, Polygon
 from matplotlib.font_manager import FontProperties
 from matplotlib.transforms import Affine2D
 
@@ -823,3 +824,190 @@ def color_key(w = 3.20, h = 0.18):
     ax.imshow(np.linspace(0, 1, 600)[None, :], aspect = "auto", cmap = RISK)
     ax.axis("off")
     save(fig, "color_key")
+
+# The 2 extra shades that make a flat rectangle read as a 3D block: a lit top face and a shaded right face
+DEEP, LIT = "#17406F", "#4C7CB5"
+
+
+# Draws one layer of the network as a 3D block. dx and dy are how far back the box leans, same for every block
+# so they all look like they are sitting on the same table
+def prism(ax, x, y, w, h, dx = 0.20, dy = 0.16, face = NAVY, top = LIT, side = DEEP):
+    ax.add_patch(Polygon([(x + w, y), (x + w + dx, y + dy), (x + w + dx, y + h + dy), (x + w, y + h)],
+                         facecolor = side, edgecolor = "none", zorder = 2))
+    ax.add_patch(Polygon([(x, y + h), (x + dx, y + h + dy), (x + w + dx, y + h + dy), (x + w, y + h)],
+                         facecolor = top, edgecolor = "none", zorder = 2))
+    ax.add_patch(Rectangle((x, y), w, h, facecolor = face, edgecolor = "none", zorder = 3))
+
+
+# A plain arrow from one point to another, used for both the straight ones and the 2 slanted ones into the join
+def diag(ax, x0, y0, x1, y1):
+    ax.annotate("", xy = (x1, y1), xytext = (x0, y0), zorder = 4,
+                arrowprops = dict(arrowstyle = "-|>,head_width=0.22,head_length=0.45",
+                                  color = MUTED, lw = 2.2, shrinkA = 0, shrinkB = 0))
+
+
+# The 3 real structures laid out side by side, replacing the drawn sarcomere. Reads the pictures poster_3d.py made
+def proteins(w = 10.65, h = 3.3):
+    fig, ax = canvas(w, h)
+    panels = [("myh7_struct.png", "\u03b2-myosin (MYH7)"),
+              ("mybpc3_struct.png", "MyBP-C C5 (MYBPC3)"),
+              ("ttn_struct.png", "Titin I27 (TTN)")]
+    slot = w / 3
+
+    # The band the pictures live in. The titles sit above it, so nothing can ever land on a structure
+    low, high = 0.15, 2.80
+
+    for i, (name, title) in enumerate(panels):
+        img = plt.imread(os.path.join(FIGS, name))
+        ih, iw = img.shape[0], img.shape[1]
+
+        # Shrinks the picture until it fits inside its third, using whichever of width or height runs out first,
+        # so the 3 structures keep their real shapes instead of being squashed
+        box_w, box_h = slot - 0.5, high - low
+        scale = min(box_w / iw, box_h / ih)
+        pw, ph = iw * scale, ih * scale
+
+        # Centers each picture in its third both ways, since the 3 come out different shapes
+        x0 = i * slot + (slot - pw) / 2
+        y0 = low + (box_h - ph) / 2
+        ax.imshow(img, extent = [x0, x0 + pw, y0, y0 + ph], zorder = 2)
+        ax.text(i * slot + slot / 2, 3.20, title, fontsize = 17, color = INK, ha = "center", va = "top", weight = "bold")
+
+    # Imshow changes the axes, so the canvas is set back to inches afterwards
+    ax.set_aspect("auto")
+    ax.set_xlim(0, w)
+    ax.set_ylim(0, h)
+    ax.axis("off")
+    save(fig, "proteins")
+
+# Draws an image showing the Cardiac CNN model, with the input, layers, and output
+def cnn(w = 13.6, h = 4.3):
+    fig, ax = canvas(w, h)
+    CELL, STEP = 0.16, 0.18
+    gx = 0.30
+
+    # Used for centering
+    TOP_MID, BOT_MID = 3.50, 1.45
+
+    ax.text(0.05, 4.26, "DNA branch", fontsize = 19, color = NAVY, weight = "bold", va = "top")
+    gtop = 3.90
+    rows = {"A": 0, "C": 1, "G": 2, "T": 3}
+
+    # Light blue background with custom sizing
+    ax.add_patch(Rectangle((gx, gtop - 4 * STEP + 0.02), 11 * STEP - 0.02, 4 * STEP - 0.02,
+                           facecolor = "#E7EEF8", edgecolor = "none", zorder = 1))
+
+    # For each DNA and its row number, write down the DNA letters, in their corresponding positions
+    for L, r in rows.items():
+        ax.text(gx - 0.10, gtop - r * STEP - CELL / 2, L, fontsize = 11, color = INK, ha = "right", va = "center")
+
+    # Adds a square to represent each letter
+    for i, ch in enumerate("TTCACCTGAGG"):
+        ax.add_patch(Rectangle((gx + i * STEP, gtop - rows[ch] * STEP - CELL), CELL, CELL,
+                               facecolor = RED if i == 5 else NAVY, edgecolor = "none", zorder = 3))
+        ax.text(gx + i * STEP + CELL / 2, 2.98, ch, fontsize = 12, color = RED if i == 5 else INK,
+                ha = "center", va = "bottom", weight = "bold")
+    ax.text(gx, 2.74, "201 letters, one-hot encoded", fontsize = 13, color = INK, va = "bottom")
+
+    # For each text label, create an appropriately sized prism to visualize the layer
+    for x, bw, bh, t1, t2 in [(2.95, 0.74, 1.15, "Conv1D", "16 filters, 11 wide"),
+                              (4.70, 0.74, 1.15, "Conv1D", "16 filters, 7 wide"),
+                              (6.45, 0.74, 0.58, "Max pool", "16 values")]:
+        prism(ax, x, TOP_MID - bh / 2, bw, bh)
+        ax.text(x + bw / 2, 2.86, t1 + "\n" + t2, fontsize = 13, color = INK, ha = "center", va = "top", linespacing = 1.4)
+
+    # Draws a picture connecting the layers together with lines    
+    for x0 in [2.45, 4.20, 5.95]:
+        diag(ax, x0, TOP_MID, x0 + 0.45, TOP_MID)
+
+    # Colors and a key that shows what color each letter is, for the grid
+    ax.text(0.05, 2.12, "Feature branch", fontsize = 19, color = NAVY, weight = "bold", va = "bottom")
+    SH = [NAVY, "#5F8BB7", "#A8C4E0", "#DCE8F4"]
+    key = {"D": 0, "M": 1, "L": 2, "P": 3}
+
+    # Creates a 7x7 squuare grid, adds squares with varied blue colors to represent the 49 features
+    grid = ["DPMLPDL", "LMPDMLP", "PLDMLPM", "MDLPDML", "LPMLPLD", "DLPMMDP", "MPDLPML"]
+    ftop = 1.95
+    for r, row in enumerate(grid):
+        for c, ch in enumerate(row):
+            ax.add_patch(Rectangle((gx + c * STEP, ftop - r * STEP - CELL), CELL, CELL,
+                                   facecolor = SH[key[ch]], edgecolor = "none", zorder = 2))
+    ax.text(gx, 0.45, "49 features", fontsize = 13, color = INK, va = "top")
+
+    # Draw each layer, add its label, and connect them with lines
+    for x, bw, bh, t1, t2 in [(2.95, 0.68, 0.95, "Linear", "49 \u2192 32"),
+                              (4.70, 0.68, 0.58, "Linear", "32 \u2192 16")]:
+        prism(ax, x, BOT_MID - bh / 2, bw, bh)
+        ax.text(x + bw / 2, 0.89, t1 + "\n" + t2, fontsize = 13, color = INK, ha = "center", va = "top", linespacing = 1.4)
+    for x0 in [2.45, 4.20]:
+        diag(ax, x0, BOT_MID, x0 + 0.45, BOT_MID)
+
+    # Creates the prism that the other prisms all connect to (final layer)
+    prism(ax, 8.35, 2.475 - 0.525, 0.70, 1.05, face = INK, top = "#3F6DA3", side = "#060E1C")
+    ax.text(8.70, 1.82, "Join 32\nLinear \u2192 3", fontsize = 13, color = INK, ha = "center", va = "top", linespacing = 1.4)
+    diag(ax, 7.25, TOP_MID, 8.30, 2.80)
+    diag(ax, 5.45, BOT_MID, 8.30, 2.15)
+
+    ox, ow = 10.05, 3.35
+    ax.text(ox + ow / 2, 3.95, "R403Q output", fontsize = 18, color = INK, ha = "center", va = "bottom", weight = "bold")
+
+    # All the layers become an output, with the percent chance of each class displayed, and a bar to show that visually
+    for i, (nm, pc, frac, col) in enumerate([("HCM", "97%", 0.97, RED), ("DCM", "<1%", 0.004, NAVY),
+                                             ("Benign", "3%", 0.03, NAVY)]):
+        by = 3.48 - i * 0.52
+        ax.add_patch(Rectangle((ox, by), ow, 0.40, facecolor = "#E7EEF8", edgecolor = "none", zorder = 2))
+        ax.add_patch(Rectangle((ox, by), max(ow * frac, 0.035), 0.40, facecolor = col, edgecolor = "none", zorder = 3))
+        tc = "white" if i == 0 else INK
+        ax.text(ox + 0.12, by + 0.20, nm, fontsize = 15, color = tc, va = "center", weight = "bold", zorder = 4)
+        ax.text(ox + ow - 0.12, by + 0.20, pc, fontsize = 15, color = tc, ha = "right", va = "center", weight = "bold", zorder = 4)
+
+    # Connects the final layer to the output with a line, adds a label, and saves
+    diag(ax, 9.20, 2.475, 9.98, 2.475)
+    ax.text(ox + ow / 2, 2.18, "Score = 1 \u2212 P(benign),\naveraged over 3 models",
+            fontsize = 13, color = INK, ha = "center", va = "top", linespacing = 1.4)
+    save(fig, "cnn")
+
+# Compares how well six explanation methods satisfy the Completeness Axiom, with IG in red
+def xai_completeness(w = 10.65, h = 3.60):
+
+    # Names, methods, and loading results
+    d = load("xai_compare.csv").sort_values("median gap")
+    short = {"Integrated Gradients": "Integrated\nGradients", "gradient x input": "gradient\nx input",
+             "SmoothGrad": "Smooth\nGrad", "KernelSHAP": "Kernel\nSHAP"}
+    meth = [short.get(m, m) for m in d["method"]]
+    gap = d["median gap"].to_numpy()
+
+    # Mine is red, the five others are grey 
+    col = [RED if m == "Integrated Gradients" else GREY for m in d["method"]]
+
+    # Sizes in inches
+    names_height = 1.02
+    label_width = 1.70
+    right_margin = 0.25
+
+    # Plots the figure and adds axes
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([label_width / w, names_height / h,
+                       1 - (label_width + right_margin) / w, 1 - (names_height + 0.33) / h])
+
+    # Log axis is used, with a minimum floor so it can be drawn
+    floor = 3e-4
+    g = [max(v, floor) for v in gap]
+    ax.bar(range(len(g)), g, 0.62, color = col, zorder = 3)
+
+    # Prints the real number above each bar
+    for i, v in enumerate(gap):
+        ax.text(i, g[i] * 1.5, ("%.4f" % v) if v < 0.01 else ("%.2f" % v), ha = "center",
+                fontsize = 15, fontweight = "bold", color = RED if col[i] == RED else MUTED)
+
+    # Log scale, limits, ticks, labels, grid, and saving
+    ax.set_yscale("log")
+    ax.set_ylim(floor, 40)
+    ax.set_yticks([0.001, 0.01, 0.1, 1, 10], ["0.001", "0.01", "0.1", "1", "10"])
+    ax.set_xticks(range(len(meth)), meth, fontsize = 14)
+    ax.get_xticklabels()[0].set_color(RED)
+    ax.get_xticklabels()[0].set_fontweight("bold")
+    ax.tick_params(axis = "x", length = 0)
+    ax.set_ylabel("Completeness gap\nLog scale, lower is better", fontsize = 14.5)
+    ax.grid(axis = "y", color = LIGHT_GREY, lw = 0.9, zorder = 0)
+    save(fig, "xai_completeness")

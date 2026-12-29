@@ -6,6 +6,7 @@ import pandas as pd
 import requests
 from pymol import cmd
 
+
 # Where the pictures are saved
 DATA = os.path.join("results", "poster")
 FIGS = os.path.join(DATA, "figs")
@@ -233,6 +234,52 @@ def dna(width = 6500, height = 2250):
     crop(path)
     print("saved dna_3d")
 
+# The 3 proteins; solved structures. 8ACT is the myosin I already use above, IGXE is the cardiac-specific C5 domain of MyBP-C, 
+# and 1TIT is the I27 spring domain from titin's I-band
+STRUCTS = [("8ACT", "myh7", RED), ("1GXE", "mybpc3", RED), ("1TIT", "ttn", BLUE)]
+
+
+# Downloads a PDB entryand gives back where it is saved
+def get_pdb(code):
+    path = os.path.join("results", code + ".pdb")
+    if not os.path.exists(path):
+        r = requests.get(f"https://files.rcsb.org/download/{code}.pdb", timeout = 60)
+        r.raise_for_status()
+        with open(path, "w") as f:
+            f.write(r.text)
+    return path
+
+
+# Makes one picture per protein
+def structures(width = 1400, height = 1700):
+    for code, gene, color in STRUCTS:
+        cmd.reinitialize()
+        cmd.load(get_pdb(code), "raw")
+
+        # 1GXE and 1TIT were solved by NMR, so the file holds several versions of the same protein stacked on top
+        # of each other. Create copies just the first one, then delete the stack
+        cmd.create("s", "raw", 1, 1)
+        cmd.delete("raw")
+
+        # 8ACT holds 2 whole myosins, so I keep one motor domain only
+        if code == "8ACT":
+            cmd.remove("not (chain A and resi 1-780)")
+
+        # Drops water and anything that isn't protein so only the fold is left
+        cmd.remove("solvent or not polymer")
+        cmd.hide("everything")
+        cmd.show("cartoon", "s")
+        cmd.color(color, "s")
+        look()
+
+        # Orient turns the structure so its longest side lies across the picture, then zoom fills the frame
+        cmd.orient("s")
+        cmd.zoom("s", 3)
+        out = os.path.join(FIGS, gene + "_struct.png")
+        cmd.ray(width, height)
+        cmd.png(out, dpi = 300)
+        crop(out)
+        print("saved", out)
 
 # Builds the model once, then makes all 3 pictures 
 def make_all():
@@ -242,3 +289,4 @@ def make_all():
     dna()
     myosin()
     rod()
+    structures()
