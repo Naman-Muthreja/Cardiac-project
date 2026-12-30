@@ -968,7 +968,7 @@ def cnn(w = 13.6, h = 4.3):
     save(fig, "cnn")
 
 # Compares how well six explanation methods satisfy the Completeness Axiom, with IG in red
-def xai_completeness(w = 10.65, h = 3.60):
+def xai_completeness(w = 7.34, h = 3.60):
 
     # Names, methods, and loading results
     d = load("xai_compare.csv").sort_values("median gap")
