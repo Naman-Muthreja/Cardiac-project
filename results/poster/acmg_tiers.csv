@@ -1,0 +1,5 @@
+cell,n,PP3,PP3_thr,PP3_LR,PP3_CI,PP3_pts,PP3_n,BP4,BP4_thr,BP4_LR,BP4_CI,BP4_pts,BP4_n,covered,coverage_pct
+TTN stop codons,1163,PP3_Moderate,0.86,26.4,"[10.09, nan]",2,56,BP4_Strong,0.02,0.01,"[0.00, 0.03]",-4,115,171,14.7
+MYBPC3 splice region,168,PP3_Moderate,0.86,15.82,"[7.93, 69.09]",2,77,BP4_Supporting,0.24,0.1,"[0.00, 0.25]",-1,28,105,62.5
+MYH7 missense,330,PP3_Supporting,0.88,3.81,"[2.61, 6.11]",1,106,BP4_Moderate,0.22,0.04,"[0.00, 0.14]",-2,26,132,40.0
+MYBPC3 missense,31,Indeterminate,,,,0,0,Indeterminate,,,,0,0,0,0.0

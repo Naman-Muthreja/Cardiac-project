@@ -24,7 +24,8 @@ os.makedirs(FIGS, exist_ok = True)
 
 # Different colors that can be used, and a color spectrum from blue to red showing benign to pathogenic
 NAVY, BLUE, RED, PINK = "#1F4F8F", "#2E62A6", "#C81D2C", "#FFB3BA"
-INK, MUTED, GREY, LIGHT_GREY, PALE = "#0E1E36", "#5B6577", "#9AA3B2", "#C9D0DA", "#EEF1F5"
+INK, MUTED, GREY, LIGHT_GREY, PALE = "#0E1E36", "#5B6577", "#9AA3B2", "#C9D0DA", "#010202"
+BEN_BG, VUS_BG, PATH_BG = "#DCE6F2", "#EFF1F4", "#F7DADD"
 RISK = LinearSegmentedColormap.from_list("risk", [BLUE, "#F5F5F5", RED])
 
 # Font family, font size, color, and axes are labeled black, with no top or right axes
@@ -1011,3 +1012,68 @@ def xai_completeness(w = 7.34, h = 3.60):
     ax.set_ylabel("Completeness gap\nLog scale, lower is better", fontsize = 14.5)
     ax.grid(axis = "y", color = LIGHT_GREY, lw = 0.9, zorder = 0)
     save(fig, "xai_completeness")
+
+# What one of my scores is worth as ACMG evidence, per gene and variant kind
+def acmg_strength(w = 10.65, h = 6.25):
+
+    d = load("acmg_tiers.csv").set_index("cell")
+    rows = [(c, int(d.loc[c, "BP4_pts"]), int(d.loc[c, "PP3_pts"]),
+             "assay" if c == "MYBPC3 splice region" else None)
+            for c in ["TTN stop codons", "MYBPC3 splice region", "MYH7 missense"]]
+
+    fig = plt.figure(figsize = (w, h))
+    ax = fig.add_axes([3.05 / w, 1.00 / h, 1 - 3.35 / w, 1 - 1.95 / h])
+
+    # The three ACMG zones
+    for x0, x1, c in [(-7, -0.5, BEN_BG), (-0.5, 5.5, VUS_BG), (5.5, 10, PATH_BG)]:
+        ax.axvspan(x0, x1, color = c, zorder = 0)
+    for xm, t in [(-3.75, "Likely benign"), (2.5, "Uncertain (VUS)"), (7.75, "Likely pathogenic")]:
+        ax.text(xm, 1.035, t, transform = ax.get_xaxis_transform(), ha = "center",
+                va = "bottom", fontsize = 15, color = MUTED)
+    ax.axvline(0, color = INK, lw = 1.6, zorder = 4)
+
+    ypos, labels, y = [], [], 0
+    for name, ben, path, extra in rows:
+        ax.barh(y, ben, 0.46, color = NAVY, zorder = 3)
+        ax.barh(y, path, 0.46, color = RED, zorder = 3)
+        ax.text(ben - 0.22, y, str(ben), ha = "right", va = "center",
+                fontsize = 19, weight = "bold", color = NAVY)
+        ax.text(path + 0.22, y, "+" + str(path), ha = "left", va = "center",
+                fontsize = 19, weight = "bold", color = RED)
+        ypos.append(y); labels.append(name)
+
+        if extra == "assay":
+            y -= 0.66
+            ax.barh(y, 2, 0.46, color = "none", edgecolor = RED, lw = 2.4,
+                    hatch = "///", zorder = 3)
+            ax.text(2.22, y, "+2", ha = "left", va = "center",
+                    fontsize = 19, weight = "bold", color = RED)
+            ypos.append(y)
+            labels.append("base-editing splicing assay\nin human heart cells")
+        y -= 1.18
+
+    # Setting the ticks, parameters, and showing how my results compare to the real-life lab assay
+    ax.set_yticks(ypos, labels, fontsize = 16)
+    for t, l in zip(ax.get_yticklabels(), labels):
+        if l.startswith("base-editing"):
+            t.set_fontsize(13); t.set_color(MUTED); t.set_style("italic")
+    ax.tick_params(axis = "y", length = 0)
+    ax.set_ylim(min(ypos) - 0.85, max(ypos) + 0.75)
+    ax.set_xlim(-7, 10)
+    ax.set_xticks([-6, -4, -2, 0, 2, 4, 6, 8, 10])
+    ax.tick_params(axis = "x", labelsize = 14, colors = MUTED)
+    for sp in ["top", "right", "left"]:
+        ax.spines[sp].set_visible(False)
+    ax.spines["bottom"].set_color(LIGHT_GREY)
+    ax.set_xlabel("ACMG evidence points that my model contributes",
+                  fontsize = 15, color = INK, labelpad = 8)
+
+    # Bracket pointing to the lab assay
+    ax.plot([3.52, 3.52], [-1.18, -1.84], color = RED, lw = 2.4, zorder = 5)
+    ax.plot([3.25, 3.52], [-1.18, -1.18], color = RED, lw = 2.4, zorder = 5)
+    ax.plot([3.25, 3.52], [-1.84, -1.84], color = RED, lw = 2.4, zorder = 5)
+    ax.text(3.75, -1.19, "Same evidence tier\nas a wet-lab assay",
+            fontsize = 16, weight = "bold", color = RED, va = "top", linespacing = 1.25)
+    ax.text(3.75, -1.93, "Yamamoto et al. Table S3:\nOddsPath 8.0, PS3_moderate.\n",
+            fontsize = 11.5, color = MUTED, va = "top", linespacing = 1.3)
+    save(fig, "acmg_strength")

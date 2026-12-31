@@ -1,0 +1,6 @@
+cell,VUS,toward_pathogenic,toward_benign,graded,pct
+TTN stop codons,93,0,2,2,2.2
+MYBPC3 splice region,123,41,6,47,38.2
+MYH7 missense,2404,580,493,1073,44.6
+MYBPC3 missense,1556,0,0,0,0.0
+TOTAL,4176,621,501,1122,26.9

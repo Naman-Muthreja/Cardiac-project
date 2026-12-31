@@ -58,7 +58,7 @@ def lr(s, y, thr, direction, B = N_BOOT):
             return np.inf if sens > 0 else np.nan
         return sens / fpr
 
-    # Bootstramp sample, with a 95% confidence interval
+    # Bootstrap sample, with a 95% confidence interval
     point = once(s, y)
     draws = []
     for _ in range(B):
@@ -99,15 +99,18 @@ def best_tier(s, y, direction):
                     "LR": point, "lo": lo, "hi": hi, "n_path": n_p, "n_benign": n_b}
     return best
 
-
+# Calibrates every cell and returns one row per cell with its two tiers.
 def run(per_variant = True):
-    """Calibrates every cell and returns one row per cell with its two tiers."""
+
+    # Categorizes the variants into different cells, and gets the score for each cell
     d = load(per_variant)
     rows = []
     for label, gene, cons in CELLS:
         cell = d[(d.gene == gene) & (d.consequence == cons)]
         s, y = cell.score.to_numpy(), cell.path.to_numpy()
         out = {"cell": label, "n": len(cell)}
+
+        # Calculates the best tier for each variant in the cell, and outputs nan, 0, and indeterminate for when not possible
         for direction, prefix in [("path", "PP3"), ("ben", "BP4")]:
             b = best_tier(s, y, direction)
             if b is None:
@@ -124,16 +127,20 @@ def run(per_variant = True):
                 out[prefix + "_CI"] = f"[{b['lo']:.2f}, {b['hi']:.2f}]"
                 out[prefix + "_pts"] = b["points"]
                 out[prefix + "_n"] = b["n_path"] + b["n_benign"]
+
+        # Calculates the coverage and coverage percent of the variants receiving qualifying evidence, and makes a data frame
         out["covered"] = out["PP3_n"] + out["BP4_n"]
         out["coverage_pct"] = round(100 * out["covered"] / max(len(cell), 1), 1)
         rows.append(out)
     return pd.DataFrame(rows)
 
-
+# Applies the calibrated thresholds to the real ClinVar VUS data I have and counts how many get new evidence
 def vus_coverage(tiers):
-    """Applies the calibrated thresholds to the real ClinVar VUS and counts how many get graded."""
+
     v = pd.read_csv(os.path.join(ROOT, "results", "vus_scores.csv"), low_memory = False)
     rows = []
+
+    # For each label, gene, and consequence, finds variants that have a tier, and appends the # and percent
     for label, gene, cons in CELLS:
         t = tiers[tiers.cell == label].iloc[0]
         cell = v[(v.gene == gene) & (v.consequence == cons)]
@@ -142,6 +149,8 @@ def vus_coverage(tiers):
         rows.append({"cell": label, "VUS": len(cell), "toward_pathogenic": up,
                      "toward_benign": dn, "graded": up + dn,
                      "pct": round(100 * (up + dn) / max(len(cell), 1), 1)})
+
+    # Totalling up the results
     out = pd.DataFrame(rows)
     out.loc[len(out)] = {"cell": "TOTAL", "VUS": out.VUS.sum(),
                          "toward_pathogenic": out.toward_pathogenic.sum(),
